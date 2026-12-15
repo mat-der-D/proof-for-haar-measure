@@ -67,6 +67,10 @@ def parse(path):
                 classes.append(cls[1:])
             else:
                 attrs[key] = value
+        if sorted(classes) == ["lean", "remark"]:
+            if attrs:
+                errors.append(f"{where}: a Lean remark takes no attributes")
+            continue
         if len(classes) != 1:
             errors.append(f"{where}: a div needs exactly one class, got {classes}")
             continue

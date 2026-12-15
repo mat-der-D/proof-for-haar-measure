@@ -1,0 +1,60 @@
+# Chapter 5 mathematics review
+
+The 15 numbered statements match their Lean declarations on the stated domains. The proofs are correct and complete with the earlier material and the repository’s stated set-theoretic background. The later layers have the chapter 5 results they need. The one finding is an incomplete explanation of the Lean correspondence for Definition 5.15.
+
+I checked the local Lean sources by inspection. Mathlib is absent from this copy. The checks of imported representations use the standard Mathlib meanings of `Group`, `IsTopologicalGroup`, `T2Space`, `Set`, `Finset`, `Fin`, `Homeomorph`, and `Equiv`. The repository’s own code corroborates the uses of `Subtype.val`, `Fintype.equivFin`, and `BorelSpace.measurable_eq`. I used the compactness and Borel-measure bridges supplied in chapters 1 and 2 and the corresponding local Lean declarations. The manuscript format and reference checker reported zero errors.
+
+## Finding
+
+### Definition 5.15, Lean remark at line 226 — imprecise
+
+> Lean では、`Haar.IsRegularHaarMeasure` 自体は任意の位相を備えた群について述べ、測度はすべての部分集合で値をもつ。本文の Hausdorff 位相群では `Haar.measurable_open`、`Haar.measurable_compact`、`Haar.measurable_preimage_continuous` によりこれらの値は Borel 集合上の値であり、`BorelSpace.measurable_eq` と `Haar.measure_ext_on_measurable` により五条件は本文と一致する。
+
+The five conditions are equivalent on the manuscript’s domain. The remark leaves the correspondence from a manuscript measure to a Lean measure implicit. `Haar.measure_ext_on_measurable` proves uniqueness given agreement on measurable sets. The existence bridge is `Haar.exists_measure_of_measurable_values`, already named in the remark to Definition 2.16. The remark also leaves the explicit `[BorelSpace G]` hypothesis implicit, and 「これらの値」 can refer to all the subset evaluations just mentioned. Only evaluations in the five fields need to lie on the Borel domain. The Lean predicate itself requires a group, a topology and the Borel measurable structure, and its type permits groups without continuity of the operations or Hausdorffness.
+
+**Fix.** State that `BorelSpace.measurable_eq` identifies the Lean measurable sets with the Borel sets and that on the manuscript’s Hausdorff topological groups the displayed five fields use only Borel values. Refer to Definition 2.16’s Lean remark for the two-way restriction and extension correspondence. `Haar.measure_zero_apply` and extensionality identify zero on either side, giving the equivalence of the nonzero conditions. For the regularity fields, say that the inner binders in Lean range over proofs of the displayed constraints, so the surviving indices are exactly the open supersets and compact subsets in print. This follows from the lower- and upper-bound rules for indexed infima and suprema, as used in the private proofs `CompactContent.measure_outer_regular` and `CompactContent.measure_inner_regular` in `Haar/Measure/CompactContent.lean`.
+
+## Numbered items and proofs
+
+| Item | Statement and Lean correspondence | Proof or construction |
+| --- | --- | --- |
+| 5.1 `Haar.leftTranslate` | Pass. The image is by multiplication by (g) on the left, for every subset of a group, including the empty set. | Definition. |
+| 5.2 `Haar.setProduct` | Pass. The first witness is from (A) and the second from (B), in that order. (V^2) is (VV). An empty factor gives the empty product set. | Definition. |
+| 5.3 `Haar.leftTranslate_eq_preimage` | Pass. The inverse-image map multiplies by (g^{-1}), and the declaration needs only a group. | Pass. Both inclusions use the left cancellation identities derived at the start of the chapter. They work for the empty set. |
+| 5.4 `Haar.continuous_leftMul` | Pass. The ambient assumption is a topological group and (g) is arbitrary. | Pass. The first coordinate of the rectangle stays fixed at (g), so every (y) in its second factor maps into (O). An empty inverse image satisfies Lemma 1.2 vacuously. |
+| 5.5 `Haar.leftTranslateHomeomorph` | Pass. `Homeomorph.toEquiv` exposes the `Equiv.toFun` and `Equiv.invFun` filled by left multiplication by (g) and (g^{-1}), respectively. | Pass. The two inverse identities give bijectivity and Lemma 5.4 gives continuity in both directions. |
+| 5.6 `Haar.isOpen_leftTranslate` | Pass. The hypothesis is openness of (U) and the conclusion concerns its image by an arbitrary left translation. | Pass. Lemma 5.3 turns the image into an inverse image by the continuous inverse from Definition 5.5. The empty open set is covered. |
+| 5.7 `Haar.compact_leftTranslate` | Pass. The conclusion concerns the translated compact set in any topological group. | Pass. (gK) is the continuous image under (L_g) by Definitions 5.1 and 5.5 and Lemma 5.4. Lemma 1.8 applies, including when (K) is empty. |
+| 5.8 `Haar.finite_translate_cover` | Pass. The hypothesis is nonempty interior of (V), and the `Finset G` is the finite set of centers, allowed to be empty. | Pass. ((xv^{-1})v=x) places (x) in the left translate of the interior with center (xv^{-1}). Replacing the interior by (V) preserves covering. Repeated cover sets cause no issue, and an empty (K) admits the empty selection. |
+| 5.9 `Haar.finite_centered_translate_cover` | Pass. An open neighborhood means open and containing (1). `Fin n → K` gives one center in (K) for each index, and allows repeated centers. `Fintype.equivFin` enumerates the finite selection of subtype indices, and `Subtype.val` gives their underlying values. | Pass. (x1=x) gives the cover by centers in (K). A finite selection can be enumerated, (n=0) handles empty (K), and equal translates at different indices do not affect covering or the later first-index choice. |
+| 5.10 `Haar.SymmetricOpenOne` | Pass. Openness, membership of (1), and closure under inversion are the three exact conjuncts. A group with a topology suffices for the definition. | Definition. |
+| 5.11 `Haar.exists_sym_square_subset` | Pass. The premise is that (U) is open and contains (1). The conclusion gives a single symmetric open identity neighborhood with (VV\subseteq U). | Pass. At ((1,1)), (V\subseteq A\cap B) puts each factor in the correct rectangle coordinate. Involution gives inversion closure of (S\cap\iota^{-1}(S)). |
+| 5.12 `Haar.exists_right_thickening` | Pass. Compact (K\subseteq O) with (O) open yields one symmetric identity neighborhood satisfying (KV\subseteq O). Lean obtains this from a private two-sided lemma. | Pass. Choose rectangles as permitted by the background in decomposition layer 0, take a finite subcover, and intersect the corresponding identity neighborhoods. For the empty selection (S=G) and (K=\varnothing). Equal cover sets at different indices retain their associated identity neighborhoods. |
+| 5.13 `Haar.exists_left_thickening` | Pass. The product is (WK), with the same assumptions as in 5.12. Lean takes the other conclusion of the private two-sided lemma. | Pass. (\iota(K)\subseteq\iota^{-1}(O)) by involution, and the right-thickening inclusion gives (k^{-1}w^{-1}\in\iota^{-1}(O)). Inverting gives (wk\in O) in the required order. The empty case is vacuous. |
+| 5.14 `Haar.exists_separating_neighborhood` | Pass. Hausdorffness, compactness of both sets and disjointness are present. The same (V) works for every subset (U\subseteq V) and every (g), as in Lean’s negated conjunction of nonemptiness. | Pass. (L) is closed by Theorem 1.9. The displacement (u^{-1}v\in V^2\subseteq T) takes (k) to $\ell$ on the right. If (K), (L), or (U) is empty the two intersection witnesses cannot exist. |
+| 5.15 `Haar.IsRegularHaarMeasure` | Pass on Hausdorff topological groups with the Borel structure. The preimage convention, strict finiteness, and the two families of admissible approximating sets match the Lean fields. The whole space is an admissible outer index and the empty compact is an admissible inner index, even for an empty target. See the finding on the remark. | Definition. The Borel-domain justification and the image-form equivalence pass below. |
+
+## Unnumbered mathematics
+
+- The group axioms give the stated uniqueness, inverse identities, and reversal of factors under inversion. The topological-group definition uses the product topology already constructed in Chapter 1. Hausdorffness and local compactness use their earlier meanings.
+- The real additive example checks joint continuity using the strict triangle bound and Lemma 1.14. The inversion and translation arguments use the inverse images of intervals and the decomposition of real open sets into unions of intervals. The example ( [0,1]+(-1,1)=(-1,2) ) includes both endpoints of ([0,1]) in its middle case and excludes the endpoints of the resulting interval.
+- The definitions of (L_g), bijection, inverse map and homeomorphism support the construction in 5.5. The displacement motivating symmetry and the local rectangle observation motivating uniform thickening both follow from the group laws and the product basis.
+- The paragraph before 5.15 establishes the domain of all measure evaluations. Opens are Borel by Lemma 2.13, compacts by Hausdorffness and Lemma 2.14, and inverse images of Borel sets by Lemmas 5.4 and 2.15. The following equivalence with $\mu(gA)=\mu(A)$ applies 5.3 and replaces (g) by (g^{-1}) in either direction. In particular (gA) is itself Borel.
+- The finite discrete example is correct. Singletons in the product are open rectangles, all subsets of the group are Borel, and pairwise disjointness bounds the number of nonempty terms by $\lvert G\rvert$, even when the empty set repeats. The infinite sum equals the finite support sum by Lemma 2.4. Bijection preserves cardinality, and the target set itself supplies each regularity bound in the discrete finite setting. The identity singleton gives nonzero mass.
+
+## Later uses and references
+
+The `DECOMPOSITION.md` IDs in the Uses columns are planning IDs. This is the mapping for every layer 5 input listed by a later layer, including the associated Borel-preimage use in the layer 6 prose.
+
+| Layer 5 plan ID | Chapter 5 result available to later chapters |
+| --- | --- |
+| 5.1 and 5.2 | Definitions 5.1 and 5.2 for translates and ordered products. |
+| 5.3 | Definition 5.10 for the symmetric open identity-neighborhood indices in Chapter 7 and the symmetric rectangle factors in Chapter 8. Nonempty interior follows from the Chapter 1 identity for open sets. Finite intersections preserve the three defining conditions, including the empty intersection (G), by Lemma 1.1 and the definition. |
+| 5.4a, 5.4b, 5.4c | Lemmas 5.4, 5.3 and 5.6. They give Borel inverse images together with Lemma 2.15, and identify inverse images of open sets as open translates for the reindexing in Chapter 9. The image form of invariance used in Chapter 8 is given after 5.15. |
+| 5.5, 5.6 | Lemma 5.7 supplies compactness of translates for the compact-content and rectangle arguments. Plan 5.6 is the Lean packaging of this operation as `translateCompact`. |
+| 5.7, 5.7a | Theorem 5.8 supplies the finite covers for existence and positivity. Lemma 5.9 supplies the centered, enumerated cover for the first-containing-index partition. |
+| 5.8, 5.9, 5.10 | Lemma 5.11, Theorem 5.12 and Lemma 5.13 give the square, right-thickening and left-thickening inclusions for the rectangle comparisons. Finite intersections give a common neighborhood when required. |
+| 5.11 | Theorem 5.14 supplies a whole tail of neighborhoods with separated translates, as required for the disjoint-additivity comparison in Chapter 7. |
+| 5.12 | Definition 5.15 supplies all five fields for positivity, the final existence statement, and the transfer of proportionality from compacts to opens and then Borel sets. |
+
+Every earlier-chapter citation in Chapter 5 points to the right item and kind. The topology proofs use Lemmas 1.1 and 1.2 for openness, Definition 1.3 for finite subcovers, Lemma 1.8 for compact images, Theorem 1.9 for compact closedness, and Lemma 1.14 for rectangles. The measure section correctly uses Lemmas 2.13–2.15 and Definition 2.16. The chapter’s internal numbered references also resolve correctly. Chapters 1 and 2 supply all the earlier manuscript results used in Chapter 5.

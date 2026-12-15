@@ -63,3 +63,26 @@ The Japanese terms of the text (`GUIDE.md` §5). A chapter that introduces a ter
 | 上界 | upper bound | `∀ A ∈ C, A ⊆ B` for a chain `C` | 第4章「有限交叉性を保つ拡張」 |
 | 極大 | maximal | `Maximal` | 第4章「有限交叉性を保つ拡張」 |
 | Zorn の補題 | Zorn's lemma | `zorn_subset_nonempty` | 事実 4.3 |
+| 外測度 | outer measure | `MeasureTheory.OuterMeasure` | 定義 3.1 |
+| 可算劣加法性 | countable subadditivity | `Haar.outer_subadditive` for outer measures | 補題 3.2 |
+| 外測度 $m$ に関して可測 | measurable with respect to the outer measure $m$ | `Haar.SplitsOuter m A` | 定義 3.3 |
+| Carathéodory の条件 | Carathéodory's condition | `Haar.SplitsOuter` | 定義 3.3 |
+| Carathéodory の判定法 | Carathéodory's criterion | `Haar.splitsOuter_of_le` for the one-sided test | 補題 3.4 の前 |
+| 群、群の元 | group, group element | `Group G`, `a : G` | 第5章「群と位相群」 |
+| 乗法、積（群の元） | multiplication, product (of group elements) | `a * b` | 第5章「群と位相群」 |
+| 結合法則（群の積） | associative law (for group multiplication) | `mul_assoc` | 第5章「群と位相群」 |
+| 単位元 | identity element | `1 : G` | 第5章「群と位相群」 |
+| 逆元、逆元を取る写像 | inverse element, inversion | `a⁻¹`, `fun x => x⁻¹` | 第5章「群と位相群」 |
+| 位相群 | topological group | `[Group G] [TopologicalSpace G] [IsTopologicalGroup G]` | 第5章「群と位相群」 |
+| Hausdorff 位相群、局所コンパクトな Hausdorff 位相群 | Hausdorff topological group, locally compact Hausdorff topological group | Topological group with `T2Space G`, also `LocallyCompactSpace G` in the locally compact case | 第5章「群と位相群」 |
+| 左移動（集合） | left translate (of a set) | `Haar.leftTranslate g A` | 定義 5.1 |
+| 集合の積 | set product | `Haar.setProduct` | 定義 5.2 |
+| 全単射 | bijection | `Function.Bijective`, `Equiv` | 第5章「左移動と積」 |
+| 逆写像 | inverse map | `Equiv.invFun` | 第5章「左移動と積」 |
+| 同相写像 | homeomorphism | `Homeomorph`, `Haar.leftTranslateHomeomorph` for left translation | 第5章「左移動と積」 |
+| 単位元の対称な開近傍、対称性（逆元について） | symmetric open identity neighborhood, symmetry under inversion | `Haar.SymmetricOpenOne` | 定義 5.10 |
+| 正則左 Haar 測度 | regular left Haar measure | `Haar.IsRegularHaarMeasure` | 定義 5.15 |
+| 左不変、左不変性（測度） | left invariant, left invariance (of a measure) | `Haar.IsRegularHaarMeasure.leftInvariant` | 定義 5.15 |
+| コンパクト集合上で有限 | finite on compact sets | `Haar.IsRegularHaarMeasure.finiteOnCompacts` | 定義 5.15 |
+| 外正則、外正則性（Borel 集合上） | outer regular, outer regularity (on Borel sets) | `Haar.IsRegularHaarMeasure.outerRegular` | 定義 5.15 |
+| 内正則、内正則性（開集合上） | inner regular, inner regularity (on open sets) | `Haar.IsRegularHaarMeasure.innerRegularOnOpens` | 定義 5.15 |

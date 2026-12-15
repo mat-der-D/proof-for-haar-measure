@@ -28,4 +28,4 @@ Any other choice between technical options is decided by the agents, with the re
 
 ## Nothing private in the repository
 
-**The repository is published whole.** No file, log entry, code comment or commit message names or describes a non-public project or resource, or holds personal details such as local paths, account names or e-mail addresses.
+**The repository is published whole.** No file, log entry, code comment or commit message names or describes a non-public project or resource, or holds personal details such as local paths, account names or e-mail addresses. The repository's own public URL is the exception: the document names it so that its reader can trace each result to Lean (`CONCEPT.md` §5).

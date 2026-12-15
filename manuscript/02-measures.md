@@ -162,7 +162,7 @@ $X$ は空集合の補集合なので可測である。
 :::
 
 ::: proof
-$J$ の添字を一つずつ並べ、その順に対応する可測集合を列の先頭から置く。残りの項は空集合とする。新しく加えた空集合は可測であり、和集合を変えない。$J=\varnothing$ ならば、すべての項を空集合にすればよい。定義 2.7 の列に対する条件から、もとの和集合は可測である。
+$J$ の添字を $j_0,\dots,j_{n-1}$ と並べる。$k<n$ では $B_k=A_{j_k}$ とし、$k\ge n$ では $B_k=\varnothing$ とする。$J=\varnothing$ のときは $n=0$ である。列 $(B_k)_{k\in\mathbb N}$ の各項は可測なので、定義 2.7 により $\bigcup_{k\in\mathbb N}B_k$ は可測である。これは $\bigcup_{i\in J}A_i$ に等しい。
 :::
 
 ::: {.lemma n="2.9" lean="Haar.measurable_sdiff_pair"}
@@ -183,9 +183,9 @@ $B^c$ は可測であり、$A\cap B=A\setminus B^c$ なので補題 2.9 を使�
 
 位相空間 $X$ で測度を作るときには、開集合に値を与えたい。そこで、開集合をすべて含む σ-加法族のうち、包含関係で最小のものを作る。
 
-開集合をすべて含む σ-加法族を全部集め、その共通部分を $\mathcal B$ とおく。全部分集合からなる σ-加法族があるので、この集まりは空でない。$\mathcal B$ の元は、集めたどの σ-加法族にも属する $X$ の部分集合である。
+開集合をすべて含む σ-加法族の全体を $\mathfrak S$ とする。全部分集合からなる σ-加法族があるので、$\mathfrak S$ は空でない。$\mathfrak S$ の元すべての共通部分を $\mathcal B=\bigcap_{\mathcal S\in\mathfrak S}\mathcal S$ とおく。
 
-$\varnothing$ は集めたどの族にも属するので $\mathcal B$ に属する。$A$ が $\mathcal B$ に属するとき、$A^c$ も集めたどの族にも属する。列 $(A_i)_{i\in\mathbb N}$ の各項が $\mathcal B$ に属するとき、各項は集めたどの族にも属する。その各族は列の和集合も含むので、$\bigcup_i A_i$ は $\mathcal B$ に属する。よって $\mathcal B$ は σ-加法族である。どの開集合も集めた族すべてに属するから $\mathcal B$ に属する。$\mathcal B$ は共通部分なので、集めた各族に含まれる。よって、求める最小の σ-加法族である。
+任意の $\mathcal S\in\mathfrak S$ について $\varnothing\in\mathcal S$ なので、$\varnothing\in\mathcal B$ である。$A\in\mathcal B$ ならば各 $\mathcal S\in\mathfrak S$ で $A\in\mathcal S$ だから、$A^c\in\mathcal S$ である。よって $A^c\in\mathcal B$ である。列 $(A_i)_{i\in\mathbb N}$ の各項が $\mathcal B$ に属するときも、各 $\mathcal S\in\mathfrak S$ がすべての $A_i$ を含むので、$\bigcup_i A_i\in\mathcal S$ である。よって $\bigcup_i A_i\in\mathcal B$ であり、$\mathcal B$ は σ-加法族である。どの開集合もすべての $\mathcal S\in\mathfrak S$ に属するから $\mathcal B$ に属する。共通部分の定義により各 $\mathcal S\in\mathfrak S$ について $\mathcal B\subseteq\mathcal S$ なので、$\mathcal B$ が求める最小の σ-加法族である。
 
 ::: {.definition n="2.11" lean="borel"}
 位相空間 $X$ の開集合をすべて含む最小の σ-加法族を **Borel σ-加法族** という。その元を **Borel 集合** という。
@@ -272,7 +272,9 @@ Lean では、`MeasureTheory.Measure` はすべての部分集合に値をもつ
 同じ σ-加法族上の二つの測度は、各可測集合に対する値が等しければ等しい。
 
 ::: example
-点 $p\in X$ を固定し、可測集合 $A$ の値を、$p\in A$ ならば $1$、そうでなければ $0$ とする。空集合の値は $0$ である。互いに素な可測集合の列の和集合が $p$ を含むならば、ちょうど一つの項が $p$ を含む。その添字だけを $J$ に取って補題 2.4 を使うと、可算加法性の式の両辺は $1$ になる。和集合が $p$ を含まないときは、$J=\varnothing$ として同じ補題を使うと、両辺は $0$ になる。こうして得られる測度を点 $p$ における **Dirac 測度** という。
+点 $p\in X$ を固定する。可測集合 $A$ に対し、$p\in A$ ならば $\delta_p(A)=1$、そうでなければ $\delta_p(A)=0$ とする。$\delta_p(\varnothing)=0$ である。
+
+互いに素な可測集合の列 $(A_i)_{i\in\mathbb N}$ を取る。$p\in\bigcup_i A_i$ ならば、$p\in A_k$ となる添字 $k$ がただ一つある。補題 2.4 を $J=\{k\}$ に使うと、$\sum_i\delta_p(A_i)=\delta_p(A_k)=1$ となり、$\delta_p(\bigcup_i A_i)$ と一致する。$p\notin\bigcup_i A_i$ ならば、$J=\varnothing$ として同じ補題を使うと、どちらの値も $0$ になる。こうして得られる測度 $\delta_p$ を点 $p$ における **Dirac 測度** という。
 :::
 
 すべての可測集合の値を $0$ とする関数は、定理 2.1 により可算加法性を満たす。これを **零測度** といい、$0$ と書く。

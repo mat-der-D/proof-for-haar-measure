@@ -63,7 +63,7 @@ $\mathcal F$ を、$I$ の部分集合からなる族で、有限交叉性をも
 ::: proof
 まず、次の主張を示す。$B\subseteq I$ が $\mathcal F$ のどの有限部分族の共通部分とも交わるならば、$B\in\mathcal F$ である。
 
-この仮定のもとで、$\mathcal F\cup\{B\}$ は有限交叉性をもつ。実際、その有限部分族から $B$ を除いた残りは $\mathcal F$ の有限部分族である。残りの共通部分と $B$ が交わるので、もとの有限部分族のすべての集合に共通する添字がある。極大性から $\mathcal F\cup\{B\}=\mathcal F$ となり、$B\in\mathcal F$ である。
+この仮定のもとで、$\mathcal F\cup\{B\}$ は有限交叉性をもつ。実際、$\mathcal F\cup\{B\}$ の任意の有限部分族 $\mathcal D$ に対し、$\mathcal D\setminus\{B\}$ は $\mathcal F$ の有限部分族である。仮定により、$\mathcal D\setminus\{B\}$ のすべての集合と $B$ に属する添字 $i$ がある。よって $i$ は $\mathcal D$ のすべての集合に属する。極大性から $\mathcal F\cup\{B\}=\mathcal F$ となり、$B\in\mathcal F$ である。
 
 1 を示す。$A\in\mathcal F$ かつ $A\subseteq B\subseteq I$ とする。$\mathcal F$ の任意の有限部分族に $A$ を加えても、有限交叉性により共通の添字がある。その添字は $A$ に、したがって $B$ にも入る。よってこの主張から $B\in\mathcal F$ である。
 
@@ -95,7 +95,7 @@ $A_{j,a}$ と $I\setminus A_{j,h(j)+\varepsilon}$ の共通部分は補題 4.5 �
 $$
 h(j)-\varepsilon<a\le f_i(j)<h(j)+\varepsilon
 $$
-だから、$|f_i(j)-h(j)|<\varepsilon$ である。よって補題 4.5 の 1 により、集合 $\{i\in I\mid |f_i(j)-h(j)|<\varepsilon\}$ も $\mathcal F$ に属する。
+だから、$|f_i(j)-h(j)|<\varepsilon$ である。この不等式を満たす添字の集合を $D_{j,\varepsilon}=\{i\in I\mid |f_i(j)-h(j)|<\varepsilon\}$ とおく。補題 4.5 の 1 により $D_{j,\varepsilon}\in\mathcal F$ である。
 
-すべての $j\in J$ についてこの上限を取って $h\colon J\to\mathbb R$ を定める。定義 4.2 の条件を確かめるために、任意の $T\in\mathcal T$、有限集合 $E\subseteq J$、$\varepsilon>0$ を取る。$T$ は $\mathcal F$ に属し、各 $j\in E$ について $\{i\in I\mid |f_i(j)-h(j)|<\varepsilon\}$ も同じ $\mathcal F$ に属する。$T$ とこれらの集合は合わせて有限個なので、有限交叉性によりすべてに共通する $i$ がある。この一つの $i$ が $T$ に属し、$E$ のすべての座標で誤差を $\varepsilon$ 未満にする。
+すべての $j\in J$ についてこの上限を取って $h\colon J\to\mathbb R$ を定める。定義 4.2 の条件を確かめるために、任意の $T\in\mathcal T$、有限集合 $E\subseteq J$、$\varepsilon>0$ を取る。$T$ と各 $D_{j,\varepsilon}$ （$j\in E$）は $\mathcal F$ に属する。これらは合わせて有限個なので、有限交叉性により $i\in T\cap\bigcap_{j\in E} D_{j,\varepsilon}$ となる $i$ がある。各 $j\in E$ について $i\in D_{j,\varepsilon}$ だから、$|f_i(j)-h(j)|<\varepsilon$ である。
 :::

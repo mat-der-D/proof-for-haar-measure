@@ -16,7 +16,7 @@
 :::
 
 ::: {.remark .lean}
-Lean では、補題 1.11 の注にある `Haar.CompactSet X` を `mass` の定義域とし、値は非負実数型に取る。非負拡張実数型に移したとき、加法と順序の対応は `ENNReal.coe_add` と `ENNReal.coe_le_coe` が、有限であることは `ENNReal.coe_lt_top` が示す。
+Lean では、補題 1.11 の注にある `Haar.CompactSet X` を `mass` の定義域とし、値は非負実数型に取る。
 :::
 
 開集合の値は、その中に入るコンパクト集合の値の上限とする。ここでは非負の実数 $h(K)$ を $[0,\infty]$ の有限な元とみなす。第9章では任意の部分集合について左移動の前後でこの値を比べる。
@@ -30,7 +30,7 @@ $$
 :::
 
 ::: {.remark .lean}
-Lean では、`Haar.CompactSet X` の要素 $K$ に加え、`K.val` が $B$ に含まれることの証明にも上限の添字を取る。`le_iSup` と `iSup_le` を各添字に用いると、本文と同じく、$B$ に含まれるコンパクト集合の値すべての最小の上界になる。
+Lean では、`Haar.CompactSet X` の要素 $K$ に加え、`K.val` が $B$ に含まれることの証明にも上限の添字を取る。
 :::
 
 次に、$A$ を含む開集合の値 $b(U)$ の下限を $A$ の値とする。
@@ -44,7 +44,7 @@ $$
 :::
 
 ::: {.remark .lean}
-Lean では、集合 $U$ に加え、$A\subseteq U$ と $U$ が開集合であることの証明にも下限の添字を取る。`iInf_le` と `le_iInf` を各添字に用いると、本文と同じく、条件を満たす $U$ の値すべての最大の下界になる。
+Lean では、集合 $U$ に加え、$A\subseteq U$ と $U$ が開集合であることの証明にも下限の添字を取る。
 :::
 
 ::: example
@@ -52,7 +52,7 @@ Lean では、集合 $U$ に加え、$A\subseteq U$ と $U$ が開集合であ�
 
 $h(K)=1$ ならば $0\in K$ である。実際、定理 1.9 により $K$ は閉集合である。$0$ が補集合にあれば、十分大きい $n$ について $1/n$ はその開集合に入るので、$K$ が含む $1/n$ は有限個に限られる。よって互いに素な二つのコンパクト集合のうち、値 $1$ を取るものは高々一つであり、和集合の値は二つの値の和に等しい。以上から $h$ は内容である。
 
-$0$ を含む開集合 $U$ には、十分小さい $r>0$ を取るとコンパクトな閉区間 $[0,r]$ が含まれる。この区間は $1/n$ を無限個含むので $b(U)\ge h([0,r])=1$ である。どのコンパクト集合の内容も $1$ 以下だから、$b(U)=1$ となる。一点集合 $\{0\}$ は閉区間 $[0,0]$ なのでコンパクトであり、その内容は $h(\{0\})=0$ である。よって $m^*(\{0\})=1>0=h(\{0\})$ である。補題 2.14 により $\{0\}$ は Borel 集合なので、定理 6.9 の測度 $\mu$ についても $h(\{0\})<\mu(\{0\})$ となる。
+$0$ を含む開集合 $U$ には、十分小さい $r>0$ を取るとコンパクトな閉区間 $[0,r]$ が含まれる。この区間は $1/n$ を無限個含むので $b(U)\ge h([0,r])=1$ である。どのコンパクト集合の内容も $1$ 以下だから、$b(U)=1$ となる。一点集合 $\{0\}$ は閉区間 $[0,0]$ なのでコンパクトであり、その内容は $h(\{0\})=0$ である。よって $m^*(\{0\})=1>0=h(\{0\})$ である。
 :::
 
 ## 可算劣加法性
@@ -116,11 +116,11 @@ $$
 $$
 である。最後の不等式では、定理 2.1 により $m^*(A_i)$ の最初の $n$ 項の和が $S$ 以下であることを使った。補題 2.3 により左辺の上限は $\sum_{i=0}^{\infty}b(U_i)$ である。よって $m^*(\bigcup_i A_i)\le S+\varepsilon$ を得る。
 
-$\varepsilon=1$ の場合から $m^*(\bigcup_i A_i)$ は有限である。任意の $\varepsilon>0$ について上の不等式が成り立つから、$\varepsilon\to0$ とすれば $m^*(\bigcup_i A_i)\le S$ となる。
+$\varepsilon=1$ の場合から $m^*(\bigcup_i A_i)$ は有限である。上の不等式は任意の $\varepsilon>0$ で成り立つので、実数の範囲で $\varepsilon\to0$ とすれば $m^*(\bigcup_i A_i)\le S$ となる。
 :::
 
-::: {.definition n="6.6" lean="Haar.CompactContent.outerMeasure"}
-局所コンパクトな Hausdorff 空間 $X$ 上の内容 $h$ に対し、定義 6.3 の関数 $m^*$ は定義 3.1 の三つの条件を満たす。この関数で定まる外測度も $m^*$ と書く。
+::: {.proposition n="6.6" lean="Haar.CompactContent.outerMeasure"}
+局所コンパクトな Hausdorff 空間 $X$ 上の内容 $h$ に対し、定義 6.3 の $m^*$ は $X$ の外測度である。
 :::
 
 ::: proof
@@ -132,7 +132,7 @@ $A\subseteq B$ とする。$B$ を含む開集合 $U$ は $A$ も含むので、
 :::
 
 ::: {.remark .lean}
-Lean では、外測度を `OuterMeasure` にまとめ、値を与える欄 `OuterMeasure.measureOf` に `Haar.CompactContent.outerValue` を入れる。集合 $A$ での値はこの欄で定まるので、定義 6.3 の値 $m^*(A)$ と一致する。
+Lean では、定義 `Haar.CompactContent.outerMeasure` が `Haar.CompactContent.outerValue` に定義 3.1 の三つの条件の証明を添えて外測度を作る。
 :::
 
 ::: {.lemma n="6.7" lean="Haar.CompactContent.outerMeasure_apply_open"}
@@ -156,11 +156,11 @@ $U$ 自身も $U$ を含む開集合なので、定義 6.3 により $m^*(U)\le 
 
 コンパクト集合 $K\subseteq W\cap U$ を取る。定理 1.9 により $K$ は閉集合なので、$W\setminus K=W\cap K^c$ は開集合である。また $K\subseteq U$ だから、$A\setminus U$ の点は $W$ に属し、$K$ には属さない。よって定義 6.3 により $m^*(A\setminus U)\le b(W\setminus K)$ である。
 
-任意のコンパクト集合 $J\subseteq W\setminus K$ について、$K$ と $J$ は互いに素であり、その和集合は $W$ に含まれるコンパクト集合である。したがって
+任意のコンパクト集合 $K'\subseteq W\setminus K$ について、$K$ と $K'$ は互いに素であり、その和集合は $W$ に含まれるコンパクト集合である。したがって
 $$
-h(K)+h(J)=h(K\cup J)\le b(W)
+h(K)+h(K')=h(K\cup K')\le b(W)
 $$
-である。この左辺の上限を $J$ について取る。空集合も $J$ に取れるので、補題 2.5 により上限は $h(K)+b(W\setminus K)$ に等しい。$m^*(A\setminus U)\le b(W\setminus K)$ と合わせると
+である。この左辺の上限を $K'$ について取る。空集合も $K'$ に取れるので、補題 2.5 により上限は $h(K)+b(W\setminus K)$ に等しい。$m^*(A\setminus U)\le b(W\setminus K)$ と合わせると
 $$
 h(K)+m^*(A\setminus U)\le h(K)+b(W\setminus K)\le b(W)
 $$
@@ -170,12 +170,12 @@ $$
 $$
 m^*(A\cap U)+m^*(A\setminus U)\le b(W)
 $$
-となる。これは $A$ を含むすべての開集合 $W$ について成り立つので、右辺の下限 $m^*(A)$ も左辺以上である。補題 3.4 により、$U$ は $m^*$ に関して可測である。
+となる。これは $A$ を含むすべての開集合 $W$ について成り立つので、左辺は、その下限 $m^*(A)$ 以下である。補題 3.4 により、$U$ は $m^*$ に関して可測である。
 :::
 
 ## Borel 測度と正則性
 
-Hausdorff 空間では、開集合とコンパクト集合は補題 2.13 と補題 2.14 により Borel 集合である。この空間上の Borel 測度が、コンパクト集合上で有限であり、Borel 集合上で外正則かつ開集合上で内正則であるとき、**正則 Borel 測度** という。これらは定義 5.15 にある有限性と正則性の条件である。
+Hausdorff 空間では、開集合とコンパクト集合は補題 2.13 と補題 2.14 により Borel 集合である。この空間上の Borel 測度が、コンパクト集合上で有限であり、Borel 集合上で外正則かつ開集合上で内正則であるとき、**正則 Borel 測度** という。これらは定義 5.14 にある有限性と正則性の条件である。
 
 ::: {.theorem n="6.9" lean="Haar.CompactContent.exists_regular_extension"}
 局所コンパクトな Hausdorff 空間 $X$ 上の内容 $h$ に対し、次の四つの条件を満たす Borel 測度 $\mu$ が存在する。
@@ -201,7 +201,7 @@ Hausdorff 空間では、開集合とコンパクト集合は補題 2.13 と補�
 
 コンパクト集合 $K$ を取る。補題 2.14 により $K$ は Borel 集合だから、$\mu(K)=m^*(K)$ である。任意の開集合 $U\supseteq K$ について、$K$ は $U$ に含まれるコンパクト集合なので $h(K)\le b(U)$ である。これらの $U$ について下限を取ると $h(K)\le m^*(K)$ となる。
 
-次に、定理 1.12 を開集合 $X$ とコンパクト集合 $K$ に適用し、$K\subseteq\operatorname{int} L\subseteq L$ となるコンパクト集合 $L$ を取る。$\operatorname{int} L$ は $K$ を含む開集合なので、$m^*(K)\le b(\operatorname{int} L)$ である。また、$\operatorname{int} L$ に含まれるコンパクト集合 $J$ は $L$ に含まれるから、内容の単調性により $h(J)\le h(L)$ である。よって
+次に、定理 1.12 を開集合 $X$ とコンパクト集合 $K$ に適用し、$K\subseteq\operatorname{int} L\subseteq L$ となるコンパクト集合 $L$ を取る。$\operatorname{int} L$ は $K$ を含む開集合なので、$m^*(K)\le b(\operatorname{int} L)$ である。また、$\operatorname{int} L$ に含まれるコンパクト集合 $K'$ は $L$ に含まれるから、内容の単調性により $h(K')\le h(L)$ である。よって
 $$
 \mu(K)=m^*(K)\le b(\operatorname{int} L)\le h(L)<\infty
 $$
@@ -220,5 +220,7 @@ $$
 :::
 
 ::: {.remark .lean}
-Lean では、`BorelSpace.measurable_eq` により可測集合と Borel 集合が一致し、定義 2.16 の注にある `Haar.exists_measure_of_measurable_values` が可測集合上の値に合う測度を与え、`Haar.measure_ext_on_measurable` がその値で測度が決まることを示す。条件 2 の $K$ は定義 6.1 の注の `Haar.CompactSet X` の要素であり、条件 3 の下限は集合 $U$ と包含・開性の証明を、条件 4 の上限は集合 $K$ と包含・コンパクト性の証明を添字に取る。
+Lean では、補題 2.13 と定義 2.16 の注のとおり、Borel 集合上の値を通じて、ここで作る測度と本文の測度が対応する。
 :::
+
+定義 6.3 の後の実数直線の例では、コンパクト集合 $\{0\}$ は補題 2.14 により Borel 集合なので、条件 1 から $h(\{0\})<m^*(\{0\})=\mu(\{0\})$ となり、条件 2 の最初の不等号は等号に置き換えられない。

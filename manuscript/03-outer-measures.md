@@ -151,19 +151,13 @@ $i<j$ ならば、$B_i$ は $A_i$ に含まれ、$B_j$ は $A_i$ と交わらな
 :::
 
 ::: {.theorem n="3.7" lean="Haar.measure_of_outer"}
-集合 $X$ の外測度 $m$ と σ-加法族 $\mathcal T$ に対し、$\mathcal T$ のすべての元が $m$ に関して可測であるとする。このとき $\mathcal T$ 上の測度 $\mu$ が存在し、任意の $A\in\mathcal T$ について $\mu(A)=m(A)$ となる。
+集合 $X$ の外測度 $m$ と σ-加法族 $\mathcal M$ に対し、$\mathcal M$ のすべての元が $m$ に関して可測であるとする。このとき $\mathcal M$ 上の測度 $\mu$ が存在し、任意の $A\in\mathcal M$ について $\mu(A)=m(A)$ となる。
 :::
 
 ::: proof
-$\mathcal T$ の各元 $A$ に対して $\mu(A)=m(A)$ とおく。$\mu(\varnothing)=0$ は外測度の条件から従う。$\mathcal T$ の元からなる互いに素な列 $(A_i)_{i\in\mathbb N}$ を取り、$S=\bigcup_i A_i$ とおく。$\mathcal T$ は σ-加法族なので $S\in\mathcal T$ である。仮定より各 $A_i$ は $m$ に関して可測である。補題 3.5 の等式に $E=S$ を入れると、$S\cap S=S$ かつ $S\cap A_i=A_i$ なので
+$\mathcal M$ の各元 $A$ に対して $\mu(A)=m(A)$ とおく。$\mu(\varnothing)=0$ は外測度の条件から従う。$\mathcal M$ の元からなる互いに素な列 $(A_i)_{i\in\mathbb N}$ を取り、$S=\bigcup_i A_i$ とおく。$\mathcal M$ は σ-加法族なので $S\in\mathcal M$ である。仮定より各 $A_i$ は $m$ に関して可測である。補題 3.5 の等式に $E=S$ を入れると、$S\cap S=S$ かつ $S\cap A_i=A_i$ なので
 $$
 \mu(S)=m(S)=\sum_{i=0}^{\infty}m(A_i)=\sum_{i=0}^{\infty}\mu(A_i)
 $$
 が得られる。よって $\mu$ は可算加法性を満たし、定義 2.16 により測度である。
 :::
-
-::: {.remark .lean}
-Lean では、定義 2.16 の注のとおり、測度はすべての部分集合に値をもつ。`Haar.exists_measure_of_measurable_values` が、本文で確かめた二つの条件から、可測集合上で $m$ と一致する測度を与える。
-:::
-
-位相空間 $X$ のすべての開集合が外測度 $m$ に関して可測であるとする。定理 3.6 の σ-加法族はすべての開集合を含むから、定理 2.12 によりすべての Borel 集合を含む。そこで定理 3.7 を Borel σ-加法族に適用すれば、Borel 集合上で $m$ と一致する Borel 測度が得られる。第6章では、外測度を作ってから開集合について条件を確かめ、この手順で Borel 測度を得る。

@@ -49,7 +49,7 @@ $$
 :::
 
 ::: {.remark .lean}
-Lean では、`ennreal_hasSum_iff_rays` が `HasSum` と本文の二つの収束条件との同値を示し、`ennreal_hasSum_finset_sup` がどの族にも極限を与える。非零の項が有限個ならば `tsum_def` が使う有限和は `ennreal_finset_sup_eq_sum_of_support` により本文の上限に等しく、それ以外ならば `tsum_def` が使う極限が `ennreal_eq_finset_sup_of_hasSum` によりその上限に等しい。
+Lean では、和を `tsum` と書き、その定義には `HasSum` で表す収束条件を使う。`Haar.ennreal_tsum_eq_finset_sup` がこの和を有限部分和の上限と結び付け、`HasSum` と本文の二つの収束条件との同値は `Haar/Measure/Basic.lean` で証明している。
 :::
 
 $I$ が有限ならば、有限部分和はどれも $s_I$ 以下であり、$s_I$ 自身も有限部分和である。よって定理 2.1 の和はふつうの有限和 $s_I$ に等しい。
@@ -98,7 +98,7 @@ $$
 
 ## 上限と下限の計算
 
-第3章では、最初の $n$ 個の集合の値の和に、残りに対する一定の値を加えてから上限を取る。第8章と第9章では、値の族に一定の正の数を掛けてから上限や下限を取る。これらの操作を先に行った場合と後に行った場合を比べる。
+第3章では、最初の $n$ 個の集合の値の和に、残りに対する一定の値を加えてから上限を取る。第6章でも、一定の値を加えてから上限を取る。第8章と第9章では、値の族に一定の正の数を掛けてから上限や下限を取る。これらの操作を先に行った場合と後に行った場合を比べる。
 
 ::: {.lemma n="2.5" lean="Haar.ennreal_add_sup"}
 空でない添字集合 $I$ をもつ非負拡張実数の族 $(b_i)_{i\in I}$ と $a\in[0,\infty]$ に対し、
@@ -134,7 +134,7 @@ $I=\varnothing$ の場合も、$c\cdot 0=0$ と $c\cdot\infty=\infty$ により�
 :::
 
 ::: {.remark .lean}
-Lean では、係数 $c$ を非負実数型で取り、積では非負拡張実数型に変換するが、変換後も有限であることは `ENNReal.coe_ne_top` による。逆に、有限な正の非負拡張実数 `a` からは `a.toNNReal` を係数に取れ、その正値性を `ENNReal.toNNReal_pos` が、変換すると元の値に戻ることを `ENNReal.coe_toNNReal` が示す。
+Lean では、係数 $c$ を非負実数型で取り、積では非負拡張実数型に変換するが、変換後も有限であることは `ENNReal.coe_ne_top` による。
 :::
 
 ## σ-加法族と Borel 集合
@@ -166,7 +166,7 @@ $J$ の添字を一つずつ並べ、その順に対応する可測集合を列�
 :::
 
 ::: {.lemma n="2.9" lean="Haar.measurable_sdiff_pair"}
-$A,B$ が可測ならば、**差集合** $A\setminus B=\{x\in A\mid x\notin B\}$ は可測である。
+$A,B$ が可測ならば、$A\setminus B$ は可測である。
 :::
 
 ::: proof

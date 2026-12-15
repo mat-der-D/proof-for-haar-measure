@@ -47,7 +47,7 @@ The Japanese terms of the text (`GUIDE.md` §5). A chapter that introduces a ter
 | 非負拡張実数の和、可算和 | sum of extended nonnegative reals, countable sum | `tsum`, `∑' i, a i` | 第2章「非負拡張実数の和」 |
 | σ-加法族、可測空間 | σ-algebra, measurable space | `MeasurableSpace X` | 定義 2.7 |
 | 可測集合 | measurable set | `MeasurableSet` | 定義 2.7 |
-| 差集合 | set difference | `A \ B` | 補題 2.9 |
+| 差集合 | set difference | `A \ B` | 第1章「開集合と近傍」 |
 | Borel σ-加法族、Borel 集合 | Borel σ-algebra, Borel set | `borel X`, `MeasurableSet` with `BorelSpace X` | 定義 2.11 |
 | 互いに素（集合の族） | pairwise disjoint (family of sets) | `Pairwise` and `Disjoint` | 第2章「測度と有限個の集合」 |
 | 測度、Borel 測度 | measure, Borel measure | `MeasureTheory.Measure X`, with `BorelSpace X` in the Borel case | 定義 2.16 |
@@ -78,18 +78,16 @@ The Japanese terms of the text (`GUIDE.md` §5). A chapter that introduces a ter
 | 左移動（集合） | left translate (of a set) | `Haar.leftTranslate g A` | 定義 5.1 |
 | 集合の積 | set product | `Haar.setProduct` | 定義 5.2 |
 | 全単射 | bijection | `Function.Bijective`, `Equiv` | 第5章「左移動と積」 |
-| 逆写像 | inverse map | `Equiv.invFun` | 第5章「左移動と積」 |
-| 同相写像 | homeomorphism | `Homeomorph`, `Haar.leftTranslateHomeomorph` for left translation | 第5章「左移動と積」 |
-| 単位元の対称な開近傍、対称性（逆元について） | symmetric open identity neighborhood, symmetry under inversion | `Haar.SymmetricOpenOne` | 定義 5.10 |
-| 正則左 Haar 測度 | regular left Haar measure | `Haar.IsRegularHaarMeasure` | 定義 5.15 |
-| 左不変、左不変性（測度） | left invariant, left invariance (of a measure) | `Haar.IsRegularHaarMeasure.leftInvariant` | 定義 5.15 |
-| コンパクト集合上で有限 | finite on compact sets | `Haar.IsRegularHaarMeasure.finiteOnCompacts` | 定義 5.15 |
-| 外正則、外正則性（Borel 集合上） | outer regular, outer regularity (on Borel sets) | `Haar.IsRegularHaarMeasure.outerRegular` | 定義 5.15 |
-| 内正則、内正則性（開集合上） | inner regular, inner regularity (on open sets) | `Haar.IsRegularHaarMeasure.innerRegularOnOpens` | 定義 5.15 |
+| 単位元の対称な開近傍、対称性（逆元について） | symmetric open identity neighborhood, symmetry under inversion | `Haar.SymmetricOpenOne` | 定義 5.9 |
+| 正則左 Haar 測度 | regular left Haar measure | `Haar.IsRegularHaarMeasure` | 定義 5.14 |
+| 左不変、左不変性（測度） | left invariant, left invariance (of a measure) | `Haar.IsRegularHaarMeasure.leftInvariant` | 定義 5.14 |
+| コンパクト集合上で有限 | finite on compact sets | `Haar.IsRegularHaarMeasure.finiteOnCompacts` | 定義 5.14 |
+| 外正則、外正則性（Borel 集合上） | outer regular, outer regularity (on Borel sets) | `Haar.IsRegularHaarMeasure.outerRegular` | 定義 5.14 |
+| 内正則、内正則性（開集合上） | inner regular, inner regularity (on open sets) | `Haar.IsRegularHaarMeasure.innerRegularOnOpens` | 定義 5.14 |
 | コンパクト集合上の内容、内容 | compact content | `Haar.CompactContent` | 定義 6.1 |
 | コンパクト集合にわたる上限 $b$ | supremum over compact subsets (open value) | `Haar.CompactContent.openValue` | 定義 6.2 |
 | 開集合にわたる下限 $m^*$ | infimum over open supersets (outer value) | `Haar.CompactContent.outerValue` | 定義 6.3 |
-| 内容から定めた外測度 $m^*$ | outer measure of a compact content | `Haar.CompactContent.outerMeasure` | 定義 6.6 |
+| 内容から定めた外測度 $m^*$ | outer measure of a compact content | `Haar.CompactContent.outerMeasure` | 命題 6.6 |
 | 正則 Borel 測度 | regular Borel measure | On a Hausdorff space, compact finiteness and the two regularity conditions as in `Haar.CompactContent.exists_regular_extension` | 第6章「Borel 測度と正則性」 |
 | 長方形 | rectangle with measurable sides | `Set.prod` of two measurable sets | 第8章「有限個の長方形」 |
 | 断面 | section (at a fixed second coordinate) | `⋃ i, ⋃ (_ : y ∈ F i), E i` in `Haar.finite_rectangle_bound` | 第8章「有限個の長方形」 |

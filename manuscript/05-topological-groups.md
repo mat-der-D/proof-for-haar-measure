@@ -1,6 +1,6 @@
 # 第5章　位相群のコンパクト集合
 
-実数直線で区間を平行移動するように、群では集合の各点に同じ元を左から掛けて集合を移す。第7章と第8章で使うために、こうして得た有限個の集合でコンパクト集合を覆う方法を示す。開集合に含まれるコンパクト集合の各点に単位元の近傍の元を掛ける。その近傍を十分小さく取れば、すべての積が開集合に収まる。この事実は第8章で使う。最後に、第9章で存在と一意性を示す Haar 測度の条件を定める。
+実数直線で区間を平行移動するように、群では集合の各点に同じ元を左から掛けて集合を移す。第7章と第8章で使うために、こうして得た有限個の集合でコンパクト集合を覆う方法を示す。開集合に含まれるコンパクト集合の各点に単位元の近傍の元を掛ける。その近傍を十分小さく取れば、すべての積が開集合に収まる。この事実は第8章で使う。第7章では、互いに素な二つのコンパクト集合に対し、単位元の近傍を、そのどの左移動も両方の集合とは交わらないように小さく取る。最後に、第9章で存在と一意性を示す Haar 測度の条件を定める。
 
 ## 群と位相群
 
@@ -66,17 +66,7 @@ $O\subseteq G$ を開集合とし、$x\in L_g^{-1}(O)$ を取る。乗法は連�
 各 $y\in B$ について $gy\in AB\subseteq O$ だから、$B\subseteq L_g^{-1}(O)$ である。この逆像の各点がこのような開近傍をもつので、補題 1.2 により $L_g^{-1}(O)$ は開集合である。
 :::
 
-位相空間の間の全単射で、写像とその逆写像がともに連続であるものを **同相写像** という。任意の $x\in G$ について $g^{-1}(gx)=x$ と $g(g^{-1}x)=x$ だから、$L_g$ と $L_{g^{-1}}$ は互いに逆である。補題 5.4 により、どちらも連続である。
-
-::: {.definition n="5.5" lean="Haar.leftTranslateHomeomorph"}
-各 $g\in G$ に対し、左から $g$ を掛ける同相写像を、写像 $L_g\colon x\mapsto gx$ と逆写像 $L_{g^{-1}}\colon x\mapsto g^{-1}x$ の組として定める。
-:::
-
-::: {.remark .lean}
-Lean では、`Homeomorph` は写像と逆写像を連続性の証明と組にする。`Homeomorph.toEquiv` で取り出した全単射の `Equiv.toFun` と `Equiv.invFun` が本文の二つの写像である。
-:::
-
-::: {.lemma n="5.6" lean="Haar.isOpen_leftTranslate"}
+::: {.lemma n="5.5" lean="Haar.isOpen_leftTranslate"}
 $U\subseteq G$ が開集合ならば、任意の $g\in G$ に対し $gU$ は開集合である。
 :::
 
@@ -86,7 +76,7 @@ $U\subseteq G$ が開集合ならば、任意の $g\in G$ に対し $gU$ は開�
 
 第8章でコンパクト集合を左移動した集合に補題 2.14 を使うため、左移動がコンパクト性を保つことを確かめる。
 
-::: {.lemma n="5.7" lean="Haar.compact_leftTranslate"}
+::: {.lemma n="5.6" lean="Haar.compact_leftTranslate"}
 $K\subseteq G$ がコンパクトならば、任意の $g\in G$ に対し $gK$ はコンパクトである。
 :::
 
@@ -98,7 +88,7 @@ $gK$ は連続写像 $L_g$ による $K$ の像なので、補題 1.8 により�
 
 コンパクト集合 $K$ を、集合 $V$ の左移動で覆う。$V$ の内部が空でなければ、その中の一点を $K$ の各点へ移して開被覆を作れる。実数直線で、開区間の中の点 $v$ を点 $x$ へ移すには、区間全体に $x-v$ を加えればよい。群では同じ役割を $xv^{-1}$ が果たす。
 
-::: {.theorem n="5.8" lean="Haar.finite_translate_cover"}
+::: {.theorem n="5.7" lean="Haar.finite_translate_cover"}
 $K\subseteq G$ をコンパクト集合とし、$V\subseteq G$ の内部は空でないとする。このとき、ある有限集合 $F\subseteq G$ に対し、
 $$
 K\subseteq\bigcup_{g\in F}gV
@@ -107,14 +97,14 @@ $$
 :::
 
 ::: proof
-$v\in\operatorname{int} V$ を一つ取る。各 $x\in K$ に対し、$(xv^{-1})v=x(v^{-1}v)=x$ だから、$x\in (xv^{-1})\operatorname{int} V$ である。補題 5.6 により、$g\operatorname{int} V$ は各 $g\in G$ について開集合である。よって $(g\operatorname{int} V)_{g\in G}$ は $K$ の開被覆である。
+$v\in\operatorname{int} V$ を一つ取る。各 $x\in K$ に対し、$(xv^{-1})v=x(v^{-1}v)=x$ だから、$x\in (xv^{-1})\operatorname{int} V$ である。補題 5.5 により、$g\operatorname{int} V$ は各 $g\in G$ について開集合である。よって $(g\operatorname{int} V)_{g\in G}$ は $K$ の開被覆である。
 
 定義 1.3 により、この被覆から有限部分被覆を取り、その添字の集合を $F$ とする。各 $g\in F$ について、$\operatorname{int} V\subseteq V$ だから、像 $g\operatorname{int} V$ は $gV$ に含まれる。したがって $F$ にわたる $gV$ の和集合も $K$ を覆う。
 :::
 
 開集合 $W$ が単位元を含むときは、$K$ の元 $c_i$ による左移動 $c_iW$ で $K$ を覆える。第8章では、$K$ の各点を、その点を含む $c_iW$ のうち番号が最小のものに割り当てる。
 
-::: {.lemma n="5.9" lean="Haar.finite_centered_translate_cover"}
+::: {.lemma n="5.8" lean="Haar.finite_centered_translate_cover"}
 $K\subseteq G$ がコンパクトで、$W$ が $1$ の開近傍ならば、ある $n\in\mathbb N$ と $K$ の元 $c_0,\dots,c_{n-1}$ に対し、
 $$
 K\subseteq\bigcup_{0\le i<n}c_iW
@@ -123,24 +113,24 @@ $$
 :::
 
 ::: proof
-各 $x\in K$ について $x=x1\in xW$ である。補題 5.6 により $xW$ は開集合だから、$(xW)_{x\in K}$ は $K$ の開被覆である。定義 1.3 により有限部分被覆を選ぶ。その添字を順に $c_0,\dots,c_{n-1}$ と並べればよい。$K=\varnothing$ の場合は $n=0$ でよい。
+各 $x\in K$ について $x=x1\in xW$ である。補題 5.5 により $xW$ は開集合だから、$(xW)_{x\in K}$ は $K$ の開被覆である。定義 1.3 により有限部分被覆を選ぶ。その添字を順に $c_0,\dots,c_{n-1}$ と並べればよい。$K=\varnothing$ の場合は $n=0$ でよい。
 :::
 
 ::: {.remark .lean}
-Lean では、$0\le i<n$ の番号を `Fin n` で表し、各番号に対応する $K$ の元を `Subtype.val` で $G$ の元として取り出す。有限部分被覆の添字を並べるのに `Fintype.equivFin` を使う。
+Lean では、左移動に使う $K$ の元の番号を `Fin n` で表す。
 :::
 
 ## 単位元の近傍と集合の積
 
 二つの点が一つの左移動 $gV$ に入るとき、それらを $gu,gv$ と書ける。最初の点に右から $u^{-1}v$ を掛けると二つ目の点になる。この計算で $u^{-1}$ も $V$ に入るようにしておくと、$u^{-1}v$ を $V^2$ の元として扱える。
 
-::: {.definition n="5.10" lean="Haar.SymmetricOpenOne"}
+::: {.definition n="5.9" lean="Haar.SymmetricOpenOne"}
 位相を備えた群 $G$ の開集合 $V$ が $1$ を含み、任意の $v\in V$ に対し $v^{-1}\in V$ を満たすとき、$V$ を単位元の **対称な開近傍** という。
 :::
 
 例えば実数の加法では、$(-r,r)$ は $r>0$ のとき $0$ の対称な開近傍である。$\varepsilon>0$ に対し $r=\varepsilon/2$ とすれば、三角不等式により $(-r,r)$ の二つの元の和は $(-\varepsilon,\varepsilon)$ に入る。一般の位相群では、積の連続性から同じ形の包含が得られる。
 
-::: {.lemma n="5.11" lean="Haar.exists_sym_square_subset"}
+::: {.lemma n="5.10" lean="Haar.exists_sym_square_subset"}
 $U$ が $1$ の開近傍ならば、$V^2\subseteq U$ を満たす $1$ の対称な開近傍 $V$ がある。
 :::
 
@@ -152,7 +142,7 @@ $S=A\cap B$ とし、$V=S\cap\iota^{-1}(S)$ とおく。$S$ は $1$ を含む開
 
 開集合 $O$ の中にコンパクト集合 $K$ があるとする。各 $x\in K$ については、積が $O$ に入るように $x$ と $1$ のまわりに開近傍を取れる。ここで欲しいのは、$K$ のどの点にも使える一つの $1$ の開近傍である。例えば実数の加法では、$K=[0,1]$ のどの点に $(-1/2,1/2)$ の元を足しても $O=(-1,2)$ に収まる。
 
-::: {.theorem n="5.12" lean="Haar.exists_right_thickening"}
+::: {.theorem n="5.11" lean="Haar.exists_right_thickening"}
 コンパクト集合 $K\subseteq G$ が開集合 $O$ に含まれるとする。このとき、$KV\subseteq O$ を満たす $1$ の対称な開近傍 $V$ がある。
 :::
 
@@ -161,19 +151,19 @@ $S=A\cap B$ とし、$V=S\cap\iota^{-1}(S)$ とおく。$S$ は $1$ を含む開
 
 $(A_x)_{x\in K}$ は $K$ の開被覆である。定義 1.3 により、ある有限集合 $F\subseteq K$ にわたる $A_x$ が $K$ を覆う。そこで $S=\bigcap_{x\in F}B_x$ とおく。補題 1.1 により $S$ は開集合であり、各 $B_x$ が $1$ を含むので $1\in S$ である。$F=\varnothing$ ならば $S=G$ である。
 
-補題 5.11 により、$V^2\subseteq S$ を満たす $1$ の対称な開近傍 $V$ を取る。$1\in V$ なので、各 $v\in V$ について $v=v1\in V^2$ である。よって $V\subseteq S$ である。
+補題 5.10 により、$V^2\subseteq S$ を満たす $1$ の対称な開近傍 $V$ を取る。$1\in V$ なので、各 $v\in V$ について $v=v1\in V^2$ である。よって $V\subseteq S$ である。
 
 任意の $k\in K$ と $v\in V$ を取る。有限部分被覆から、$k\in A_x$ となる $x\in F$ がある。この $x$ に対しても $v\in S\subseteq B_x$ である。よって $kv\in A_xB_x\subseteq O$ となる。
 :::
 
 第8章では、$1$ の近傍 $W$ を取って、$W$ のどの元を $K$ の各点に左から掛けても積が $O$ に入るようにする。
 
-::: {.lemma n="5.13" lean="Haar.exists_left_thickening"}
+::: {.lemma n="5.12" lean="Haar.exists_left_thickening"}
 コンパクト集合 $K\subseteq G$ が開集合 $O$ に含まれるとする。このとき、$WK\subseteq O$ を満たす $1$ の対称な開近傍 $W$ がある。
 :::
 
 ::: proof
-$K'=\iota(K)$、$O'=\iota^{-1}(O)$ とおく。$K'$ は連続写像の像なので補題 1.8 によりコンパクトであり、$O'$ は連続写像による開集合の逆像なので開集合である。各 $k\in K$ について $\iota(k^{-1})=k\in O$ だから $K'\subseteq O'$ である。定理 5.12 により、$K'W\subseteq O'$ となる $1$ の対称な開近傍 $W$ を取る。
+$K'=\iota(K)$、$O'=\iota^{-1}(O)$ とおく。$K'$ は連続写像の像なので補題 1.8 によりコンパクトであり、$O'$ は連続写像による開集合の逆像なので開集合である。各 $k\in K$ について $\iota(k^{-1})=k\in O$ だから $K'\subseteq O'$ である。定理 5.11 により、$K'W\subseteq O'$ となる $1$ の対称な開近傍 $W$ を取る。
 
 $w\in W$ と $k\in K$ を取る。$w^{-1}\in W$ なので $k^{-1}w^{-1}\in K'W\subseteq O'$ である。$O'$ の定め方により $(k^{-1}w^{-1})^{-1}\in O$ であり、積の逆元の公式からこの元は $wk$ に等しい。よって $WK\subseteq O$ である。
 :::
@@ -182,12 +172,12 @@ $w\in W$ と $k\in K$ を取る。$w^{-1}\in W$ なので $k^{-1}w^{-1}\in K'W\s
 
 第7章では、互いに素なコンパクト集合 $K,L$ を $U$ の左移動で覆う。このとき、どの $gU$ も $K$ と $L$ の少なくとも一方と交わらないように $U$ を選びたい。
 
-::: {.theorem n="5.14" lean="Haar.exists_separating_neighborhood"}
+::: {.theorem n="5.13" lean="Haar.exists_separating_neighborhood"}
 Hausdorff 位相群 $G$ で、$K,L$ を互いに素なコンパクト集合とする。このとき、$1$ の対称な開近傍 $V$ があり、任意の $U\subseteq V$ と任意の $g\in G$ に対し、$gU$ は $K$ と $L$ の少なくとも一方と交わらない。
 :::
 
 ::: proof
-定理 1.9 により $L$ は閉集合なので、$G\setminus L$ は $K$ を含む開集合である。定理 5.12 により、$KT\subseteq G\setminus L$ を満たす $1$ の対称な開近傍 $T$ を取る。$T$ は $1$ の開近傍なので、補題 5.11 により、$V^2\subseteq T$ を満たす $1$ の対称な開近傍 $V$ を取れる。
+定理 1.9 により $L$ は閉集合なので、$G\setminus L$ は $K$ を含む開集合である。定理 5.11 により、$KT\subseteq G\setminus L$ を満たす $1$ の対称な開近傍 $T$ を取る。$T$ は $1$ の開近傍なので、補題 5.10 により、$V^2\subseteq T$ を満たす $1$ の対称な開近傍 $V$ を取れる。
 
 $U\subseteq V$ と $g\in G$ を取り、$gU$ が $K$ と $L$ の両方と交わると仮定する。$k\in gU\cap K$ と $\ell\in gU\cap L$ を取り、$k=gu$、$\ell=gv$ と書く。ただし $u,v\in U$ である。$u,v\in V$ であり、対称性から $u^{-1}\in V$ でもある。よって $u^{-1}v\in V^2\subseteq T$ である。
 
@@ -204,7 +194,7 @@ $$
 
 Hausdorff 位相群では、開集合とコンパクト集合は補題 2.13 と補題 2.14 により Borel 集合である。補題 5.4 と補題 2.15 により、Borel 集合の $L_g$ による逆像も Borel 集合である。したがって、以下に現れる値はすべて定義 2.16 の Borel 測度で評価できる。
 
-::: {.definition n="5.15" lean="Haar.IsRegularHaarMeasure"}
+::: {.definition n="5.14" lean="Haar.IsRegularHaarMeasure"}
 Hausdorff 位相群 $G$ 上の Borel 測度 $\mu$ が次の五つの条件を満たすとき、$\mu$ を **正則左 Haar 測度** という。
 
 1. $\mu$ は零測度でない。
@@ -223,7 +213,7 @@ Hausdorff 位相群 $G$ 上の Borel 測度 $\mu$ が次の五つの条件を満
 :::
 
 ::: {.remark .lean}
-Lean では、位相を備えた群に `BorelSpace` を仮定し、`BorelSpace.measurable_eq` により可測集合と Borel 集合を同定し、二つの正則性の式では条件を満たす集合に添字を限るために条件の証明も添字に取る。本文の Hausdorff 位相群では五条件に現れる値はすべて Borel 集合上の値なので、定義 2.16 の Lean 注の対応が使え、零測度も `Haar.measure_zero_apply` と同注の一意性により対応する。
+Lean では、`Haar.IsRegularHaarMeasure` を位相と `BorelSpace` 構造を備えた群に対して定め、Hausdorff 性と群の演算の連続性は述語自体の条件に含めず、存在と一意性の定理で仮定する。可測集合と Borel 集合の対応は補題 2.13 の注、測度の対応は定義 2.16 の注のとおりである。
 :::
 
 補題 5.3 により、$gA$ は $L_{g^{-1}}$ による $A$ の逆像なので、$A$ が Borel 集合ならば $gA$ も Borel 集合である。左不変性を $g^{-1}$ に適用すると $\mu(gA)=\mu(A)$ となる。逆に、すべての $g$ と Borel 集合 $A$ についてこの等式が成り立つとする。補題 5.3 を $g^{-1}$ に適用し、$(g^{-1})^{-1}=g$ を使うと $g^{-1}A=L_g^{-1}(A)$ となる。したがって左不変性が成り立つ。

@@ -6,14 +6,15 @@ Overwritten each time; the history is in git. Updated 2026-12-15.
 
 The concept, the agent guidance and the process are in place (`log/2026-12-15-*.md`). The theorem is stated in `Haar/Basic.lean`; the proof is decomposed into nine layers in `DECOMPOSITION.md`, and **the Lean proof is complete** (2,616 nonblank lines; `log/2026-12-15-layer-proofs-2.md`). The prerequisites are fixed: every layer goes into the text (`CONCEPT.md` §3).
 
-**The writing has started.** The layout is `manuscript/GUIDE.md`; each chapter is drafted by GPT, read by three Sonnet readers, checked by GPT for its mathematics and its Lean names, and revised (`PROCESS.md` §6). Chapters 1–5 are written (`log/2026-12-15-chapter-1.md`, `-chapters-2-and-4.md`, `-chapters-3-and-5.md`). Chapters 6 and 8 are being written.
+**The manuscript exists**: the introduction and nine chapters, 83 numbered items, about 1,780 lines (`manuscript/`, layout in `manuscript/GUIDE.md`). Each chapter was drafted by GPT, read by three Sonnet readers, checked by GPT for its mathematics and Lean names, and revised (`log/2026-12-15-chapter-*.md`). The whole book was then read three times, checked for consistency, judged finding by finding by an Opus editor, and revised (`log/2026-12-15-whole-text.md`; `PROCESS.md` §6).
 
 ## Next
 
-1. Chapters 6 and 8, then 7, then 9, by the same process; then the introduction `manuscript/00-introduction.md`, which also tells the reader that the remarks on Lean may be skipped (`manuscript/GUIDE.md` §3).
-2. A pass over the whole text once it exists: consistency of terms and cross-references, and a reader of the whole.
-3. Replace the page estimates in `DECOMPOSITION.md` and `docs/page-estimates.html` with measured pages; this needs the LaTeX conversion.
+1. The human decides whether the text names the public repository by URL (below); then the introduction's sentence on the Lean code is settled.
+2. Design the LaTeX conversion (`CONCEPT.md` §5): fenced divs to theorem environments printing the Lean name, Japanese typesetting. Then measure the pages and replace the estimates in `DECOMPOSITION.md` and `docs/page-estimates.html`.
+3. Update `README.md` (it says the text does not exist yet).
 
 ## Open
 
+- Whether the text names the repository by its URL: the URL contains an account name, which `AGENTS.md` keeps out of the repository, and printing it is publication (`log/2026-12-15-whole-text.md`). For the human.
 - The LaTeX conversion of the manuscript (`CONCEPT.md` §5): not designed yet.

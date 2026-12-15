@@ -10,7 +10,7 @@
 集合 $X$ の **外測度** とは、$X$ のすべての部分集合に非負拡張実数を割り当てる関数 $m$ で、次の三つの条件を満たすものである。
 
 - $m(\varnothing)=0$ である。
-- $U\subseteq V\subseteq X$ ならば $m(U)\le m(V)$ である。
+- $U\subseteq V\subseteq X$ ならば $m(U)\le m(V)$ である。この条件を **単調性** という。
 - $X$ の部分集合の列 $(A_i)_{i\in\mathbb N}$ が互いに素ならば、
 
   $$
@@ -128,7 +128,7 @@ $m$ に関して可測な集合をすべて集めた族を $\mathcal S$ とす�
 
 まず $E\cap\varnothing=\varnothing$、$E\setminus\varnothing=E$ であり、$m(\varnothing)=0$ なので、空集合は $\mathcal S$ に属する。また、$A$ を $A^c$ に置き換えると、$E\cap A$ と $E\setminus A$ は入れ替わる。和は順序によらないので、$A\in\mathcal S$ ならば $A^c\in\mathcal S$ である。
 
-可算個の和集合を扱うために、まず $A,B\in\mathcal S$ の共通部分を考える。任意の $E\subseteq X$ に対し、$A$ で $E$ を分け、次いで $B$ で $E\cap A$ を分けると、定義 3.3 により
+列の和集合を扱うために、まず $A,B\in\mathcal S$ の共通部分を考える。任意の $E\subseteq X$ に対し、$A$ で $E$ を分け、次いで $B$ で $E\cap A$ を分けると、定義 3.3 により
 $$
 \begin{aligned}
 m(E)&=m(E\cap A)+m(E\setminus A)\\

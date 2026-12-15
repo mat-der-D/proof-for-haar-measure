@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ページ数の見積もり</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --surface-2: #f6f6f6;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e4e4e4;
+  --series-1: #257de0;
+  --border: #dddddd;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --surface-2: #222222;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #333333;
+    --series-1: #338ced;
+    --border: #3a3a3a;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #191919;
+  --surface-2: #222222;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --grid: #333333;
+  --series-1: #338ced;
+  --border: #3a3a3a;
+}
+html, body { margin: 0; }
+body.viz-root {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+}
+main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 1.5rem; margin: 0 0 8px; }
+h2 { font-size: 1.15rem; margin: 40px 0 4px; }
+p { margin: 8px 0; }
+.note { color: var(--text-secondary); font-size: 0.9rem; }
+.chart { position: relative; margin-top: 12px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--text-primary); font-size: 13px; }
+svg .axis text { fill: var(--text-secondary); font-size: 12px; }
+svg .grid line { stroke: var(--grid); stroke-width: 1; }
+svg .bar { fill: var(--series-1); }
+svg .hit { fill: transparent; cursor: default; }
+svg .row:hover .bar, svg .row:focus .bar { opacity: 0.8; }
+svg .value { fill: var(--text-secondary); font-size: 12px; }
+.tooltip {
+  position: absolute; pointer-events: none; display: none;
+  background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 10px; font-size: 0.85rem; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--text-secondary); font-size: 0.9rem; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 0.9rem; }
+th, td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th { color: var(--text-secondary); font-weight: 600; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+<h1>ページ数の見積もり</h1>
+<p>Haar 測度の存在と一意性の証明を 9 つの層に分けたときの、本文のページ数と Lean の行数の見積もりです。出典は <code>DECOMPOSITION.md</code>（2026-12-15）です。</p>
+<p class="note">いずれも証明を書く前の見積もりで、測った値ではありません。各層の証明が書き終わったら、測った値に置き換えます。1 ページは日本語の PDF で 25〜30 行を想定しています。</p>
+
+<h2>前提知識ごとの本文の長さ</h2>
+<p class="note">読者が第 1 層から第 k 層までを知っているなら、本文は第 k+1 層から始まります。棒は見積もりの幅（最小〜最大）です。</p>
+<div class="chart" id="cuts"></div>
+<details>
+<summary>表で見る</summary>
+<table id="cuts-table"></table>
+</details>
+
+<h2>層ごとの長さ</h2>
+<p class="note">上のグラフの各行は、ここに並ぶ層を第 1 層から順に除いたものです。</p>
+<div class="chart" id="layers"></div>
+<details>
+<summary>表で見る</summary>
+<table id="layers-table"></table>
+</details>
+</main>
+
+<script>
+const layers = [
+  {n: 1, name: "コンパクト性と局所コンパクト性", p: [5, 8], l: [200, 340]},
+  {n: 2, name: "可測集合と測度の計算", p: [5, 8], l: [215, 355]},
+  {n: 3, name: "外測度の判定条件（Carathéodory）", p: [3, 5], l: [130, 225]},
+  {n: 4, name: "有界な実数族の同時集積値", p: [3, 5], l: [125, 230]},
+  {n: 5, name: "位相群のコンパクト集合", p: [4, 6], l: [175, 300]},
+  {n: 6, name: "content から正則 Borel 測度へ", p: [5, 8], l: [250, 400]},
+  {n: 7, name: "被覆数から不変な content へ", p: [6, 9], l: [270, 460]},
+  {n: 8, name: "有限個の長方形による比較", p: [4, 6], l: [210, 360]},
+  {n: 9, name: "二つの定理の組み立て", p: [2, 3], l: [90, 155]},
+];
+const cuts = [
+  {k: 0, who: "最低候補の読者（ε-δ、ℝ と距離空間の位相）"},
+  {k: 1, who: "＋ 一般位相（局所コンパクト性まで）"},
+  {k: 2, who: "＋ Borel 測度の基礎"},
+  {k: 3, who: "＋ 外測度と Carathéodory の判定条件"},
+  {k: 4, who: "＋ 有界な族の同時集積値（積のコンパクト性など）"},
+  {k: 5, who: "＋ 位相群のコンパクト集合"},
+  {k: 6, who: "＋ content の拡張"},
+].map(c => {
+  const rest = layers.filter(x => x.n > c.k);
+  return {...c, p: [rest.reduce((s, x) => s + x.p[0], 0), rest.reduce((s, x) => s + x.p[1], 0)],
+          range: c.k + 1 + "〜9"};
+});
+
+function rangeChart(el, rows, label, max, tip) {
+  const W = 820, labelW = 330, right = 70, rowH = 34, top = 8, axisH = 28;
+  const H = top + rows.length * rowH + axisH;
+  const x = v => labelW + (W - labelW - right) * v / max;
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("role", "img");
+  const mk = (tag, attrs, parent) => {
+    const e = document.createElementNS(ns, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e); return e;
+  };
+  const grid = mk("g", {class: "grid"}), axis = mk("g", {class: "axis"});
+  const step = max > 40 ? 10 : 2;
+  for (let v = 0; v <= max; v += step) {
+    mk("line", {x1: x(v), x2: x(v), y1: top, y2: top + rows.length * rowH}, grid);
+    const t = mk("text", {x: x(v), y: H - 8, "text-anchor": "middle"}, axis);
+    t.textContent = v;
+  }
+  const tt = document.createElement("div"); tt.className = "tooltip"; el.appendChild(tt);
+  rows.forEach((r, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    const g = mk("g", {class: "row", tabindex: 0});
+    const name = mk("text", {x: labelW - 12, y: cy + 4, "text-anchor": "end"}, g);
+    name.textContent = label(r);
+    const x0 = x(r.p[0]), x1 = x(r.p[1]);
+    mk("rect", {class: "bar", x: x0, y: cy - 6, width: Math.max(x1 - x0, 4), height: 12, rx: 4}, g);
+    const v = mk("text", {class: "value", x: x1 + 8, y: cy + 4}, g);
+    v.textContent = `${r.p[0]}–${r.p[1]}`;
+    const hit = mk("rect", {class: "hit", x: 0, y: cy - rowH / 2, width: W, height: rowH}, g);
+    const show = ev => {
+      tt.innerHTML = tip(r); tt.style.display = "block";
+      const b = el.getBoundingClientRect();
+      const px = (ev.clientX ?? (b.left + b.width / 2)) - b.left + 14;
+      const py = (ev.clientY ?? (b.top + cy)) - b.top + 14;
+      tt.style.left = Math.min(px, b.width - tt.offsetWidth - 4) + "px";
+      tt.style.top = py + "px";
+    };
+    hit.addEventListener("mousemove", show);
+    g.addEventListener("focus", show);
+    hit.addEventListener("mouseleave", () => tt.style.display = "none");
+    g.addEventListener("blur", () => tt.style.display = "none");
+  });
+  const xl = mk("text", {x: labelW + (W - labelW - right) / 2, y: H + 12, "text-anchor": "middle"}, axis);
+  xl.textContent = "ページ";
+  svg.setAttribute("viewBox", `0 0 ${W} ${H + 18}`);
+  el.prepend(svg);
+}
+
+rangeChart(document.getElementById("cuts"), cuts,
+  c => c.who, 60,
+  c => `<strong>${c.who}</strong><br>本文に残る層：第 ${c.range} 層<br>${c.p[0]}〜${c.p[1]} ページ`);
+rangeChart(document.getElementById("layers"), layers,
+  l => `第 ${l.n} 層　${l.name}`, 10,
+  l => `<strong>第 ${l.n} 層　${l.name}</strong><br>本文 ${l.p[0]}〜${l.p[1]} ページ<br>Lean ${l.l[0]}〜${l.l[1]} 行`);
+
+document.getElementById("cuts-table").innerHTML =
+  `<tr><th>読者が知っていること</th><th>本文に残る層</th><th class="num">ページ</th></tr>` +
+  cuts.map(c => `<tr><td>${c.who}</td><td>第 ${c.range} 層</td><td class="num">${c.p[0]}〜${c.p[1]}</td></tr>`).join("");
+const sum = i => layers.reduce((s, x) => s + x[i][0], 0) + "〜" + layers.reduce((s, x) => s + x[i][1], 0);
+document.getElementById("layers-table").innerHTML =
+  `<tr><th>層</th><th class="num">本文（ページ）</th><th class="num">Lean（行）</th></tr>` +
+  layers.map(l => `<tr><td>第 ${l.n} 層　${l.name}</td><td class="num">${l.p[0]}〜${l.p[1]}</td><td class="num">${l.l[0]}〜${l.l[1]}</td></tr>`).join("") +
+  `<tr><th>合計</th><th class="num">${sum("p")}</th><th class="num">${sum("l")}</th></tr>`;
+</script>
+</body>
+</html>

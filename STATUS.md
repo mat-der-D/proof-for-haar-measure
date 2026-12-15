@@ -14,5 +14,4 @@ The concept, the agent guidance and the process are in place (`log/2026-12-15-*.
 
 ## Open
 
-- Whether `CONCEPT.md` §5's "the reader can trace it" is reworded to name the reader of the repository (proposed to the human, `log/2026-12-15-lean-out-of-the-pdf.md`).
 - The LaTeX conversion of the manuscript (`CONCEPT.md` §5): not designed yet.

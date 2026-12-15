@@ -1,6 +1,6 @@
 # Concept
 
-**Status: approved by the human on 2026-12-15; §3 updated on the human's decision the same day.** Written from an interview with the human on that day (`log/2026-12-15-concept-interview.md`).
+**Status: approved by the human on 2026-12-15; §3 updated on the human's decision the same day, and §5 on the human's permission the same day (`log/2026-12-15-lean-out-of-the-pdf.md`).** Written from an interview with the human on that day (`log/2026-12-15-concept-interview.md`).
 
 ## 1　Purpose
 
@@ -33,7 +33,7 @@ The precise class of measures, in particular the regularity conditions under whi
 
 **The document is typeset with LaTeX and published as a PDF.** The manuscript is first written in Markdown and converted to LaTeX afterwards, because language models work more effectively on Markdown.
 
-**Each numbered result in the text corresponds to exactly one Lean declaration**, and the reader can trace it. Lean may hold more: the layers below the prerequisites (§4) and small lemmas that the text treats as evident.
+**Each numbered result in the text corresponds to exactly one Lean declaration**, and the reader of the repository can trace it in the manuscript source; the PDF does not show it. Lean may hold more: the layers below the prerequisites (§4) and small lemmas that the text treats as evident.
 
 ## 6　The log
 

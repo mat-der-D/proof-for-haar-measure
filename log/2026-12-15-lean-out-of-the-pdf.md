@@ -19,6 +19,10 @@ It read §5's "the reader can trace it" as the reader of the PDF, and let that o
 - **`manuscript/GUIDE.md`**: the PDF says nothing about Lean or the repository; the conversion prints neither the `lean` attribute nor a `.remark .lean`; both stay in the source. Decision of the agents, following the human's.
 - The remarks on Lean (24) and the `lean` attributes are kept in the source: they are the second purpose's trace, and the checks rely on them.
 
-## Open, for the human
+## `CONCEPT.md` §5
 
-`CONCEPT.md` §5 still says "the reader can trace it", which a later agent may read as the coordinator did. Proposed wording: "**and the reader of the repository can trace it in the manuscript source; the PDF does not show it.**" Not edited: `CONCEPT.md` changes only with the human's permission.
+`CONCEPT.md` §5 still says "the reader can trace it", which a later agent may read as the coordinator did. Proposed wording: "**and the reader of the repository can trace it in the manuscript source; the PDF does not show it.**" The human answered, 2026-12-15:
+
+> はい、そのように変更してください。
+
+§5 now reads so, and its status line records the change. Existing work already follows it after the changes above, so nothing else is redone.

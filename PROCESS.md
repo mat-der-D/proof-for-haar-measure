@@ -31,8 +31,12 @@ GPT is run through the `codex` CLI. As of 2026-12-15: `gpt-6.2-sol` at effort `h
 | `PROCESS.md` | How the work runs (this file) |
 | `STATUS.md` | State, next steps and open points only; overwritten each time, never stacked. Updated when something is decided, finished or reopened, and before a session ends |
 | `log/` | The log of `CONCEPT.md` §6 (§4 below) |
+| `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` | The Lean project (below) |
+| `Haar.lean`, `Haar/` | The Lean library `Haar`. `Haar.lean` imports every file of it |
 
-The layout of the Lean project and of the Markdown manuscript is set when that work starts, and added here.
+**The Lean project** sits at the root of the repository, so that an editor opened on the repository finds it. It requires Mathlib at a pinned commit (`lakefile.toml`) and nothing else. A fresh clone is built with `lake exe cache get` and then `lake build`. Every file uses the module system that this Mathlib is built for: it starts with `module`, imports with `public import`, and puts its declarations in `@[expose] public section`, so that the definitions can be unfolded in later files. Mathlib is moved to a newer commit only when the work needs something it lacks.
+
+The layout of the Markdown manuscript is set when that work starts, and added here.
 
 ## 3　Handing work to an agent
 

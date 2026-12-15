@@ -36,3 +36,30 @@ The Japanese terms of the text (`GUIDE.md` §5). A chapter that introduces a ter
 | 直積位相 | product topology | `TopologicalSpace` instance on `X × Y` | 第1章「直積位相」 |
 | 誘導位相 | induced topology | `TopologicalSpace.induced` | 補題 1.14 の注 |
 | 下限 | infimum (of topologies) | `⊓` on `TopologicalSpace` | 補題 1.14 の注 |
+| 無限大 | infinity | `∞` in `ENNReal` | 第2章「非負拡張実数」 |
+| 非負拡張実数、有限な非負拡張実数 | extended nonnegative real, finite extended nonnegative real | `ENNReal` (`ℝ≥0∞`), `a ≠ ∞` | 第2章「非負拡張実数」 |
+| 単調、単調性 | monotone, monotonicity | `Monotone` | 第2章「非負拡張実数」 |
+| 上限、下限（非負拡張実数） | supremum, infimum (of extended nonnegative reals) | `iSup`, `iInf` for indexed bounds | 第2章「非負拡張実数」 |
+| 上界、下界 | upper bound, lower bound | `upperBounds`, `lowerBounds` | 第2章「非負拡張実数」 |
+| 非負拡張実数の族 | family of extended nonnegative reals | `ι → ℝ≥0∞` | 第2章「非負拡張実数の和」 |
+| 有限部分和 | finite subsum | `∑ i ∈ J, a i` | 第2章「非負拡張実数の和」 |
+| 収束、極限（有限部分和） | convergence, limit (of finite subsums) | `HasSum` | 第2章「非負拡張実数の和」 |
+| 非負拡張実数の和、可算和 | sum of extended nonnegative reals, countable sum | `tsum`, `∑' i, a i` | 第2章「非負拡張実数の和」 |
+| σ-加法族、可測空間 | σ-algebra, measurable space | `MeasurableSpace X` | 定義 2.7 |
+| 可測集合 | measurable set | `MeasurableSet` | 定義 2.7 |
+| 差集合 | set difference | `A \ B` | 補題 2.9 |
+| Borel σ-加法族、Borel 集合 | Borel σ-algebra, Borel set | `borel X`, `MeasurableSet` with `BorelSpace X` | 定義 2.11 |
+| 互いに素（集合の族） | pairwise disjoint (family of sets) | `Pairwise` and `Disjoint` | 第2章「測度と有限個の集合」 |
+| 測度、Borel 測度 | measure, Borel measure | `MeasureTheory.Measure X`, with `BorelSpace X` in the Borel case | 定義 2.16 |
+| 可算加法性 | countable additivity | `MeasureTheory.Measure.m_iUnion` for disjoint measurable sequences | 定義 2.16 |
+| Dirac 測度 | Dirac measure | `MeasureTheory.Measure.dirac` | 定義 2.16 の例 |
+| 零測度 | zero measure | `0 : MeasureTheory.Measure X` | 第2章「測度と有限個の集合」 |
+| 定数倍（測度） | scaling (of a measure) | `c • μ` | 第2章「測度と有限個の集合」 |
+| 有限部分族 | finite subfamily | `t : Finset (Set I)` with `∀ A ∈ t, A ∈ F` for `F : Set (Set I)` | 定義 4.1 |
+| 有限交叉性 | finite-intersection property | `Haar.HasFiniteIntersections` | 定義 4.1 |
+| 座標 | coordinate | `f i j` at `j : J` | 第4章「添字の条件と集積値」 |
+| 集積値、$\mathcal T$ に関する集積値 | cluster value | `Haar.IsPointwiseCluster` | 定義 4.2 |
+| 鎖 | chain | `IsChain (· ⊆ ·)` | 第4章「有限交叉性を保つ拡張」 |
+| 上界 | upper bound | `∀ A ∈ C, A ⊆ B` for a chain `C` | 第4章「有限交叉性を保つ拡張」 |
+| 極大 | maximal | `Maximal` | 第4章「有限交叉性を保つ拡張」 |
+| Zorn の補題 | Zorn's lemma | `zorn_subset_nonempty` | 事実 4.3 |

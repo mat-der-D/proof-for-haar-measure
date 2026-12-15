@@ -10,7 +10,7 @@ The concept, the agent guidance and the process are in place (`log/2026-12-15-*.
 
 ## Next
 
-1. Design the LaTeX conversion (`CONCEPT.md` §5): fenced divs to theorem environments, dropping the `lean` attribute and the remarks on Lean; Japanese typesetting. Then measure the pages and replace the estimates in `DECOMPOSITION.md` and `docs/page-estimates.html`.
+1. Design the LaTeX conversion (`CONCEPT.md` §5): fenced divs to theorem environments, dropping the `lean` attribute and the remarks on Lean; Japanese typesetting. The empty set must print as `\varnothing` (the human, 2026-12-15): pandoc's default template loads `unicode-math`, which gives `\varnothing` the `\emptyset` glyph, so the conversion must not load it. Then measure the pages and replace the estimates in `DECOMPOSITION.md` and `docs/page-estimates.html`.
 
 ## Open
 

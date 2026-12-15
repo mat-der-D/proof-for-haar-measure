@@ -86,3 +86,11 @@ The Japanese terms of the text (`GUIDE.md` §5). A chapter that introduces a ter
 | コンパクト集合上で有限 | finite on compact sets | `Haar.IsRegularHaarMeasure.finiteOnCompacts` | 定義 5.15 |
 | 外正則、外正則性（Borel 集合上） | outer regular, outer regularity (on Borel sets) | `Haar.IsRegularHaarMeasure.outerRegular` | 定義 5.15 |
 | 内正則、内正則性（開集合上） | inner regular, inner regularity (on open sets) | `Haar.IsRegularHaarMeasure.innerRegularOnOpens` | 定義 5.15 |
+| コンパクト集合上の内容、内容 | compact content | `Haar.CompactContent` | 定義 6.1 |
+| コンパクト集合にわたる上限 $b$ | supremum over compact subsets (open value) | `Haar.CompactContent.openValue` | 定義 6.2 |
+| 開集合にわたる下限 $m^*$ | infimum over open supersets (outer value) | `Haar.CompactContent.outerValue` | 定義 6.3 |
+| 内容から定めた外測度 $m^*$ | outer measure of a compact content | `Haar.CompactContent.outerMeasure` | 定義 6.6 |
+| 正則 Borel 測度 | regular Borel measure | On a Hausdorff space, compact finiteness and the two regularity conditions as in `Haar.CompactContent.exists_regular_extension` | 第6章「Borel 測度と正則性」 |
+| 長方形 | rectangle with measurable sides | `Set.prod` of two measurable sets | 第8章「有限個の長方形」 |
+| 断面 | section (at a fixed second coordinate) | `⋃ i, ⋃ (_ : y ∈ F i), E i` in `Haar.finite_rectangle_bound` | 第8章「有限個の長方形」 |
+| 分割 | partition | A `Pairwise` disjoint family with the specified union | 第8章「有限個の長方形」 |

@@ -52,7 +52,7 @@ Hausdorff 空間のコンパクト集合は閉集合である。
 
 ## 4　The reader
 
-The reader is the one of `CONCEPT.md` §3: **a second-year undergraduate who knows ε-δ arguments and the topology of ℝ and of metric spaces, but neither general topology nor Lebesgue integration.** Assume sets and maps, induction, finite sums, suprema and infima of real numbers and the completeness of ℝ. Do not assume groups beyond what chapter 5 introduces, filters, nets, product topologies, measures or integrals. The document stands alone: it cites no other text for a step of a proof.
+The reader is the one of `CONCEPT.md` §3: **a second-year undergraduate who knows ε-δ arguments and the topology of ℝ and of metric spaces, but neither general topology nor Lebesgue integration.** Assume sets and maps, induction, finite sums, suprema and infima of real numbers and the completeness of ℝ. **Choosing an element for each index** (「各 $x$ について … を一つ選ぶ」) is used freely, as the reader always has, and is not derived from Zorn's lemma (`DECOMPOSITION.md`, layer 0: classical choice in its usual selection form); Zorn's lemma, 事実 4.3, is cited only where a maximal object is needed. Do not assume groups beyond what chapter 5 introduces, filters, nets, product topologies, measures or integrals. The document stands alone: it cites no other text for a step of a proof.
 
 ## 5　Japanese
 

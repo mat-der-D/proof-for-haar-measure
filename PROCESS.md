@@ -58,4 +58,4 @@ The purpose is that a reader who wants to make a book the same way can see what 
 ## 5　Git
 
 - Commit to `main` after each step, with the reason for the change in the message. Never force push.
-- **Push only when the human says so.** The repository is public, so a push is a publication (`AGENTS.md`).
+- **Push freely, at the agents' judgment** (the human, 2026-12-15: 「push もあなたの判断でどんどんしてください。」). The repository is public, so every push publishes: check first that nothing private (`AGENTS.md`) is in what is pushed.

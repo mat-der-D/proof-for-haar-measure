@@ -1,6 +1,6 @@
 # Concept
 
-**Status: approved by the human on 2026-12-15.** Written from an interview with the human on that day (`log/2026-12-15-concept-interview.md`).
+**Status: approved by the human on 2026-12-15; §3 updated on the human's decision the same day.** Written from an interview with the human on that day (`log/2026-12-15-concept-interview.md`).
 
 ## 1　Purpose
 
@@ -19,13 +19,13 @@ The precise class of measures, in particular the regularity conditions under whi
 
 **The document stands alone.** It relies on no other text written for it.
 
-**The prerequisites are not yet fixed.** They are fixed after the proof has been built in Lean and the length of each layer has been measured, and this section is then updated to state them. The lowest candidate is a second-year undergraduate who knows ε-δ arguments and the topology of ℝ and of metric spaces, but neither general topology nor Lebesgue integration.
+**The reader is a second-year undergraduate who knows ε-δ arguments and the topology of ℝ and of metric spaces, but neither general topology nor Lebesgue integration.** This was fixed by the human on 2026-12-15, after the proof had been built in Lean and each layer measured (`log/2026-12-15-prerequisites.md`). Every layer of the decomposition is therefore written in the text. Zorn's lemma is stated as a fact of set theory and not proved.
 
 ## 4　Lean
 
 **The proof is built in Lean inside this repository.** Mathlib may be consulted, but its proof of the theorem is not imported: the proof here is organized for clarity, so that the text can follow it.
 
-**What lies above the lowest candidate reader of §3 is built here.** What that reader already knows may be taken from Mathlib. Once §3 fixes the prerequisites, the layers below them are not written in the text, but their Lean code stays, so that the repository shows how far the work went.
+**What lies above the reader of §3 is built here.** What that reader already knows may be taken from Mathlib. Once §3 fixes the prerequisites, the layers below them are not written in the text, but their Lean code stays, so that the repository shows how far the work went.
 
 ## 5　The document
 

@@ -344,7 +344,7 @@ Lean estimates count nonblank production source lines, including representation 
 
 | Cut | Prerequisites added by this point | Layers retained | Estimated pages |
 | --- | --- | --- | ---: |
-| After 0 | Lowest candidate of `CONCEPT.md` §3 | 1–9 | 37–58 |
+| After 0 (chosen) | The reader of `CONCEPT.md` §3 | 1–9 | 37–58 |
 | After 1 | General topology through local compactness and finite compact shrinking | 2–9 | 32–50 |
 | After 2 | Basic Borel measures and extended nonnegative sums | 3–9 | 27–42 |
 | After 3 | Outer measures and their restriction by splitting | 4–9 | 24–37 |
@@ -417,7 +417,7 @@ The import graph follows mathematical dependencies. Pointwise compactness can be
 | Policy | An unapproved result could enter via a private declaration or the names of adapters could be allowed globally. The private proof rejection and the scope checks exercise these cases. |
 | Readership and estimates | Assuming integration or quoting interface lengths as proof lengths could misstate the prerequisites. Each cut names the actual incoming results. The table records completed Lean measurements alongside the initial ranges, and the page ranges still await the manuscript. |
 
-The strain on `CONCEPT.md` §§3–5 is the cost of the compactness bridge, extended sums and the finite partitions at the lowest reader level. Charge Lean representation work to the layer that owns it and give it manuscript space only where it helps explain the mathematics. The decision about the prerequisite cut belongs to the human after measurement. This decomposition needs no current cost, publication or prerequisite decision.
+The strain on `CONCEPT.md` §§3–5 is the cost of the compactness bridge, extended sums and the finite partitions at the lowest reader level. Charge Lean representation work to the layer that owns it and give it manuscript space only where it helps explain the mathematics. The human fixed the prerequisites after measurement: the cut after 0, so every layer is in the text, with Zorn's lemma stated as a fact (`log/2026-12-15-prerequisites.md`).
 
 ## Changes from the drafts
 

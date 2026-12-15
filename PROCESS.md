@@ -32,10 +32,11 @@ GPT is run through the `codex` CLI. As of 2026-12-15: `gpt-6.2-sol` at effort `h
 | `STATUS.md` | State, next steps and open points only; overwritten each time, never stacked. Updated when something is decided, finished or reopened, and before a session ends |
 | `log/` | The log of `CONCEPT.md` §6 (§4 below) |
 | `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` | The Lean project (below) |
+| `DECOMPOSITION.md` | How the proof is decomposed: the route, the layers with their numbered results and Lean names, the cut points for the prerequisites, the policy on Mathlib, the file layout. The skeleton that the Lean proof and the text both follow; changed when the work shows it should, with the reason in the log |
 | `Haar.lean`, `Haar/` | The Lean library `Haar`. `Haar.lean` imports every file of it |
-| `checks/` | Lean files outside the library that check it: `CheckImports.lean` (Mathlib's proof of the theorem is not imported; run after the library's imports change) and `CheckTruth.lean` (the statement is true, shown from Mathlib's proof) |
+| `checks/` | Lean files outside the library that check it: `CheckImports.lean` (Mathlib's proof of the theorem is not imported), `CheckPolicy.lean` (the library uses only the Mathlib names that `DECOMPOSITION.md` allows, and `sorry` only where staged) and `CheckTruth.lean` (the statement is true, shown from Mathlib's proof). Run all three after `lake build` whenever the library changes |
 
-**The Lean project** sits at the root of the repository, so that an editor opened on the repository finds it. It requires Mathlib at a pinned commit (`lakefile.toml`) and nothing else. A fresh clone is built with `lake exe cache get` and then `lake build`. Every file uses the module system that this Mathlib is built for: it starts with `module`, imports with `public import`, and puts its declarations in `@[expose] public section`, so that the definitions can be unfolded in later files. Mathlib is moved to a newer commit only when the work needs something it lacks.
+**The Lean project** sits at the root of the repository, so that an editor opened on the repository finds it. Its files under `Haar/` follow the layers of `DECOMPOSITION.md`; `Haar/Basic.lean` holds the two theorems. It requires Mathlib at a pinned commit (`lakefile.toml`) and nothing else. A fresh clone is built with `lake exe cache get` and then `lake build`. Every file uses the module system that this Mathlib is built for: it starts with `module`, imports with `public import`, and puts its declarations in `@[expose] public section`, so that the definitions can be unfolded in later files. Mathlib is moved to a newer commit only when the work needs something it lacks.
 
 The layout of the Markdown manuscript is set when that work starts, and added here.
 
@@ -47,7 +48,7 @@ The layout of the Markdown manuscript is set when that work starts, and added he
 - **The working directory is the whole world.** Build it from copies, remove what must not be seen, and count what is handed over before launch.
 - **The agent that writes and the agent that criticizes are different runs.** Independent drafts do not see each other or the text they replace.
 - **One run is one sample.** The same instruction gives different answers; where a choice matters, run it more than once.
-- Every instruction says: if there is no problem, say so and do not manufacture findings; give, for each item passed, what was most likely to go wrong there and what was checked; do not run `git`; and the language of the answer.
+- Every instruction says: if there is no problem, say so and do not manufacture findings; give, for each item passed, what was most likely to go wrong there and what was checked; do not run `git`; do not write in `log/`, which is Claude's (the decomposition runs wrote entries there unasked, `log/2026-12-15-decomposition.md`); and the language of the answer.
 
 ## 4　The log
 

@@ -1,0 +1,305 @@
+# Decomposition of the Haar theorem
+
+## Route and sources
+
+Use **normalized covering numbers for existence** and **finite rectangle comparison for uniqueness**. Count the fewest left translates of a small identity neighborhood needed to cover a compact set. Divide by the count for a fixed compact neighborhood of the identity. A simultaneous cluster value gives a left-invariant content. For disjoint compacts, a sufficiently small translate cannot meet both, which gives additivity. Take suprema of content over compact subsets of open sets and then infima over open supersets to obtain an outer measure. The splitting criterion gives its restriction to Borel sets. The two formulas give regularity, and the extended mass of the reference compact is at least one.
+
+For uniqueness, turn a finite translate cover of a compact set into a disjoint Borel partition. Pair each cell with a translate of a second compact set. Counting the rectangles by their two coordinates gives an inequality. Apply it twice with the same identity neighborhood and the measures exchanged. Cancel the neighborhood masses and use outer regularity to compare the two measures on compact sets. The two regularity formulas then propagate the comparison to Borel sets.
+
+The covering and extension arguments follow the Weil-style compact-content construction attributed to P. R. Halmos, *Measure Theory* (1950), Chapter X, §§53–54, in the pinned Mathlib sources. The existence file flags the compact-set equality in Step 9 of Jonathan Gleason's exposition. Layer 6 uses the lower bound on compact mass and needs no continuity condition on the content. Mathlib's integral comparison motivates exchanging the coordinates in the finite argument, which is derived locally. The external texts were identified through the local sources. [Covering construction](.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Haar/Basic.lean) · [Compact contents](.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Content.lean) · [Integral comparison](.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Haar/Unique.lean)
+
+| Alternative | Trade-off for the lowest reader |
+| --- | --- |
+| Cartan-style construction or a positive functional with Riesz representation | Continuous cutoffs and the passage from a functional to a Borel measure add preparation. Compact covers expose additivity and the two regularity formulas directly. |
+| Uniqueness by Tonelli | Integration and a justified interchange on the chosen product domain add prerequisites. The rectangle proof uses only section masses and finite additivity, on the original group. |
+| Uniqueness directly from covering counts | Counting a finite cover gives an upper bound on mass and can count overlaps. Finite sections give the complementary estimate using the regularity of the given measures. |
+
+## Layers and numbering
+
+Names are in namespace `Haar` unless qualified. IDs such as **3.2** are planning references. **D** marks a definition, **M** a numbered result in an included layer of the Japanese text, and **S** a supporting declaration whose justification goes inside a proof or an unnumbered passage. Each numbered item in the text traces to one Lean declaration. Definitions used only for Lean are marked as such. The tables include planned names beyond the staged interfaces. The Uses column gives immediate mathematical inputs. Background operations and defining fields are implicit where clear.
+
+### 0. Starting background
+
+Use ordinary sets and functions, elementary logic and induction, finite sums, natural-number minima, elementary algebra, real completeness, and the topology and ε–δ analysis of metric spaces. Use classical choice in its usual selection form. Layer 4 states Zorn's lemma as a set-theoretic principle and proves the application it needs. Introduce group axioms in layer 5.
+
+**Estimate** — 0 Lean lines and 0 separate pages. The notation review is included in layers 1 and 5.
+
+### 1. Compactness and local compactness
+
+Pass from metric spaces to open sets, neighborhoods and continuity in arbitrary spaces. Develop compactness by open covers and construct the compact neighborhoods and finite compact pieces used later.
+
+**File** — `Haar/Topology/Compact.lean`. **Estimate** — 200–340 Lean lines and 5–8 pages. The filter bridge, compact shrinking and the finite compact cover account for most of the Lean work.
+
+| ID | Kind | Declaration | Statement | Uses |
+| --- | --- | --- | --- | --- |
+| 1.1 | S | `mem_nhds_iff_open_subset` | A neighborhood of a point contains an open neighborhood of that point. | Filter and topology definitions |
+| 1.1a | D (Lean support) | `filterOfFip` | Subsets containing finite intersections of a family form a filter. It is proper when each such intersection is nonempty. | Filter fields and finite intersections |
+| 1.2 | S | `compact_iff_openCover` | Lean's filter-based compactness agrees with the finite-open-subcover property used as the definition in the text. | 1.1, 1.1a |
+| 1.3 | S | `compact_subcover` | An indexed open cover of a compact set admits a finite subcover. | 1.2 |
+| 1.4 | S | `compact_empty` | The empty set is compact. | 1.2 |
+| 1.5 | S | `compact_union` | The union of two compact sets is compact, with the finite version by induction. | 1.2 |
+| 1.6 | S | `compact_closedSubset` | A closed subset of a compact set is compact. | 1.2, add the complement to its cover |
+| 1.7 | S | `compact_image` | A continuous image of a compact set is compact. | 1.2, pull back the open cover |
+| 1.8 | M | `compact_isClosed` | A compact set in a Hausdorff space is closed. | 1.3, separate an outside point from each point of the compact set, then take a finite subcover |
+| 1.9 | D (Lean support) | `CompactSet` | A set bundled with a compactness proof. | Compactness vocabulary |
+| 1.10 | S | `compact_nhds_inside_open` | At a point of an open set in a locally compact space, there is a compact neighborhood contained in that open set. | 1.1, local compactness field |
+| 1.11 | M | `compact_inside_open` | If $K$ is compact and $O$ is open with $K\subseteq O$, some compact $L$ satisfies $K\subseteq\operatorname{int} L\subseteq L\subseteq O$. | 1.3, 1.5, 1.10 |
+| 1.12 | M | `finite_compact_cover` | For an open cover $(U_i)$ of compact $K$, find a finite index set and compact pieces $L_i\subseteq K\cap U_i$ whose union is $K$. | 1.3–1.6, 1.8, 1.10 |
+| 1.13 | S | `compact_singleton` | A singleton is compact. | 1.2 |
+| 1.14 | S | `open_prod_basis` | A subset of a two-factor product is open exactly when it contains an open rectangle about each of its points. | Product topology definition |
+
+For 1.2, an open cover with no finite subcover generates a proper filter from the compact set and the complements of the covering sets. No point of the set is a cluster point of that filter. Conversely, if a proper filter containing the set has no cluster point there, choose at each point an open neighborhood disjoint from some member of the filter. A finite subcover would force an empty finite intersection in the filter.
+
+Define local compactness by the basis of compact neighborhoods supplied by Lean's class. A compact neighborhood of a point contains that point in its interior. In 1.11, take a finite cover by interiors of compact neighborhoods contained in $O$ and unite the compact neighborhoods. For 1.12, choose a compact neighborhood of each point inside one original $U_i$. Take a finite cover by their interiors, intersect the compact neighborhoods with $K$, then merge those with the same index. This produces one compact piece per selected index, as needed for countable subadditivity in 6.3.
+
+### 2. Measurable sets and measure arithmetic
+
+Introduce $[0,\infty]$, countable sums of nonnegative numbers, σ-algebras, Borel sets and measures. Show how to use finite partitions and the approximation operations used later. On paper a measure is a function on its σ-algebra.
+
+**File** — `Haar/Measure/Basic.lean`. **Estimate** — 215–355 Lean lines and 5–8 pages. Most formal work is the comparison of finite subsums with `tsum`, followed by reindexing finite families and working with the Borel generator.
+
+| ID | Kind | Declaration | Statement | Uses |
+| --- | --- | --- | --- | --- |
+| 2.1 | M | `ennreal_tsum_eq_finset_sup` | The sum of a nonnegative extended-real sequence is the supremum of its finite subsums, or equivalently of its initial partial sums. Finite sequences extended by zeros give finite sums. | Real completeness, order topology and the summation definition |
+| 2.2 | S | `ennreal_add_sup` | Addition by a fixed extended nonnegative number preserves suprema of nonempty families. | Extended arithmetic, real completeness |
+| 2.3 | S | `ennreal_scale_bounds` | Multiplication by a positive finite constant is an order automorphism of $[0,\infty]$, preserving infima and suprema. | Extended arithmetic, inverse scalar |
+| 2.4 | M | `borel_le_of_opens` | A σ-algebra containing every open set contains all Borel sets. | Generated σ-algebra and Borel definitions |
+| 2.5 | S | `measurable_open` | Open sets are Borel. | Generated σ-algebra and Borel definitions |
+| 2.6 | S | `measurable_compact` | Compact sets in a Hausdorff space are Borel. | 1.8, 2.5, complements |
+| 2.7 | S | `measure_fin_partition` | The mass of a finite disjoint measurable union is the sum of the masses of its pieces. | 2.1, countable additivity, padding by empty sets |
+| 2.8 | S | `measure_fin_cover_le` | The mass of a measurable set covered by finitely many measurable sets is at most the sum of their masses. | 2.7, 2.14, finite disjointification |
+| 2.9 | S | `exists_measure_of_measurable_values` | A function with value zero at the empty set and countable additivity on disjoint measurable sequences gives a measure agreeing with it on measurable sets. Lean representation adapter. | `Measure.ofMeasurable`, `Measure.ofMeasurable_apply` |
+| 2.10 | S | `measure_ext_on_measurable` | Measures agreeing on all measurable sets are equal. Lean representation adapter. | `Measure.ext` |
+| 2.11 | S | `measure_zero_apply` | The zero measure assigns mass zero to each measurable set. | Zero instance and evaluation |
+| 2.12 | S | `measure_scale_apply` | Scaling a measure by a finite nonnegative scalar multiplies its value by that scalar. | Scalar action and evaluation equations |
+| 2.13 | S | `measurable_preimage_continuous` | A continuous map pulls Borel sets back to Borel sets. | 2.4, 2.5, continuity and σ-algebra closure under inverse images |
+| 2.14 | S | `measure_mono_on_measurable` | For nested measurable sets, the smaller has at most the mass of the larger. | 2.7, decompose the larger into the smaller and the difference |
+
+For 2.1, order finite index sets by inclusion and use the defining neighborhood test for convergence of their sums. Read that test from the interval neighborhoods of the extended nonnegative reals, with only a lower bound needed at infinity. Every sum lies below or at the supremum, and any lower bound strictly below it is exceeded by some finite sum and hence by all larger finite sums. Initial segments of the naturals are cofinal among the finite index sets. For 2.13, the sets whose inverse images are Borel form a σ-algebra containing the opens.
+
+### 3. The outer-measure criterion
+
+Introduce an outer measure as a monotone, countably subadditive function on all sets with value zero at the empty set. Show how splitting sets provide a σ-algebra and how countable additivity follows on a σ-algebra of splitting sets.
+
+**File** — `Haar/Measure/Caratheodory.lean`. **Estimate** — 130–225 Lean lines and 3–5 pages. The disjoint-union splitting argument and the passage to general countable unions are the main proof blocks.
+
+| ID | Kind | Declaration | Statement | Uses |
+| --- | --- | --- | --- | --- |
+| 3.1 | S | `outer_subadditive` | An outer measure is countably subadditive for arbitrary sequences. | 2.1, the disjoint-family subadditivity and monotonicity fields, successive differences |
+| 3.2 | D | `SplitsOuter` | A set $A$ splits an outer measure $m$ if $m(E)=m(E\cap A)+m(E\setminus A)$ for every test set $E$. | Outer-measure vocabulary |
+| 3.3 | S | `splitsOuter_disjointUnion` | A countable disjoint union of splitting sets $A_i$ splits, and the outer mass of its intersection with $E$ is $\sum_i m(E\cap A_i)$. | 2.1, 2.2, 3.1, 3.2, finite repeated splitting |
+| 3.4 | M | `exists_split_sigmaAlgebra` | The sets that split an outer measure form a σ-algebra. | 3.2, 3.3, finite closure and disjointification |
+| 3.5 | M | `measure_of_outer` | If each set in a prescribed σ-algebra splits $m$, a measure agrees with $m$ on that σ-algebra. | 3.3 with the union as test set, zero field, 2.9 |
+
+For 3.3, let $S=\bigcup_i A_i$. Repeated splitting gives $m(E)\ge\sum_{i<n}m(E\cap A_i)+m(E\setminus S)$. Take the supremum over $n$ and bound $m(E\cap S)$ by the series using subadditivity. Subadditivity on the two pieces gives the reverse splitting inequality. To obtain the sum equality, apply the partial-sum bound again with $E\cap S$ as the test set. Its remainder is empty, so no cancellation at infinity is needed. For 3.4, complements swap the two terms of a split. For intersections, split by $A$ and then split $E\cap A$ by $B$. Subadditivity combines the two terms making up $E\setminus(A\cap B)$ and supplies the reverse inequality for the whole split. Disjointify a general countable union by successive differences. Layer 6 uses Borel generation to check the premise of 3.5.
+
+### 4. Simultaneous real cluster values
+
+Choose one cluster value for all coordinates of the normalized covering ratios. The finite-coordinate statement uses arbitrary tails and keeps the presentation independent of nets and product compactness.
+
+**File** — `Haar/Topology/Pointwise.lean`. **Estimate** — 125–230 Lean lines and 3–5 pages. Count the proof of the chain condition, the maximal-family rules, the real limit and the simultaneous test.
+
+State **Zorn's lemma** as a principle of classical set theory. A partially ordered set in which every chain has an upper bound has a maximal element. In the application the partially ordered set is the family of extensions of the given family with the finite-intersection property. The starting family bounds the empty chain. Lean's set-inclusion form `zorn_subset_nonempty` handles that case by taking the starting member as an argument.
+
+| ID | Kind | Declaration | Statement | Uses |
+| --- | --- | --- | --- | --- |
+| 4.1 | D | `HasFiniteIntersections` | Every finite subfamily, including the empty one, has a common point. | Finite sets |
+| 4.2 | S | `chain_union_fip` | The union of a nonempty inclusion chain of finite-intersection families has the finite-intersection property. | 4.1, among finitely many chosen chain members one contains all the others |
+| 4.3 | S | `exists_maximal_fip` | A given finite-intersection family extends to a maximal one. | 4.1, 4.2, `zorn_subset_nonempty` |
+| 4.4 | S | `maximal_fip_rules` | A maximal such family is closed under supersets and finite intersections and contains either each set or its complement. | 4.1, maximality, adjoining a set |
+| 4.5 | D | `IsPointwiseCluster` | For each prescribed tail, finite set of coordinates and positive error, one index in the tail approximates the proposed point on all those coordinates to that error. | Finite sets and real absolute value |
+| 4.6 | M | `exists_pointwise_cluster` | A family of real tuples with each coordinate in some interval $[0,b_j]$ has a pointwise cluster value in those intervals along any family of tails with the finite-intersection property. | 4.1, 4.3–4.5, real least upper bounds |
+
+For 4.4, adjoining a superset of a member or a finite intersection preserves the property. If adjoining $A$ fails, a finite intersection of old members lies in its complement. For 4.6, extend the tails to a maximal family $\mathcal F$. In coordinate $j$, take the supremum $h_j$ of thresholds $a$ with $\{i:a\le f(i)_j\}\in\mathcal F$. The threshold $0$ qualifies, and thresholds greater than $b_j$ give the empty set. A qualifying threshold above $h_j-\varepsilon$ and the complement of the test at $h_j+\varepsilon$ put the strict $\varepsilon$-test in $\mathcal F$. Intersect the finitely many tests with the prescribed tail to get one witness index.
+
+### 5. Compact sets in a topological group
+
+Introduce groups, continuity of their operations, and the class in the two Haar theorems. Obtain the finite translate covers and uniform thickenings used in the proofs.
+
+**Files** — `Haar/Topology/Group.lean` and `Haar/Measure/Regularity.lean`. **Estimate** — 175–300 Lean lines and 4–6 pages. Most of the work is uniform thickening and its separation corollary.
+
+| ID | Kind | Declaration | Statement | Uses |
+| --- | --- | --- | --- | --- |
+| 5.1 | D | `leftTranslate` | $gA$ is the image of $A$ under $x\mapsto gx$. | Group multiplication |
+| 5.2 | D | `setProduct` | $AB$ consists of the products $ab$ with $a\in A,\ b\in B$. | Group multiplication |
+| 5.3 | D | `SymmetricOpenOne` | A symmetric open identity neighborhood contains $1$ and is stable under inversion. | Topological group vocabulary |
+| 5.4 | D | `leftTranslateHomeomorph` | Left translation is a homeomorphism, with inverse given by left translation by the inverse element. | 1.14, group laws, multiplication continuity |
+| 5.5 | S | `compact_leftTranslate` | A left translate of a compact set is compact. | 1.7, 5.1, 5.4 |
+| 5.6 | D (Lean support) | `translateCompact` | Left translation as a function on bundled compact sets. | 1.9, 5.5 |
+| 5.7 | M | `finite_translate_cover` | Finitely many left translates of a set with nonempty interior cover any compact set. | 1.3, 5.1, 5.4 |
+| 5.8 | S | `exists_sym_square_subset` | Each open identity neighborhood contains the square of a symmetric open identity neighborhood. | 1.14, 5.2, 5.3, continuity of multiplication and inversion at the identity |
+| 5.9 | M | `exists_right_thickening` | For compact $K\subseteq O$ open, some symmetric open identity neighborhood $V$ has $KV\subseteq O$. | 1.3, 1.14, 5.2, 5.3, multiplication continuity |
+| 5.10 | S | `exists_left_thickening` | For compact $K\subseteq O$ open, some symmetric open identity neighborhood $W$ has $WK\subseteq O$. | The finite rectangle argument of 5.9 with the factors exchanged |
+| 5.11 | M | `exists_separating_neighborhood` | For disjoint compacts $K,L$, there is a symmetric open identity neighborhood $V$ such that no left translate of any $U\subseteq V$ meets both $K$ and $L$. | 1.8, 5.8, 5.9 applied to $G\setminus L$ |
+| 5.12 | D | `IsRegularHaarMeasure` | A nonzero Borel measure invariant under inverse images by left translations, finite on compact sets, outer regular on Borel sets and compact-inner-regular on open sets. | 2.4–2.6, 2.13, 5.1, 5.4 |
+
+In 5.9, multiplication continuity gives an open rectangle about each $(x,1)$ in the preimage of $O$. Cover $K$ by finitely many first factors, then intersect the corresponding second factors and their inverses. For 5.10, use rectangles about $(1,x)$ instead. For 5.11, choose $T$ with $KT\subseteq G\setminus L$, then take symmetric $V$ with $V^{-1}V=V^2\subseteq T$. If $k=gu\in K$ and $\ell=gv\in L$ with $u,v\in U\subseteq V$, then $k^{-1}\ell=u^{-1}v\in T$, contradicting $KT\cap L=\varnothing$. This works for each $U$ in the tail specified by $V$.
+
+In 5.12 the outer formula is $\mu(A)=\inf_{O\supseteq A,\ O\text{ open}}\mu(O)$ for Borel $A$, and the inner formula is $\mu(O)=\sup_{K\subseteq O,\ K\text{ compact}}\mu(K)$. The inverse image under $x\mapsto gx$ is the left translate by $g^{-1}$. The formulas and the five fields of the Lean structure specify the same class.
+
+### 6. Compact content extends to a regular Borel measure
+
+The first envelope assigns values to open sets. The second assigns values to arbitrary sets for the splitting proof. Restrict the resulting outer measure to the Borel sets and obtain the required approximation formulas and compact mass bounds.
+
+**File** — `Haar/Measure/CompactContent.lean`. **Estimate** — 250–400 Lean lines and 5–8 pages. The main blocks are finite compact refinement, countable error budgeting and open splitting.
+
+| ID | Kind | Declaration | Statement | Uses |
+| --- | --- | --- | --- | --- |
+| 6.1 | D | `CompactContent` | A finite nonnegative function on compact sets, zero on the empty set, monotone, subadditive on unions, and additive on disjoint pairs. | 1.4, 1.5, 1.9 |
+| 6.2 | D | `CompactContent.openValue` | $b(U)$ is the supremum of the contents of compact subsets of $U$, used for open $U$. | 6.1 |
+| 6.3 | M | `CompactContent.openValue_subadditive` | The open value of a countable union of open sets is at most the sum of their open values. | 1.12, 2.1, 6.1, 6.2 |
+| 6.4 | D | `CompactContent.outerValue` | $m^*(A)$ is the infimum of $b(U)$ over open supersets $U$ of $A$. | 6.2 |
+| 6.5 | M | `CompactContent.outerValue_subadditive` | The outer value of a countable union is at most the sum of the outer values. | 2.1, 6.3, 6.4, finite geometric sums and approximation of a finite infimum |
+| 6.6 | D | `CompactContent.outerMeasure` | Bundle the outer value using its value at the empty set, monotonicity and countable subadditivity. | 6.1, 6.2, 6.4, 6.5 |
+| 6.7 | S | `CompactContent.outerMeasure_apply_open` | On opens the outer measure agrees with the open value. | 6.2, 6.4, 6.6, the open set is itself an admissible superset |
+| 6.8 | M | `CompactContent.opens_split` | Every open set splits this outer measure. | 1.5, 1.8, 2.2, 3.1, 3.2, 6.1, 6.2, 6.4, 6.6 |
+| 6.9 | M | `CompactContent.exists_regular_extension` | In a locally compact Hausdorff space the content gives a Borel measure agreeing with $m^*$ on Borel sets, dominating the content and finite on compact sets, outer regular on Borel sets and compact-inner-regular on opens. | 1.11, 2.4–2.6, 2.14, 3.4, 3.5, 6.2, 6.4, 6.7, 6.8 |
+
+For 6.3, each compact subset of the union is a finite union of compact pieces as in 1.12. Merging pieces with the same cover index before applying subadditivity gives a finite subsum of the open values. Take the supremum over compact subsets. For 6.5, when the sum of the outer values is finite, cover each $A_n$ by an open set of cost at most $m^*(A_n)+\varepsilon 2^{-n-1}$. The finite geometric-sum bounds and 2.1 bound the total excess by $\varepsilon$. Apply 6.3 to the union and let $\varepsilon$ tend to zero. If the sum is infinite the inequality holds directly.
+
+For 6.8, let $A$ be a test set, $U$ open, and $W$ an open superset of $A$. If $K\subseteq W\cap U$ is compact, any compact $J\subseteq W\setminus K$ is disjoint from $K$, and $K\cup J\subseteq W$. Additivity and monotonicity give $b(W)\ge h(K)+b(W\setminus K)\ge h(K)+m^*(A\setminus U)$, where $h$ is the content. Here $W\setminus K$ is open and contains $A\setminus U$. Take the supremum over $K$, using $b(W\cap U)\ge m^*(A\cap U)$, then the infimum over $W$. Subadditivity gives the reverse inequality.
+
+For 6.9, the Borel sets split by 2.4 and 3.4, and 3.5 gives the measure. For a compact $K$, every open superset of $K$ has open value at least $h(K)$. The compact neighborhood $L$ from 1.11 gives $m^*(K)\le b(\operatorname{int}L)\le h(L)<\infty$. On an open $U$,
+$$
+\mu(U)=b(U)=\sup_{K\subseteq U,\ K\text{ compact}}h(K)
+\ \le\ \sup_{K\subseteq U,\ K\text{ compact}}\mu(K)
+\ \le\ \mu(U).
+$$
+Outer regularity on Borel sets follows from 6.4 and 6.7. These steps use the bundled measure only on Borel sets. Arbitrary test sets still occur in 6.5, 6.8 and the invariance of the *outer value* in 9.1. In existence, the inverse image of a Borel set under left translation is Borel by 2.13 and 5.4, so the Borel restriction suffices for the invariance field.
+
+### 7. Covering counts produce invariant content
+
+Normalize translate counts at a fixed compact set with nonempty interior. Transfer their laws to a simultaneous cluster value. Keep the coordinates real until their nonnegativity and the content laws have been established.
+
+**File** — `Haar/Construction/Covering.lean`. **Estimate** — 270–460 Lean lines and 6–9 pages. This includes finite cover bookkeeping, normalizing and coercing the counts, and transfer of finite equalities and inequalities.
+
+| ID | Kind | Declaration | Statement | Uses |
+| --- | --- | --- | --- | --- |
+| 7.1 | D | `coverNumber` | $N(K,U)$ is the least cardinality of a finite family of left translates of $U$ covering $K$, for $K$ compact and $U$ of nonempty interior. | 5.7, natural-number minima |
+| 7.2 | S | `coverNumber_attained` | A cover attains the minimum. The count is positive for a nonempty compact and zero for the empty set. | 5.7, 7.1 |
+| 7.3 | M | `coverNumber_laws` | The count is monotone in $K$, left invariant, subadditive on unions and additive on a pair when no translate of $U$ meets both. | 5.1, 7.1, 7.2 |
+| 7.4 | M | `coverNumber_refinement` | For compacts $K,L$ with $L$ of nonempty interior and $U$ of nonempty interior, $N(K,U)\le N(K,L)N(L,U)$. | 5.7, 7.2, composition of finite covers |
+| 7.5 | D | `normalizedCover` | For a compact reference $K_0$ with nonempty interior, $f_U(K)=N(K,U)/N(K_0,U)$ in the reals. | 7.1, 7.2 |
+| 7.6 | S | `normalizedCover_bounds` | $0\le f_U(K)\le N(K,K_0)$ and $f_U(K_0)=1$. | 7.2, 7.4, 7.5 |
+| 7.7 | S | `neighborhood_tails_fip` | Among open identity neighborhoods the tails $\{U:U\subseteq V\}$ have the finite-intersection property. | 4.1, intersections of finitely many open identity neighborhoods, whole group for an empty list |
+| 7.8 | S | `normalized_cluster_laws` | A cluster value of the normalized counts obeys the content laws, left invariance and the reference value one. | 4.5, 5.6, 5.11, 6.1, 7.2, 7.3, 7.5, 7.6, finite-coordinate ε inequalities |
+| 7.9 | D | `CompactContent.LeftInvariant` | Left translates of a compact set preserve its content. | 5.6, 6.1 |
+| 7.10 | M | `exists_normalizedContent` | Every compact reference set with nonempty interior admits a left-invariant compact content of reference mass one. | 4.6, 7.6–7.9 |
+
+For 7.3, combine minimizing covers for subadditivity. In the separated case, divide a minimum cover of $K\cup L$ into translates meeting $K$, translates meeting $L$, and any unused translates. The first two groups cover their respective sets and are disjoint groups of indices. For 7.4, refine each of the $N(K,L)$ translates with a copy of a single cover of $L$ by translates of $U$. The refined cover may repeat translates, which only decreases the cardinality when duplicates are removed. A fixed cover of $K$ by translates of $\operatorname{int} K_0$ would also supply a uniform bound, since the same centers cover it by translates of $K_0$. The minimum version specifies one bound and exposes the refinement argument. The denominator is positive because $K_0$ is nonempty.
+
+For 7.8, each law involves finitely many coordinates. A strict violation of a weak inequality between their finite affine expressions would persist under a sufficiently small simultaneous perturbation. Treat an equality as two weak inequalities. Use the tail from 5.11 for disjoint additivity and the whole index set for the other laws. For 7.10, first use 4.6 with bound $N(K,K_0)$ at coordinate $K$, then bundle the resulting nonnegative real values in $\mathbb R_{\ge 0}$. This chooses one content without requiring a countable neighborhood basis or convergence of the full family.
+
+### 8. Finite rectangle comparison proves proportionality on compacts
+
+Compare masses using two finite sums over Borel cells. Apply the bound with one common neighborhood to remove its masses from the comparison.
+
+**File** — `Haar/Uniqueness/Rectangles.lean`. **Estimate** — 210–360 Lean lines and 4–6 pages. Most formal work is reindexing the two finite sums and cancelling the neighborhood masses.
+
+| ID | Kind | Declaration | Statement | Uses |
+| --- | --- | --- | --- | --- |
+| 8.1 | S | `positive_compact_mass` | A nonzero measure inner regular on the whole space gives positive mass to some compact set. This mass is finite for a regular Haar measure. | 2.5, 2.10, 2.11, 2.14, 5.12 |
+| 8.2 | S | `regular_positive_open` | A regular Haar measure gives positive mass to every nonempty open set. | 2.5, 2.6, 2.8, 2.13, 5.4, 5.7, 5.12, 8.1 |
+| 8.3 | M | `finite_rectangle_bound` | For disjoint measurable $E_i$ and measurable $F_i\subseteq O$, suppose each $y\in O$ gives a union of the $E_i$ with $y\in F_i$ of $\mu$-mass at most $b$. Then $\sum_i\mu(E_i)\nu(F_i)\le b\nu(O)$ for measurable $O$. | 2.7, measurable finite membership cells, nonnegative finite double sums |
+| 8.4 | M | `compact_open_mass_bound` | For regular left Haar measures $\mu,\nu$, compact $K\subseteq O$ open, and symmetric open $V\ni1$ with $KV\subseteq O$, one has $\mu(K)\nu(V)\le\nu(O)\mu(V)$. | 1.3, 2.3, 2.5–2.7, 2.13, 2.14, 5.4, 5.10, 5.12, 8.3 |
+| 8.5 | M | `compact_cross_mass` | For regular left Haar measures $\mu,\nu$ and compact $K,L$, $\mu(K)\nu(L)=\nu(K)\mu(L)$. | 1.11, 1.13, 2.3, 2.6, 2.14, 5.9, 5.12, 8.2, 8.4 |
+
+For 8.1, zero mass of the whole group would give zero on every Borel set by monotonicity. Inner regularity then yields a compact of positive mass when the measure is nonzero. For 8.2, cover that compact by finitely many left translates of the nonempty open set. Their equal masses cannot all vanish.
+
+For 8.3, partition $O$ by the patterns $P$ of membership in the $F_i$, and call the measurable cells $D_P$. Finite additivity and distributivity give
+$$
+\sum_i\mu(E_i)\nu(F_i)=\sum_P\nu(D_P)\sum_{i\in P}\mu(E_i).
+$$
+If a cell is nonempty, evaluate the section bound at any point of it. Empty cells contribute zero, including when an inner sum is infinite, by $0\cdot\infty=0$. Thus the right side is at most $b\nu(O)$. The argument uses neither a product measure nor an integration theorem.
+
+For 8.4, fix a compact $Q\subseteq V$ and use 5.10 to choose a symmetric open $W\ni1$ with $WQ\subseteq V$. The open sets $xW$ with $x\in K$ cover $K$ because each contains its center. Take a finite subcover by $x_iW$, intersect with $K$ and use successive differences to make Borel cells $E_i$. Put $F_i=x_iQ\subseteq O$, since $Q\subseteq V$ and $x_i\in K$. If $x=x_iw\in E_i$ and $y=x_iq\in F_i$, then $x^{-1}y=w^{-1}q\in WQ\subseteq V$. Symmetry gives $x\in yV$, so the union in 8.3 has mass at most $\mu(V)$ by monotonicity and left invariance. The rectangle sum is $\mu(K)\nu(Q)$. Take the supremum over $Q\subseteq V$ by inner regularity of $\nu$. Multiplication by the positive finite $\mu(K)$ preserves the supremum, and if $\mu(K)=0$ the desired inequality holds directly.
+
+For 8.5, take relatively compact open supersets $O\supseteq K$ and $P\supseteq L$. These are cofinal among open supersets by 1.11, since the interior of a compact neighborhood has compact closure in a Hausdorff space. Use 5.9 to choose one symmetric open $V\ni1$ with $KV\subseteq O$ and $LV\subseteq P$, and intersect it with a symmetric open neighborhood inside a compact neighborhood of the identity. Its masses for both measures are finite by compact finiteness and positive by 8.2. Apply 8.4 to $(\mu,\nu,K,O)$ and $(\nu,\mu,L,P)$. Multiply the inequalities and cancel the product of the two neighborhood masses to obtain $\mu(K)\nu(L)\le\nu(O)\mu(P)$. Take the two infima separately by outer regularity, using 2.3 for a positive fixed finite factor and treating a zero factor directly. Exchange the measures for the reverse inequality. All translates whose mass is used are left translates, and the same $V$ serves both comparisons.
+
+### 9. Assemble the two Haar theorems
+
+Show that invariance survives the two envelopes. Read the proportionality constant from a compact with interior and use the regularity formulas to obtain equality of measures.
+
+**File** — `Haar/Basic.lean`. **Estimate** — 90–155 Lean lines and 2–3 pages. This includes the translation reindexings, the scale extraction and the two regularity transfers.
+
+| ID | Kind | Declaration | Statement | Uses |
+| --- | --- | --- | --- | --- |
+| 9.1 | S | `CompactContent.outerValue_leftInvariant` | The outer value of a left-invariant compact content is invariant under inverse images by left translations. | 5.4–5.6, 6.2, 6.4, 7.9, bijections of both indexing families |
+| 9.2 | M | `exists_regularHaarMeasure` | Every locally compact Hausdorff topological group has a regular left Haar measure on Borel sets. | 1.11, 1.13, 2.6, 2.11, 2.13, 5.4, 5.12, 6.9, 7.10, 9.1 |
+| 9.3 | S | `regular_eq_smul_of_compact` | Two regular Haar measures that agree up to one positive finite scalar on all compacts agree up to that scalar as measures. | 2.3, 2.10, 2.12, 5.12 |
+| 9.4 | M | `regularHaarMeasure_unique` | Any two regular left Haar measures differ by a strictly positive finite scalar. | 1.11, 1.13, 2.14, 5.12, 8.2, 8.5, 9.3 |
+
+For 9.2, choose a compact neighborhood of $1$ by applying 1.11 to the singleton and the whole group. The extended mass of this compact is at least one. For 9.4, choose such a compact $L$ again. Its nonempty interior has positive mass for both measures and $L$ has finite mass. Set $c=\nu(L)/\mu(L)$ in the finite nonnegative reals and cancel $\mu(L)$ in 8.5 for each compact $K$. Take the supremum on open sets, then the infimum on Borel sets. The scalar commutes with both operations by 2.3. Equality on measurable sets gives $\nu=c\mu$.
+
+## Estimates and candidate cuts
+
+Lean estimates count nonblank production source lines, including representation bridges and supporting lemmas. They exclude checks. Budget about 3–10 lines for a definition, 5–20 for an elementary calculation and 20–45 for a substantial argument, with extra room for reindexing, coercions and representation work. The pinned covering and content files calibrate the two construction layers. Page estimates assume about 25–30 usable lines per Japanese PDF page, with space for displayed formulas, definitions and examples. The estimates are planning ranges.
+
+| Cut | Prerequisites added by this point | Layers retained | Estimated pages |
+| --- | --- | --- | ---: |
+| After 0 | Lowest candidate of `CONCEPT.md` §3 | 1–9 | 37–58 |
+| After 1 | General topology through local compactness and finite compact shrinking | 2–9 | 32–50 |
+| After 2 | Basic Borel measures and extended nonnegative sums | 3–9 | 27–42 |
+| After 3 | Outer measures and their restriction by splitting | 4–9 | 24–37 |
+| After 4 | Simultaneous bounded cluster values, for example from product compactness | 5–9 | 21–32 |
+| After 5 | Topological groups and their compact-neighborhood arguments | 6–9 | 17–26 |
+| After 6 | The regular compact-content extension | 7–9 | 12–18 |
+
+The cuts are cumulative. State the particular incoming result required at the first retained layer and briefly recall vocabulary in the theorem statements. The cut after 3 also serves readers who know integration. A year of study only serves as a proxy for the results a reader knows.
+
+The Lean estimate for layers 1–9 is **1,665–2,825 nonblank lines**. Measure the completed proofs by layer and update the text estimates before the human fixes prerequisites under §3. Lean retains the layers below any eventual cut.
+
+## Mathlib policy and Lean checks
+
+- **Representations.** Use Lean and Mathlib types for sets, finite collections, groups, numbers, topologies, filters, Borel and measurable spaces, outer measures and measures. Their constructors, defining fields, coercions, induction principles and definitional computations are available under the exact-name check. For example, `IsTopologicalGroup` supplies continuity of the operations, `LocallyCompactSpace` supplies the compact neighborhood basis, and `Measure.m_iUnion` supplies the defining countable additivity on disjoint measurable sequences. Locally prove the consequences needed by the proof, including the compactness bridge, finite shrinkings, Borel generation and preimages, nonnegative sum identities, splitting, extensions and both Haar arguments.
+- **Starting background.** Lean's `Init` logic, choice, equality and recursors are available. Review exact names for the elementary results in layer 0, order rules and representation laws. Record new approvals with their reason when the proofs are developed. The initial allowlist contains the current interface vocabulary and instances. An inferred instance such as `IsScalarTower.right` supplies representation laws. Review external data definitions and instances for mathematical work hidden in the implementation.
+- **Maximality.** Allow exactly `zorn_subset_nonempty` in `Haar/Topology/Pointwise.lean`. The local proof still supplies the initial family, the upper bound for each nonempty chain and all the consequences of maximality used for the cluster value.
+- **Measure representation.** Allow exactly `MeasureTheory.Measure.ofMeasurable`, `MeasureTheory.Measure.ofMeasurable_apply` and `MeasureTheory.Measure.ext` in `Haar/Measure/Basic.lean`. The packing adapter takes proofs of zero and countable additivity on the measurable sets. The other two operations read back values and prove extensionality on that domain. The construction verifies the outer measure and the splitting mathematics locally. Computing canonical all-set values of the bundled measure via `trim` is outside the proof budget. Interpret scaling via the pointwise representation and account for that bridge in layer 2.
+- **Proof dependencies.** The production library excludes Mathlib's Haar proof and compact-content extension. The exact-name audit also prevents the use of imported general-topology, Carathéodory, regularity, product and integration results in place of the local steps. Some basic vocabulary modules carry substantial results transitively. Presence in the environment alone confers no permission to use their declarations.
+
+Run `lake build`, then `lake env lean checks/CheckImports.lean`, `lake env lean checks/CheckPolicy.lean`, and `lake env lean checks/CheckTruth.lean`. The import check inspects the transitive module list for known Haar-proof imports. The policy check loads private OLean data, identifies production declarations by their originating modules, and inspects constants in their types and bodies, including private declarations and references emitted by tactics or instance synthesis. It checks that the four scoped exceptions exist and are denied outside their assigned files. The check rejects local axioms, unapproved external names and missing definition or proof bodies. It permits direct `sorryAx` only in the listed staged interfaces. Delete each placeholder entry as its proof is completed and check completed results for transitive dependence on `sorryAx`. The audit checks direct references across all local declarations. Review of approved external definitions and their internal proof dependencies remains necessary.
+
+At the interface stage, the build completed with 25 expected `sorry` warnings and no other warnings. The import check inspected 3,515 modules. The policy check audited 70 production declarations with 25 staged proofs and rejected a temporary private proof using Mathlib's `IsCompact.isClosed`. The independent truth check proved the exact two theorem types from the Mathlib Haar results and reported only `propext`, `Classical.choice`, and `Quot.sound`. The scratch proof imports stay outside the production library. The run that produced this file had no access to Git, so it used a temporary Lake package override for the existing package copies (`log/2026-12-15-decomposition/run-notes-merge.md`); the coordinator reran the four commands in the repository as they stand.
+
+## Lean layout
+
+| File | Layer and interface |
+| --- | --- |
+| `Haar/Topology/Compact.lean` | 1, finite open subcovers, compact closedness and compact shrinking |
+| `Haar/Measure/Basic.lean` | 2, Borel generation and preimages, finite measure arithmetic and the three representation operations |
+| `Haar/Measure/Caratheodory.lean` | 3, splitting σ-algebra and measure restriction |
+| `Haar/Topology/Pointwise.lean` | 4, bounded simultaneous cluster values |
+| `Haar/Topology/Group.lean` | 5, translates, thickenings and separation |
+| `Haar/Measure/Regularity.lean` | 5, the unchanged five-field Haar predicate |
+| `Haar/Measure/CompactContent.lean` | 6, compact content, its two envelopes and the Borel extension |
+| `Haar/Construction/Covering.lean` | 7, normalized invariant content |
+| `Haar/Uniqueness/Rectangles.lean` | 8, compact cross-mass equality |
+| `Haar/Basic.lean` | 9, the existing two theorem statements and final proofs |
+| `Haar.lean` | Public imports of every production file |
+
+The import graph follows mathematical dependencies. Pointwise compactness can be built independently of the measure files. The rectangle proof can be built independently of the covering numbers and extension. `Haar/Basic.lean` assembles both branches. The interface proofs remain staged, with the thin measure adapters already implemented.
+
+## Risks, decisions and checks
+
+| Decision | Most likely failure and what was checked |
+| --- | --- |
+| Nine layers and measure predicate location | Moving the predicate or the adapters could force an import cycle or change the Haar statements. The predicate is shared independently, and the truth check compared the original theorem types. |
+| Compactness and finite shrinking | Shrinking could require an unproved normality or product compactness theorem. The proof uses the compact neighborhood basis and finite subcovers. Compact pieces are intersected with the closed compact set and merged by original index. |
+| Separate Borel and Carathéodory layers | A cut could silently assume the extension criterion. Layer 2 starts from measures as given. Layer 3 proves the restriction of an outer measure and is a separate prerequisite boundary. The disjoint-union equality uses a test set with empty remainder to avoid cancelling infinity. |
+| Borel measure adapters | Bundling could hide countable additivity or drop a value needed later. The adapter takes the full measurable-domain laws. Every bundled value above layer 6 is on a Borel set, including preimages under translations. |
+| Zorn and real cluster values | A maximality appeal could hide the extension theorem for the particular families or lose the common index. The empty chain and nonempty chain cases are supplied locally, and one finite intersection includes the tail and every coordinate test. |
+| Separation and normalized bounds | The order of factors or the normalization could require commutativity or an index-dependent bound. Checked $k^{-1}\ell=u^{-1}v$, cover refinement with one fixed compact reference, and positivity of the denominator. |
+| Compact-content extension | Compact mass could be mistaken for the original content or the open-splitting proof could subtract infinity. Checked the compact lower bound, the finite upper bound from one compact neighborhood, and the split via two suprema and an infimum. |
+| Finite uniqueness | A section bound by $yV^2$ or right invariance would leave the wrong neighborhood factor. Checked $W^{-1}Q\subseteq V$, the section bound by $yV$, and cancellation for the same $V$ with finite positive masses. |
+| Final scale | The reference mass could be zero or infinite. Its compactness bounds both masses and its nonempty interior supplies positivity by 8.2. |
+| Policy | An unapproved result could enter via a private declaration or the names of adapters could be allowed globally. The private proof rejection and the scope checks exercise these cases. |
+| Readership and estimates | Assuming integration or quoting interface lengths as proof lengths could misstate the prerequisites. Each cut names the actual incoming results and both sets of ranges are estimates. |
+
+The strain on `CONCEPT.md` §§3–5 is the cost of the compactness bridge, extended sums and the finite partitions at the lowest reader level. Charge Lean representation work to the layer that owns it and give it manuscript space only where it helps explain the mathematics. The decision about the prerequisite cut belongs to the human after measurement. This decomposition needs no current cost, publication or prerequisite decision.
+
+## Changes from the drafts
+
+- **From B** — Keep its nine-layer order, production file layout, regularity predicate and one-partition rectangle argument. Keep its separation-tail statement and cover refinement bound. The same separation argument supplies A's eventual additivity, while B's tail interface makes the precise group calculation reusable. The bound with $N(K,K_0)$ is the minimum-cover version of A's fixed-cover bound.
+- **From A** — State Zorn as a principle and keep its application local. Use the three named measure adapters, the Borel-only restriction, the continuous-preimage lemma and a compact with interior to fix the final scalar. Put all three adapters in B's existing measure basics file. Retain B's exact-name policy and add file scoping and body-availability checks.
+- **Additional consolidation** — Use Mathlib's compact-neighborhood-basis definition of local compactness, so no weak-to-strong equivalence is needed. Keep the open rectangle basis and omit general tube and product-compactness arguments. State finite shrinking with one piece per cover index. Remove the planned trim and measurable-hull calculations. In the splitting proof, use the intersection with the union as the test set for the sum equality.
+- **Coordinator's three decisions** — All three apply. The all-set outer values remain available in the mathematics of layers 3, 6 and 9. Higher layers only use the bundled extension on Borel sets.

@@ -29,3 +29,7 @@ Not changed:
 - **Omitted index ranges** (`\bigcup_i`, `\sum_i`, `\sup_n`, `(U_i)`) where the same sentence says 「列」, conditions written under `\sup`, 対偶, 写像の族: in the reader's background or fixed by the sentence they stand in.
 
 `python3 checks/check_manuscript.py`: 83 items, 0 errors.
+
+## Who caught what
+
+Asked by the human (「直したものを拾ったのはどのモデルですか？」), the coordinator counted: both GPT runs reported all four of the changed items; the first Sonnet run two of them (可算個, 長方形 and 断面); the second Sonnet run none, and listed 可算和, 互いに素 and 長方形/断面 among terms it had ruled out. GPT's lists carried the changed items among about 25 that needed no change. One comparison only; the 部分族 case was given in the instruction, so no run was tested on it.

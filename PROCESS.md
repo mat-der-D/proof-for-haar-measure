@@ -29,6 +29,7 @@ GPT is run through the `codex` CLI. As of 2026-12-15: `gpt-6.2-sol` at effort `h
 | `CONCEPT.md` | The authority (`AGENTS.md`) |
 | `AGENTS.md`, `CLAUDE.md` | Guidance for every agent |
 | `PROCESS.md` | How the work runs (this file) |
+| `STATUS.md` | State, next steps and open points only; overwritten each time, never stacked. Updated when something is decided, finished or reopened, and before a session ends |
 | `log/` | The log of `CONCEPT.md` §6 (§4 below) |
 
 The layout of the Lean project and of the Markdown manuscript is set when that work starts, and added here.

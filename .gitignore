@@ -1,0 +1,15 @@
+# Lean build output
+.lake/
+
+# LaTeX build output
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Personal Claude Code settings
+.claude/settings.local.json

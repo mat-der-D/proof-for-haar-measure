@@ -122,7 +122,7 @@ $K$ のコンパクト性により、有限集合 $J\subseteq I$ を選んで $(
 
 ## Hausdorff 空間
 
-位相空間 $X$ の任意の異なる二点が、互いに交わらない開近傍をそれぞれもつとき、$X$ を **Hausdorff 空間** という。距離空間で異なる二点 $x,y$ を取り、$r=d(x,y)/2$ とおく。開球 $B(x,r)$ と $B(y,r)$ に共通の点 $z$ があれば、三角不等式により $d(x,y)\le d(x,z)+d(z,y)<2r=d(x,y)$ となり、矛盾する。よって $B(x,r)\cap B(y,r)=\varnothing$ である。
+位相空間 $X$ の任意の異なる二点が、互いに交わらない開近傍をそれぞれもつとき、$X$ を **Hausdorff 空間** という。距離空間で異なる二点 $x,y$ を取り、$r=d(x,y)/2$ とおく。開球 $B(x,r)$ と $B(y,r)$ に共通の点 $z$ があれば、三角不等式により $d(x,y)\le d(x,z)+d(z,y)<2r=d(x,y)$ となり、矛盾する。よって $B(x,r)\cap B(y,r)=\varnothing$ である。すなわち、距離空間は Hausdorff 空間である。
 
 ::: {.theorem n="1.9" lean="Haar.compact_isClosed"}
 Hausdorff 空間のコンパクト集合は閉集合である。

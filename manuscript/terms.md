@@ -6,6 +6,7 @@ The Japanese terms of the text (`GUIDE.md` §5). A chapter that introduces a ter
 |---|---|---|---|
 | 添字、添字集合 | index, index set | `i : ι`, `ι` | 第1章「開集合と近傍」 |
 | 集合族 | family of sets | `ι → Set X` | 第1章「開集合と近傍」 |
+| 族、部分族 | family (of subsets), subfamily | `Set (Set X)`, `⊆` | 第1章「開集合と近傍」 |
 | 和集合 | union | `Set.union`, `Set.iUnion`, `Set.sUnion` | 第1章「開集合と近傍」 |
 | 共通部分 | intersection | `Set.inter`, `Set.iInter` | 第1章「開集合と近傍」 |
 | 位相 | topology | `TopologicalSpace X` | 第1章「開集合と近傍」 |

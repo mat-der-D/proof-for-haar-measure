@@ -40,3 +40,11 @@ and, asked whether to add the gloss:
 > あー、まあ、添えておいてください。
 
 Definition 6.1 now reads 「**コンパクト集合上の内容**（content）とは」.
+
+## 部分族 (2026-12-16)
+
+The human, on page 10 of the review PDF:
+
+> p.10 で「部分族」が出てきますが、未定義です。
+
+Chapter 1 defined only the indexed family 集合族 $(U_i)_{i\in I}$, then used 「部分集合の族 $\mathcal T$」 (a set of subsets, not indexed) and 「部分族」 in the definition of a topology without defining either. Chapter 4 relies on the same notions (有限部分族, 定義 4.1). The coordinator added, after the paragraph on indexed families, a paragraph defining a 族 of subsets as a set of subsets, its union, and a 部分族 as a subset of it, with the empty subfamily and its empty union; `manuscript/terms.md` has the entry. Written by the coordinator without a model run: it introduces no new mathematics. The three Sonnet readers of chapter 1 had not reported it.

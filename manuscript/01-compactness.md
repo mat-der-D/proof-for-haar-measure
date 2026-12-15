@@ -201,17 +201,17 @@ $$
 :::
 
 ::: proof
-$i\in I$ とコンパクト集合 $C\subseteq U_i$ の組 $(i,C)$ をすべて集め、それぞれに開集合 $\operatorname{int} C$ を対応させる。任意の $y\in K$ はある $U_i$ に属し、補題 1.11 により、その $U_i$ に含まれるコンパクト集合 $C$ の内部に属する。よってこれらの内部は $K$ の開被覆である。
+$i\in I$ とコンパクト集合 $C\subseteq U_i$ の組 $(i,C)$ 全体を $\Lambda$ とする。各組 $(i,C)\in\Lambda$ に開集合 $\operatorname{int} C$ を対応させる。任意の $y\in K$ はある $U_i$ に属し、補題 1.11 により、$C\subseteq U_i$ となるコンパクト集合 $C$ の内部に属する。この $(i,C)$ は $\Lambda$ に属するので、$(\operatorname{int} C)_{(i,C)\in\Lambda}$ は $K$ の開被覆である。
 
-$K$ のコンパクト性により、有限個の組 $(i_1,C_1),\dots,(i_m,C_m)$ を選んで、その $C_j$ の内部で $K$ を覆える。$J=\{i_1,\dots,i_m\}$ とおく。Hausdorff 空間の仮定のもとでは、定理 1.9 により $K$ は閉集合である。補題 1.7 をコンパクト集合 $C_j$ と閉集合 $K$ に適用すると、$C_j\cap K$ はコンパクトである。
+$K$ のコンパクト性により、$\Lambda$ から有限個の組 $(i_1,C_1),\dots,(i_m,C_m)$ を選んで、$\operatorname{int} C_1,\dots,\operatorname{int} C_m$ で $K$ を覆える。$J=\{i_1,\dots,i_m\}$ とおく。Hausdorff 空間の仮定のもとでは、定理 1.9 により $K$ は閉集合である。補題 1.7 をコンパクト集合 $C_j$ と閉集合 $K$ に適用すると、$C_j\cap K$ はコンパクトである。
 
-各 $i\in I$ に対し、もとの被覆の添字が $i$ である組の番号の集合を $M_i=\{j\in\{1,\dots,m\}\mid i_j=i\}$ とおき、
+各 $i\in I$ に対し、$i_j=i$ となる番号 $j$ の集合を $M_i=\{j\in\{1,\dots,m\}\mid i_j=i\}$ とおき、
 $$
 L_i=\bigcup_{j\in M_i}(C_j\cap K)
 $$
-と定める。これで、もとの被覆の同じ添字 $i$ に対応するコンパクト集合が一つの $L_i$ にまとまる。補題 1.6 を、添字集合 $\{1,\dots,m\}$ の有限部分集合 $M_i$ にわたる和集合に適用すると、$L_i$ はコンパクトである。$j\in M_i$ ならば $C_j\subseteq U_{i_j}=U_i$ だから、$L_i\subseteq K\cap U_i$ である。$i\notin J$ では $M_i$ が空なので、$L_i=\varnothing$ である。
+と定める。これで、$i_j=i$ となる $C_j\cap K$ が一つの $L_i$ にまとまる。補題 1.6 を、添字集合 $\{1,\dots,m\}$ の有限部分集合 $M_i$ にわたる和集合に適用すると、$L_i$ はコンパクトである。$j\in M_i$ ならば $C_j\subseteq U_{i_j}=U_i$ だから、$L_i\subseteq K\cap U_i$ である。$i\notin J$ では $M_i$ が空なので、$L_i=\varnothing$ である。
 
-任意の $y\in K$ は選んだ内部のどれかに入る。$y\in\operatorname{int} C_j$ ならば $y\in C_j\cap K\subseteq L_{i_j}$ であり、$i_j\in J$ である。よって $K$ は選んだ $L_i$ の和集合に含まれる。逆に各 $L_i$ は $K$ に含まれるので、求める等式が得られる。
+任意の $y\in K$ は、ある $j\in\{1,\dots,m\}$ について $y\in\operatorname{int} C_j$ を満たす。このとき $y\in C_j\cap K\subseteq L_{i_j}$ であり、$i_j\in J$ である。よって $K\subseteq\bigcup_{i\in J}L_i$ である。逆に各 $L_i$ は $K$ に含まれるので、求める等式が得られる。
 :::
 
 ## 直積位相

@@ -36,11 +36,13 @@ GPT is run through the `codex` CLI. As of 2026-12-15: `gpt-6.2-sol` at effort `h
 | `Haar.lean`, `Haar/` | The Lean library `Haar`. `Haar.lean` imports every file of it |
 | `docs/` | Pages for the human, in Japanese: `page-estimates.html`, the estimated length of each layer and of the text at each cut, from `DECOMPOSITION.md`; replaced by measured values as the layers are proved |
 | `checks/` | Lean files outside the library that check it: `CheckImports.lean` (Mathlib's proof of the theorem is not imported), `CheckPolicy.lean` (the library uses only the Mathlib names that `DECOMPOSITION.md` allows, and `sorry` only where staged) and `CheckTruth.lean` (the statement is true, shown from Mathlib's proof). Run these and the layer check after `lake build` whenever the library changes |
+| `manuscript/` | The Markdown manuscript of the Japanese text (`CONCEPT.md` §5): one file per layer, the terms, and `manuscript/GUIDE.md`, which sets the layout, the numbered items and their Lean names, the reader and the Japanese style |
+| `checks/check_manuscript.py` | Checks the format of the manuscript's numbered items, and with `--lean` that every Lean name they give exists (`manuscript/GUIDE.md` §6) |
 | `checks/CheckLayers.lean` | Checks imports and declaration references against the layer order and reports Lean lengths, referenced lower layers, and staged-proof dependencies |
 
 **The Lean project** sits at the root of the repository, so that an editor opened on the repository finds it. Its files under `Haar/` follow the layers of `DECOMPOSITION.md`; `Haar/Basic.lean` holds the two theorems. It requires Mathlib at a pinned commit (`lakefile.toml`) and nothing else. A fresh clone is built with `lake exe cache get` and then `lake build`. Every file uses the module system that this Mathlib is built for: it starts with `module`, imports with `public import`, and puts its declarations in `@[expose] public section`, so that the definitions can be unfolded in later files. Mathlib is moved to a newer commit only when the work needs something it lacks.
 
-The layout of the Markdown manuscript is set when that work starts, and added here.
+The layout of the Markdown manuscript is in `manuscript/GUIDE.md` (set 2026-12-15, `log/2026-12-15-manuscript-layout.md`).
 
 ## 3　Handing work to an agent
 
@@ -67,3 +69,7 @@ The purpose is that a reader who wants to make a book the same way can see what 
 
 - Commit to `main` after each step, with the reason for the change in the message. Never force push.
 - **Push freely, at the agents' judgment** (the human, 2026-12-15: 「push もあなたの判断でどんどんしてください。」). The repository is public, so every push publishes: check first that nothing private (`AGENTS.md`) is in what is pushed.
+
+## 6　Writing the text
+
+A chapter is written by GPT from the layer's Lean file and plan, the earlier chapters, `manuscript/GUIDE.md` and `manuscript/terms.md`. It is then criticized by runs other than the writer's, each with one job: **a reader**, who gets only the text so far and the reader's background (§3) and reports where they cannot follow; and **a checker**, who gets the text and the Lean code and judges whether each numbered item states what its declaration states and whether each proof is right. A GPT run decides on the findings and revises. The first chapter sets the style for the rest, so it is drafted more than once and the drafts are compared before the rest begin.

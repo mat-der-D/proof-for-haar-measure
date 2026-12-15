@@ -12,7 +12,6 @@ The concept, the agent guidance and the process are in place (`log/2026-12-15-*.
 
 1. The human decides whether the text names the public repository by URL (below); then the introduction's sentence on the Lean code is settled.
 2. Design the LaTeX conversion (`CONCEPT.md` §5): fenced divs to theorem environments printing the Lean name, Japanese typesetting. Then measure the pages and replace the estimates in `DECOMPOSITION.md` and `docs/page-estimates.html`.
-3. Update `README.md` (it says the text does not exist yet).
 
 ## Open
 

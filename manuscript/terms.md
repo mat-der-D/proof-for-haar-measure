@@ -97,3 +97,6 @@ The Japanese terms of the text (`GUIDE.md` §5). A chapter that introduces a ter
 | 被覆数 | covering number | `Haar.coverNumber` | 定義 7.1 |
 | 正規化、正規化した被覆数 | normalization, normalized covering number | `Haar.normalizedCover` for the real ratio with a fixed reference compact $K_0$ | 第7章「被覆数の正規化」、定義 7.5 |
 | 左不変、左不変性（内容） | left invariant, left invariance (of a compact content) | `Haar.CompactContent.LeftInvariant` | 定義 7.7 |
+| 比例定数 | constant of proportionality | `c : ℝ≥0` in `Haar.regularHaarMeasure_unique` | 第8章冒頭 |
+| Haar 測度の存在 | existence of a regular left Haar measure | `Haar.exists_regularHaarMeasure` | 定理 9.1 |
+| Haar 測度の一意性 | uniqueness of regular left Haar measures up to a positive scalar | `Haar.regularHaarMeasure_unique` | 定理 9.2 |

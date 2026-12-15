@@ -337,6 +337,15 @@ theorem measurable_sdiff_pair {A B : Set X} (hA : MeasurableSet A) (hB : Measura
   have hc := S.measurableSet_compl _ h
   rwa [Set.compl_union, compl_compl, ← Set.sdiff_eq] at hc
 
+/-- Sigma-algebras are closed under binary intersections. -/
+theorem measurable_inter_pair {A B : Set X} (hA : MeasurableSet A) (hB : MeasurableSet B) :
+    MeasurableSet (A ∩ B) := by
+  have heq : A ∩ B = A \ Bᶜ := by
+    rw [Set.sdiff_compl]
+  rw [heq]
+  exact measurable_sdiff_pair hA
+    (MeasurableSpace.measurableSet_compl (inferInstance : MeasurableSpace X) B hB)
+
 /-- A finite union of measurable sets is measurable. -/
 theorem measurable_finset_union {ι : Type*} (s : Finset ι) (A : ι → Set X)
     (hA : ∀ i ∈ s, MeasurableSet (A i)) : MeasurableSet (⋃ i ∈ s, A i) := by

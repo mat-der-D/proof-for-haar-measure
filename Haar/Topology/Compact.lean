@@ -241,7 +241,7 @@ theorem compact_image {K : Set X} (hK : IsCompact K) {f : X → Y}
   exact mem_iUnion₂.mpr ⟨i, hi, hxi⟩
 
 /-- A set is open if each of its points belongs to an open subset of it. -/
-private theorem isOpen_of_open_subsets {s : Set X}
+theorem isOpen_of_open_subsets {s : Set X}
     (h : ∀ x ∈ s, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ s) : IsOpen s := by
   let opens : Set (Set X) := {U | IsOpen U ∧ U ⊆ s}
   have hs : (⋃₀ opens) = s := by
@@ -302,6 +302,10 @@ theorem interior_subset {s : Set X} : interior s ⊆ s := by
   intro x hx
   obtain ⟨V, ⟨_, hVs⟩, hxV⟩ := mem_sUnion.mp hx
   exact hVs hxV
+
+/-- An open set lies in its own interior. -/
+theorem subset_interior_of_isOpen {U : Set X} (hU : IsOpen U) : U ⊆ interior U :=
+  fun _ hx => mem_sUnion.mpr ⟨U, ⟨hU, fun _ hy => hy⟩, hx⟩
 
 /-- A point in an open set has a compact neighborhood contained in that set. -/
 theorem compact_nhds_inside_open [LocallyCompactSpace X] {x : X} {U : Set X}

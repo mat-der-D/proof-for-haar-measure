@@ -123,7 +123,8 @@ private theorem outer_union_le (m : OuterMeasure X) (U V : Set X) :
   rw [ennreal_tsum_eq_sum_of_support _ _ hs, Finset.sum_range_succ, Finset.sum_range_succ,
     Finset.sum_range_zero, zero_add]
 
-private theorem splitsOuter_of_le (m : OuterMeasure X) {A : Set X}
+/-- Subadditivity supplies the reverse inequality in the splitting criterion. -/
+theorem splitsOuter_of_le (m : OuterMeasure X) {A : Set X}
     (hle : ∀ E : Set X, m (E ∩ A) + m (E \ A) ≤ m E) : SplitsOuter m A := by
   intro E
   apply le_antisymm _ (hle E)

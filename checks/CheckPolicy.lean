@@ -351,7 +351,21 @@ private meta def allowedReferences : NameSet :=
    `sub_lt_comm, -- The elementary equivalence a - b < c ↔ a - c < b.
    `sub_lt_iff_lt_add', -- Moves a subtracted term across a strict inequality.
    `sub_lt_self, -- Subtracting a positive quantity strictly decreases a real number.
-   `upperBounds -- Set of upper bounds of a set.
+   `upperBounds, -- Set of upper bounds of a set.
+   -- Staged definitions and statements in layers 5–9
+   `Homeomorph, -- Bundled equivalence with a continuity field in each direction.
+   `Homeomorph.mk, -- Packs the locally specified inverse maps and their continuity.
+   `inv_mul_cancel_left, -- An inverse group element cancels the forward left multiplication.
+   `mul_inv_cancel_left, -- Forward left multiplication cancels its inverse.
+   `MeasureTheory.OuterMeasure.mk, -- Packs the locally stated outer-measure laws.
+   `Finset.card, -- Cardinality of a finite set of centers.
+   `InfSet.sInf, -- Infimum operation for taking the least attainable cardinality.
+   `Nat.instInfSet, -- Natural-number infimum defined by the least witness when one exists.
+   `DivInvMonoid.toDiv, -- Projection to division for real covering ratios.
+   `Real.instDivInvMonoid, -- Real division with the usual field operations.
+   `Real.instNatCast, -- Casts natural covering counts into the reals.
+   `Real.instOne, -- Real multiplicative identity for reference normalization.
+   `NNReal.toReal -- Reads the real coordinate stored in a finite nonnegative number.
   ].foldl
     (fun names name => names.insert name) {}
 
@@ -364,11 +378,27 @@ private meta def scopedReferences : List (Name × Name) :=
 
 /-- Only the staged interface proofs can contain a direct sorry. Remove entries as they are proved. -/
 private meta def placeholders : NameSet :=
-  [`Haar.exists_regularHaarMeasure, `Haar.regularHaarMeasure_unique,
-   `Haar.exists_normalizedContent, `Haar.CompactContent.exists_regular_extension,
-   `Haar.compact_leftTranslate, `Haar.finite_translate_cover,
-   `Haar.exists_right_thickening, `Haar.exists_left_thickening,
-   `Haar.exists_separating_neighborhood, `Haar.compact_cross_mass].foldl (fun names name => names.insert name) {}
+  [-- Layer 5
+   `Haar.leftTranslate_eq_preimage, `Haar.continuous_leftMul, `Haar.isOpen_leftTranslate,
+   `Haar.compact_leftTranslate, `Haar.finite_translate_cover, `Haar.finite_centered_translate_cover,
+   `Haar.exists_sym_square_subset, `Haar.exists_right_thickening, `Haar.exists_left_thickening,
+   `Haar.exists_separating_neighborhood,
+   -- Layer 6
+   `Haar.CompactContent.openValue_mono, `Haar.CompactContent.openValue_subadditive,
+   `Haar.CompactContent.outerValue_empty, `Haar.CompactContent.outerValue_mono,
+   `Haar.CompactContent.outerValue_subadditive, `Haar.CompactContent.outerMeasure_apply_open,
+   `Haar.CompactContent.opens_split, `Haar.CompactContent.exists_regular_extension,
+   -- Layer 7
+   `Haar.coverNumber_attained, `Haar.coverNumber_laws, `Haar.coverNumber_refinement,
+   `Haar.normalizedCover_bounds, `Haar.neighborhood_tails_fip, `Haar.normalized_cluster_laws,
+   `Haar.exists_normalizedContent,
+   -- Layer 8
+   `Haar.finite_rectangle_bound, `Haar.regular_leftTranslate, `Haar.positive_compact_mass,
+   `Haar.regular_positive_open, `Haar.compact_open_mass_bound, `Haar.compact_cross_mass,
+   -- Layer 9
+   `Haar.CompactContent.openValue_leftInvariant, `Haar.CompactContent.outerValue_leftInvariant,
+   `Haar.exists_regularHaarMeasure, `Haar.regular_eq_smul_of_compact, `Haar.regularHaarMeasure_unique
+  ].foldl (fun names name => names.insert name) {}
 
 private meta def declarationModule (env : Environment) (decl : Name) : Option Name := do
   let index ← env.getModuleIdxFor? decl

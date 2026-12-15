@@ -31,6 +31,53 @@ noncomputable def CompactContent.openValue (c : CompactContent X) (U : Set X) : 
 noncomputable def CompactContent.outerValue (c : CompactContent X) (A : Set X) : ℝ≥0∞ :=
   ⨅ (U : Set X) (_ : A ⊆ U) (_ : IsOpen U), c.openValue U
 
+/-- The compact-content supremum is monotone under inclusion. -/
+theorem CompactContent.openValue_mono (c : CompactContent X) {U V : Set X}
+    (hUV : U ⊆ V) : c.openValue U ≤ c.openValue V := by
+  sorry
+
+/-- The open value is subadditive on countable unions of open sets. -/
+theorem CompactContent.openValue_subadditive [T2Space X] [LocallyCompactSpace X]
+    (c : CompactContent X) (U : ℕ → Set X) (hU : ∀ n, IsOpen (U n)) :
+    c.openValue (⋃ n, U n) ≤ ∑' n, c.openValue (U n) := by
+  sorry
+
+/-- The outer value at the empty set is zero. -/
+theorem CompactContent.outerValue_empty (c : CompactContent X) :
+    c.outerValue ∅ = 0 := by
+  sorry
+
+/-- The outer value is monotone on arbitrary sets. -/
+theorem CompactContent.outerValue_mono (c : CompactContent X) {A B : Set X}
+    (hAB : A ⊆ B) : c.outerValue A ≤ c.outerValue B := by
+  sorry
+
+/-- The outer value is subadditive on countable unions of arbitrary sets. -/
+theorem CompactContent.outerValue_subadditive [T2Space X] [LocallyCompactSpace X]
+    (c : CompactContent X) (A : ℕ → Set X) :
+    c.outerValue (⋃ n, A n) ≤ ∑' n, c.outerValue (A n) := by
+  sorry
+
+/-- Bundle the outer value as an outer measure on all sets. -/
+noncomputable def CompactContent.outerMeasure [T2Space X] [LocallyCompactSpace X]
+    (c : CompactContent X) : OuterMeasure X where
+  measureOf := c.outerValue
+  empty := c.outerValue_empty
+  mono := c.outerValue_mono
+  iUnion_nat A _ := c.outerValue_subadditive A
+
+/-- On an open set the two envelopes agree. -/
+theorem CompactContent.outerMeasure_apply_open [T2Space X] [LocallyCompactSpace X]
+    (c : CompactContent X) {U : Set X} (hU : IsOpen U) :
+    c.outerMeasure U = c.openValue U := by
+  sorry
+
+/-- Every open set splits the outer measure of a compact content. -/
+theorem CompactContent.opens_split [T2Space X] [LocallyCompactSpace X]
+    (c : CompactContent X) {U : Set X} (hU : IsOpen U) :
+    SplitsOuter c.outerMeasure U := by
+  sorry
+
 /-- Open suprema and outer infima turn a compact content into a regular Borel measure.
 Its mass on a compact set is at least the original content on that set. -/
 theorem CompactContent.exists_regular_extension [T2Space X] [LocallyCompactSpace X]

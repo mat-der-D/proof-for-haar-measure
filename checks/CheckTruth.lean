@@ -10,7 +10,8 @@ public meta import Mathlib.Util.AssertNoSorry
 This file is not part of the library `Haar` and nothing there imports it. It imports Mathlib's
 proof of the theorem, which the library must not (`CONCEPT.md` §4), only to confirm that the
 statements in `Haar/Basic.lean` are true and not vacuous. Run it with
-`lake env lean checks/CheckTruth.lean`. -/
+`lake env lean checks/CheckTruth.lean`. The check also verifies the transitive axiom
+dependencies of each production theorem. -/
 
 @[expose] public section
 
@@ -80,6 +81,13 @@ run_cmd Lean.Elab.Command.liftTermElabM do
     unless statementType == proofType do
       throwError "{proof} has a different type from {statement}"
     Lean.logInfo m!"{proof} independently proves the type of {statement}"
+    let axioms ← Lean.collectAxioms statement
+    let allowed := [`propext, `Classical.choice, `Quot.sound]
+    for axiomName in axioms do
+      unless allowed.contains axiomName do
+        throwError "{statement} depends on unexpected axiom {axiomName}"
 
 #print axioms Haar.Scratch.exists_regularHaarMeasure
 #print axioms Haar.Scratch.regularHaarMeasure_unique
+#print axioms Haar.exists_regularHaarMeasure
+#print axioms Haar.regularHaarMeasure_unique

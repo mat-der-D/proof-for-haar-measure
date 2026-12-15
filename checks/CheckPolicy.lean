@@ -352,12 +352,61 @@ private meta def allowedReferences : NameSet :=
    `sub_lt_iff_lt_add', -- Moves a subtracted term across a strict inequality.
    `sub_lt_self, -- Subtracting a positive quantity strictly decreases a real number.
    `upperBounds, -- Set of upper bounds of a set.
-   -- Staged definitions and statements in layers 5–9
+   -- Layer 5
    `Homeomorph, -- Bundled equivalence with a continuity field in each direction.
    `Homeomorph.mk, -- Packs the locally specified inverse maps and their continuity.
    `inv_mul_cancel_left, -- An inverse group element cancels the forward left multiplication.
    `mul_inv_cancel_left, -- Forward left multiplication cancels its inverse.
+   `Continuous.mk, -- Constructs continuity from openness of preimages.
+   `ContinuousInv.continuous_inv, -- Defining continuity field for inversion.
+   `ContinuousMul.continuous_mul, -- Defining continuity field for multiplication.
+   `DivInvMonoid.toInv, -- Projects the inversion operation.
+   `DivisionMonoid.toInvolutiveInv, -- Projects the involutive inversion structure.
+   `Equiv.symm, -- Exchanges the forward and inverse maps.
+   `Equiv.symm_apply_apply, -- The inverse map cancels the forward map.
+   `Finset.Subtype.fintype, -- Represents the members of a finite set as a finite type.
+   `Fintype.card, -- Cardinality of a finite type.
+   `Fintype.equivFin, -- Elementary enumeration of a finite type by a finite initial segment.
+   `Homeomorph.continuous_toFun, -- Defining continuity field of the forward map.
+   `InvolutiveInv.toInv, -- Projects the operation from the involutive inversion structure.
+   `IsTopologicalGroup.toContinuousInv, -- Projects the continuity structure for inversion.
+   `IsTopologicalGroup.toContinuousMul, -- Projects the continuity structure for multiplication.
+   `Monoid.toSemigroup, -- Projects multiplication with its associativity law.
+   `inv_inv, -- Inversion applied twice gives the original element.
+   `inv_mul_cancel_right, -- Associativity and inverse cancellation give (x * v⁻¹) * v = x.
+   `inv_one, -- The identity is its own inverse.
+   `mul_one, -- Right identity law.
+   -- Layer 6
    `MeasureTheory.OuterMeasure.mk, -- Packs the locally stated outer-measure laws.
+   `AddMonoidWithOne.toNatCast, -- Supplies natural numerals from the additive monoid with one.
+   `CompleteSemilatticeInf.toInfSet, -- Projects the infimum operation.
+   `CompleteSemilatticeSup.toPartialOrder, -- Projects the underlying partial order.
+   `ENNReal.add_halves, -- Adding two halves gives the original extended value.
+   `ENNReal.add_lt_add_iff_left, -- Strict comparison cancels a common finite addend.
+   `ENNReal.coe_add, -- The finite-value embedding preserves addition.
+   `ENNReal.coe_le_coe, -- The finite-value embedding represents the same comparison.
+   `ENNReal.coe_lt_top, -- Every embedded finite value lies strictly below infinity.
+   `ENNReal.half_pos, -- Halving a nonzero extended nonnegative value gives a positive value.
+   `ENNReal.instDenselyOrdered, -- Extends real order density to the interval with infinity adjoined.
+   `ENNReal.instDivInvMonoid, -- Extended division operation and its algebraic structure.
+   `ENNReal.instOrderBot, -- Zero is the bottom element of the extended interval.
+   `Finset.decidableMem, -- Decidable membership for a finite collection.
+   `Finset.sum_add_distrib, -- A finite sum of pairwise additions is the sum of the two finite sums.
+   `Finset.sum_singleton, -- A one-term finite sum evaluates to its sole summand.
+   `Nat.AtLeastTwo, -- Class used to represent numerals of at least two.
+   `Nat.instAtLeastTwoHAddOfNat, -- Supplies the numeral class for two.
+   `OrderBot.toBot, -- Projects the bottom element from the order structure.
+   `add_le_add, -- Addition preserves a pair of weak inequalities.
+   `bot_le, -- The bottom element lies below every value.
+   `exists_between, -- Elementary density rule, giving an intermediate value in a strict interval.
+   `instOfNatAtLeastTwo, -- Interprets a numeral of at least two using the natural cast.
+   `instTransLELT, -- Chains a weak inequality with a strict one.
+   `le_iSup_of_le, -- A lower bound of one entry is below the indexed supremum.
+   `le_of_lt, -- Strict comparison implies weak comparison.
+   `le_refl, -- Reflexivity of weak comparison.
+   `lt_of_le_of_ne, -- Weak comparison of distinct values is strict.
+   `ne_of_lt, -- Strict comparison implies distinctness.
+   -- Layer 7
    `Finset.card, -- Cardinality of a finite set of centers.
    `InfSet.sInf, -- Infimum operation for taking the least attainable cardinality.
    `Nat.instInfSet, -- Natural-number infimum defined by the least witness when one exists.
@@ -365,7 +414,154 @@ private meta def allowedReferences : NameSet :=
    `Real.instDivInvMonoid, -- Real division with the usual field operations.
    `Real.instNatCast, -- Casts natural covering counts into the reals.
    `Real.instOne, -- Real multiplicative identity for reference normalization.
-   `NNReal.toReal -- Reads the real coordinate stored in a finite nonnegative number.
+   `NNReal.toReal, -- Reads the real coordinate stored in a finite nonnegative number.
+   `AddCommGroup.toDivisionAddCommMonoid, -- Additive division structure inherited from a commutative additive group.
+   `AddGroup.toSubtractionMonoid, -- Subtraction and its laws inherited from an additive group.
+   `AddGroupWithOne.toAddMonoidWithOne, -- Addition and one inherited from an additive group with one.
+   `AddLeftCancelSemigroup.toIsLeftCancelAdd, -- Left cancellation supplied by the additive semigroup.
+   `DivisionSemiring.toGroupWithZero, -- Multiplicative group with zero inherited from a division semiring.
+   `DivisionSemiring.toSemiring, -- Semiring structure inherited from a division semiring.
+   `Eq.le, -- Equality implies a weak inequality.
+   `Field.toSemifield, -- Semifield structure inherited from the real field.
+   `Finset.card_eq_zero, -- A finite set has zero cardinality exactly when it is empty.
+   `Finset.card_image_le, -- A finite image has at most as many elements as its domain.
+   `Finset.card_le_card, -- An included finite set has at most as many elements.
+   `Finset.card_product, -- The number of ordered pairs is the product of the two finite cardinalities.
+   `Finset.card_union_le, -- The union of two finite sets has at most the sum of their cardinalities.
+   `Finset.card_union_of_disjoint, -- Disjoint finite sets have additive cardinalities.
+   `Finset.disjoint_left, -- Finite-set disjointness excludes a common member.
+   `Finset.instOrderBot, -- The empty finite set is least by inclusion.
+   `Finset.instSProd, -- Cartesian product of finite sets.
+   `Finset.mem_product, -- Membership in a finite Cartesian product tests both entries.
+   `GroupWithZero.toDivInvMonoid, -- Division structure inherited from a group with zero.
+   `GroupWithZero.toMonoidWithZero, -- Multiplication and zero structure inherited from a group with zero.
+   `IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT, -- Strict additive order cancellation yields weak cancellation in a linear order.
+   `IsRightCancelAdd.addRightStrictMono_of_addRightMono, -- Right addition preserves strict order by cancellation and weak monotonicity.
+   `IsStrictOrderedRing.toMulPosStrictMono, -- Right multiplication by a positive factor preserves strict order.
+   `IsStrictOrderedRing.toPosMulStrictMono, -- Left multiplication by a positive factor preserves strict order.
+   `LT.lt.le, -- A strict inequality implies a weak inequality.
+   `LT.lt.ne', -- A strict inequality gives disequality in reverse order.
+   `MonoidWithZero.toMulZeroOneClass, -- Multiplication with zero and one inherited from a monoid with zero.
+   `MulPosReflectLE.toMulPosReflectLT, -- Weak order reflection by a positive right factor gives strict reflection.
+   `MulPosStrictMono.toMulPosReflectLE, -- Strict monotonicity of right multiplication by a positive factor reflects weak order.
+   `MulZeroClass.toMul, -- Multiplication inherited from its structure with zero.
+   `MulZeroClass.toZero, -- Zero inherited from its structure with multiplication.
+   `MulZeroOneClass.toMulZeroClass, -- Multiplication and zero inherited from the structure also carrying one.
+   `Nat.cast_add, -- The natural-number embedding preserves addition.
+   `Nat.cast_mul, -- The natural-number embedding preserves multiplication.
+   `Nat.cast_nonneg, -- The real embedding of a natural number is nonnegative.
+   `Nat.cast_pos, -- The real embedding of a positive natural number is positive and conversely.
+   `Nat.cast_zero, -- The natural-number embedding preserves zero.
+   `Nat.find_min', -- The least natural-number witness lies below any given witness.
+   `Nat.mono_cast, -- The natural-number embedding into the reals preserves weak order.
+   `Nat.sInf_def, -- A nonempty set of naturals has its least witness as the defining infimum.
+   `NegZeroClass.toZero, -- Zero inherited from its structure with negation.
+   `NonAssocSemiring.toAddCommMonoidWithOne, -- Commutative addition and one inherited from a semiring.
+   `NonAssocSemiring.toNonUnitalNonAssocSemiring, -- Projects the operations independent of the unit and associativity laws.
+   `NonUnitalNonAssocSemiring.toDistrib, -- Distributivity inherited from the semiring structure.
+   `PosMulReflectLE.toPosMulReflectLT, -- Weak order reflection by a positive left factor gives strict reflection.
+   `PosMulStrictMono.toPosMulReflectLE, -- Strict monotonicity of left multiplication by a positive factor reflects weak order.
+   `Real.decidableLE, -- Decidable real weak order.
+   `Real.instAddCommSemigroup, -- Associative and commutative real addition.
+   `Real.instAddLeftCancelSemigroup, -- Left cancellation for real addition.
+   `Real.instAddSemigroup, -- Associative real addition.
+   `Real.instField, -- Real field operations and laws.
+   `Real.instIsOrderedRing, -- Compatibility of real arithmetic with its order.
+   `Real.instIsStrictOrderedRing, -- Compatibility of real multiplication with strict order.
+   `Real.instNontrivial, -- The reals have distinct elements.
+   `Real.instRing, -- Real ring operations and laws.
+   `Real.instZeroLEOneClass, -- Zero is at most one in the real order.
+   `Real.semiring, -- Real semiring operations and laws.
+   `Ring.toAddGroupWithOne, -- Addition, subtraction and one inherited from a ring.
+   `Semifield.toCommSemiring, -- Commutative semiring structure inherited from a semifield.
+   `Semifield.toDivisionSemiring, -- Division semiring structure inherited from a semifield.
+   `Semiring.toNonAssocSemiring, -- Semiring operations projected without multiplicative associativity.
+   `Set.decidableOfPred, -- Decidable membership from a decidable defining predicate.
+   `Set.notMem_empty, -- The empty set has no elements.
+   `SubNegZeroMonoid.toNegZeroClass, -- Negation and zero inherited from the subtraction structure.
+   `SubtractionCommMonoid.toSubtractionMonoid, -- Subtraction structure inherited from a commutative one.
+   `SubtractionMonoid.toSubNegMonoid, -- Subtraction and negation inherited from the subtraction monoid.
+   `SubtractionMonoid.toSubNegZeroMonoid, -- Subtraction, negation and zero inherited from the subtraction monoid.
+   `abs_add_le, -- The real absolute value satisfies the triangle inequality.
+   `abs_zero, -- The absolute value of zero is zero.
+   `addRightReflectLE_of_addLeftReflectLE, -- Commutativity gives right additive order cancellation from left cancellation.
+   `add_div, -- Dividing a sum distributes over addition.
+   `add_halves, -- Two equal halves sum to the original real number.
+   `add_lt_add, -- Strict inequalities add termwise.
+   `add_lt_add_left, -- Adding the same term on the right preserves strict order.
+   `add_sub_add_comm, -- The difference of two sums is the sum of the corresponding differences.
+   `contravariant_lt_of_covariant_le, -- In a linear order, weak monotonicity gives strict reflection.
+   `div_le_div_of_nonneg_right, -- Division by a common nonnegative real preserves weak order.
+   `div_le_iff₀, -- An inequality with a positive denominator can be multiplied by that denominator.
+   `div_nonneg, -- A quotient of nonnegative reals is nonnegative.
+   `div_self, -- A nonzero real divided by itself is one.
+   `half_lt_self, -- Halving a positive real strictly decreases it.
+   `half_pos, -- The half of a positive real is positive.
+   `instIsRightCancelAddOfAddRightReflectLE, -- Right additive order reflection supplies right additive cancellation.
+   `instMulZeroClassOfSemiring, -- Multiplication with zero supplied by a semiring.
+   `instTransLT, -- Composition of two strict inequalities.
+   `instTransLTLE, -- Composition of a strict and a weak inequality.
+   `lt_irrefl, -- No element is strictly below itself.
+   `lt_trans, -- Transitivity of strict inequality.
+   `sub_add_cancel, -- Adding back a subtracted term restores the original value.
+   `sub_pos, -- A real difference is positive exactly when its minuend is larger.
+   `sub_self, -- A real number minus itself is zero.
+   `zero_div, -- Zero divided by a real is zero.
+   -- Layer 8
+   `CommSemigroup.toCommMagma, -- Projection to commutative multiplication.
+   `DivisionMonoid.toDivInvMonoid, -- Projects the underlying multiplication and inversion structure.
+   `ENNReal.coe_toNNReal, -- A finite extended value equals the embedding of its finite component.
+   `ENNReal.mul_ne_top, -- The product of two finite extended values is finite.
+   `ENNReal.mul_pos, -- Two nonzero extended nonnegative factors have positive product.
+   `ENNReal.toNNReal, -- Reads the finite component of an extended nonnegative real.
+   `ENNReal.toNNReal_pos, -- The finite component of a positive finite value is positive.
+   `Equiv.apply_symm_apply, -- The forward map undoes the inverse of an equivalence.
+   `Equiv.injective, -- An equivalence is injective by its inverse law.
+   `Fin.instLinearOrder, -- Orders finite indices by their natural values.
+   `Fin.instPartialOrder, -- The partial order underlying the order on finite indices.
+   `Finset.Nonempty, -- A finite set with a member.
+   `Finset.ext, -- Membership determines a finite set.
+   `Finset.fintype, -- The powerset of the finite universe enumerates all its finite subsets.
+   `Finset.mem_univ, -- Every finite index belongs to the finite universe.
+   `Finset.min', -- Least member of a nonempty finite set in a linear order.
+   `Finset.min'_le, -- The least member is below every member.
+   `Finset.min'_mem, -- The least member belongs to the finite set.
+   `Finset.mul_sum, -- Left distributivity over an elementary finite sum.
+   `Finset.sum_comm, -- Interchange of two elementary finite sums.
+   `Finset.sum_const_zero, -- A finite sum of zeros is zero.
+   `Finset.sum_mul, -- Right distributivity over an elementary finite sum.
+   `Fintype, -- Representation of a type by a finite enumeration.
+   `IsOrderedMonoid.toMulRightMono, -- Projects right multiplication monotonicity.
+   `LinearOrder.toDecidableLT, -- A linear order provides decidable strict comparison.
+   `MulZeroClass.mul_zero, -- Right absorption by zero.
+   `MulZeroClass.zero_mul, -- Left absorption by zero.
+   `NonUnitalCommSemiring.toCommSemigroup, -- Projects commutative associative multiplication.
+   `NonUnitalNonAssocSemiring.toAddCommMonoid, -- Projects the commutative addition used in finite sums.
+   `Set.mem_compl_iff, -- Membership in a complement means nonmembership in the set.
+   `Set.mem_univ, -- Every element belongs to the whole set.
+   `mul_inv_rev, -- The inverse of a product reverses the order of the inverse factors.
+   `mul_le_mul', -- Multiplication preserves two weak factor inequalities in an ordered monoid.
+   `mul_le_mul_left, -- Right multiplication preserves a weak order inequality.
+   `mul_mul_mul_comm, -- The middle factors can be exchanged in an associative commutative product.
+   `not_le_of_gt, -- A strict comparison rules out the reverse weak comparison.
+   -- Layer 9
+   `ENNReal.coe_mul, -- The finite-value embedding preserves multiplication.
+   `ENNReal.coe_one, -- The finite-value embedding preserves one.
+   `ENNReal.instCharZero, -- Natural numbers embed faithfully in the extended nonnegative reals.
+   `ENNReal.instIsOrderedRing, -- Extended nonnegative arithmetic order structure.
+   `IsOrderedRing.toZeroLEOneClass, -- The defining order comparison between zero and one.
+   `LinearOrderedCommGroupWithZero.toLinearOrderedCommMonoidWithZero, -- Inherited ordered multiplication with zero.
+   `LinearOrderedCommMonoidWithZero.toPosMulStrictMono, -- Strict monotonicity field for positive multiplication.
+   `NNReal.instDiv, -- Division of finite nonnegative reals.
+   `NNReal.instLinearOrder, -- Order of finite nonnegative reals.
+   `NNReal.instLinearOrderedCommGroupWithZero, -- Ordered multiplication and positive division of finite nonnegative reals.
+   `NNReal.instSemifield, -- Arithmetic of finite nonnegative reals.
+   `NeZero.charZero_one, -- One is nonzero in characteristic zero.
+   `div_mul_cancel₀, -- Multiplying by a nonzero denominator cancels finite real division.
+   `div_pos, -- A quotient of positive finite reals is positive.
+   `iInf_congr, -- Pointwise equal families have equal infima.
+   `iSup_congr, -- Pointwise equal families have equal suprema.
+   `zero_lt_one, -- Zero is strictly less than one.
   ].foldl
     (fun names name => names.insert name) {}
 
@@ -376,29 +572,8 @@ private meta def scopedReferences : List (Name × Name) :=
    (`MeasureTheory.Measure.ofMeasurable_apply, `Haar.Measure.Basic),
    (`MeasureTheory.Measure.ext, `Haar.Measure.Basic)]
 
-/-- Only the staged interface proofs can contain a direct sorry. Remove entries as they are proved. -/
-private meta def placeholders : NameSet :=
-  [-- Layer 5
-   `Haar.leftTranslate_eq_preimage, `Haar.continuous_leftMul, `Haar.isOpen_leftTranslate,
-   `Haar.compact_leftTranslate, `Haar.finite_translate_cover, `Haar.finite_centered_translate_cover,
-   `Haar.exists_sym_square_subset, `Haar.exists_right_thickening, `Haar.exists_left_thickening,
-   `Haar.exists_separating_neighborhood,
-   -- Layer 6
-   `Haar.CompactContent.openValue_mono, `Haar.CompactContent.openValue_subadditive,
-   `Haar.CompactContent.outerValue_empty, `Haar.CompactContent.outerValue_mono,
-   `Haar.CompactContent.outerValue_subadditive, `Haar.CompactContent.outerMeasure_apply_open,
-   `Haar.CompactContent.opens_split, `Haar.CompactContent.exists_regular_extension,
-   -- Layer 7
-   `Haar.coverNumber_attained, `Haar.coverNumber_laws, `Haar.coverNumber_refinement,
-   `Haar.normalizedCover_bounds, `Haar.neighborhood_tails_fip, `Haar.normalized_cluster_laws,
-   `Haar.exists_normalizedContent,
-   -- Layer 8
-   `Haar.finite_rectangle_bound, `Haar.regular_leftTranslate, `Haar.positive_compact_mass,
-   `Haar.regular_positive_open, `Haar.compact_open_mass_bound, `Haar.compact_cross_mass,
-   -- Layer 9
-   `Haar.CompactContent.openValue_leftInvariant, `Haar.CompactContent.outerValue_leftInvariant,
-   `Haar.exists_regularHaarMeasure, `Haar.regular_eq_smul_of_compact, `Haar.regularHaarMeasure_unique
-  ].foldl (fun names name => names.insert name) {}
+/-- The production proof is complete, so no declaration may use a placeholder. -/
+private meta def placeholders : NameSet := {}
 
 private meta def declarationModule (env : Environment) (decl : Name) : Option Name := do
   let index ← env.getModuleIdxFor? decl

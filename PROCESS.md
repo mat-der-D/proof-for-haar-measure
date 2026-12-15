@@ -33,6 +33,7 @@ GPT is run through the `codex` CLI. As of 2026-12-15: `gpt-6.2-sol` at effort `h
 | `log/` | The log of `CONCEPT.md` §6 (§4 below) |
 | `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` | The Lean project (below) |
 | `Haar.lean`, `Haar/` | The Lean library `Haar`. `Haar.lean` imports every file of it |
+| `checks/` | Lean files outside the library that check it: `CheckImports.lean` (Mathlib's proof of the theorem is not imported; run after the library's imports change) and `CheckTruth.lean` (the statement is true, shown from Mathlib's proof) |
 
 **The Lean project** sits at the root of the repository, so that an editor opened on the repository finds it. It requires Mathlib at a pinned commit (`lakefile.toml`) and nothing else. A fresh clone is built with `lake exe cache get` and then `lake build`. Every file uses the module system that this Mathlib is built for: it starts with `module`, imports with `public import`, and puts its declarations in `@[expose] public section`, so that the definitions can be unfolded in later files. Mathlib is moved to a newer commit only when the work needs something it lacks.
 

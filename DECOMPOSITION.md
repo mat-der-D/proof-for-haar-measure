@@ -16,7 +16,7 @@ The covering and extension arguments follow the Weil-style compact-content const
 
 ## Layers and numbering
 
-Names are in namespace `Haar` unless qualified. IDs such as **3.2** are planning references. **D** marks a definition, **M** a numbered result in an included layer of the Japanese text, and **S** a supporting declaration whose justification goes inside a proof or an unnumbered passage. Each numbered item in the text traces to one Lean declaration. Definitions used only for Lean are marked as such. The tables include planned names beyond the staged interfaces. The Uses column gives immediate mathematical inputs. Background operations and defining fields are implicit where clear.
+Names are in namespace `Haar` unless qualified. IDs such as **3.2** are planning references. **D** marks a definition, **M** a numbered result in an included layer of the Japanese text, and **S** a supporting declaration whose justification goes inside a proof or an unnumbered passage. Each numbered item in the text traces to one Lean declaration. Definitions used only for Lean are marked as such. The tables follow the implemented declarations in layers 1–4 and include planned names beyond the staged interfaces in layers 5–9. The Uses column gives immediate mathematical inputs. Background operations and defining fields are implicit where clear.
 
 ### 0. Starting background
 
@@ -28,27 +28,37 @@ Use ordinary sets and functions, elementary logic and induction, finite sums, na
 
 Pass from metric spaces to open sets, neighborhoods and continuity in arbitrary spaces. Develop compactness by open covers and construct the compact neighborhoods and finite compact pieces used later.
 
-**File** — `Haar/Topology/Compact.lean`. **Estimate** — 200–340 Lean lines and 5–8 pages. The filter bridge, compact shrinking and the finite compact cover account for most of the Lean work.
+**File** — `Haar/Topology/Compact.lean`. **Measured** — 380 nonblank Lean lines. **Estimated** — 5–8 pages. The filter bridge, compact shrinking and the finite compact cover account for most of the Lean work.
 
 | ID | Kind | Declaration | Statement | Uses |
 | --- | --- | --- | --- | --- |
-| 1.1 | S | `mem_nhds_iff_open_subset` | A neighborhood of a point contains an open neighborhood of that point. | Filter and topology definitions |
-| 1.1a | D (Lean support) | `filterOfFip` | Subsets containing finite intersections of a family form a filter. It is proper when each such intersection is nonempty. | Filter fields and finite intersections |
-| 1.2 | S | `compact_iff_openCover` | Lean's filter-based compactness agrees with the finite-open-subcover property used as the definition in the text. | 1.1, 1.1a |
-| 1.3 | S | `compact_subcover` | An indexed open cover of a compact set admits a finite subcover. | 1.2 |
+| 1.1 | S | `mem_nhds_iff_open_subset` | A set is a neighborhood of a point exactly when it contains an open neighborhood of that point. | Filter and topology definitions |
+| 1.1b | S | `filter_empty_mem_iff_bot` | A filter contains the empty set exactly when it is the bottom filter. | Filter fields and order |
+| 1.1a | D (Lean support) | `filterOfFip` | The supersets of finite intersections of a family, with a fixed set included in each intersection, form a filter. | Filter fields and finite intersections |
+| 1.1c | S | `filterOfFip_neBot` | The filter is proper if each finite intersection with the fixed set is nonempty. | 1.1a, 1.1b |
+| 1.1d | S | `clusterPt_iff_open_inter` | A point is a cluster point of a filter exactly when each of its open neighborhoods meets every member of the filter. | 1.1, 1.1b, filter infimum |
+| 1.2a | S | `compact_subcover_of_filter` | Filter compactness gives a finite open subcover for any index type. | 1.1a, 1.1c, 1.1d |
+| 1.2 | S | `compact_iff_openCover` | Lean's filter-based compactness agrees with the finite-open-subcover property used as the definition in the text. Lean quantifies over index types in the universe of the space. | 1.1b, 1.1d, 1.2a |
+| 1.3 | S | `compact_subcover` | An indexed open cover of a compact set admits a finite subcover, with independent universes for the index type and the space. | 1.2a |
 | 1.4 | S | `compact_empty` | The empty set is compact. | 1.2 |
-| 1.5 | S | `compact_union` | The union of two compact sets is compact, with the finite version by induction. | 1.2 |
-| 1.6 | S | `compact_closedSubset` | A closed subset of a compact set is compact. | 1.2, add the complement to its cover |
-| 1.7 | S | `compact_image` | A continuous image of a compact set is compact. | 1.2, pull back the open cover |
-| 1.8 | M | `compact_isClosed` | A compact set in a Hausdorff space is closed. | 1.3, separate an outside point from each point of the compact set, then take a finite subcover |
+| 1.5 | S | `compact_union` | The union of two compact sets is compact. | 1.2 |
+| 1.5a | S | `compact_finset_union` | A finite union of compact sets is compact. | 1.4, 1.5, induction |
+| 1.6a | S | `compact_inter_closed` | The intersection of a compact set and a closed set is compact. | 1.2, 1.3, add the complement to the cover |
+| 1.6 | S | `compact_closedSubset` | A closed subset of a compact set is compact. | 1.6a |
+| 1.7 | S | `compact_image` | A continuous image of a compact set is compact. | 1.2, 1.3, pull back the open cover |
+| 1.7a | S | `isOpen_of_open_subsets` | A set is open if each of its points lies in an open subset of it. | Open-union axiom |
+| 1.7b | S | `open_finset_inter` | An intersection of finitely many open sets is open. | Topology fields, induction |
+| 1.8 | M | `compact_isClosed` | A compact set in a Hausdorff space is closed. | 1.3, 1.7a, 1.7b, separate an outside point from each point of the compact set |
 | 1.9 | D (Lean support) | `CompactSet` | A set bundled with a compactness proof. | Compactness vocabulary |
-| 1.10 | S | `compact_nhds_inside_open` | At a point of an open set in a locally compact space, there is a compact neighborhood contained in that open set. | 1.1, local compactness field |
-| 1.11 | M | `compact_inside_open` | If $K$ is compact and $O$ is open with $K\subseteq O$, some compact $L$ satisfies $K\subseteq\operatorname{int} L\subseteq L\subseteq O$. | 1.3, 1.5, 1.10 |
-| 1.12 | M | `finite_compact_cover` | For an open cover $(U_i)$ of compact $K$, find a finite index set and compact pieces $L_i\subseteq K\cap U_i$ whose union is $K$. | 1.3–1.6, 1.8, 1.10 |
+| 1.9a | S | `isOpen_interior` | The interior of a set is open. | Interior definition, open-union axiom |
+| 1.9b | S | `interior_subset` | The interior of a set is contained in the set. | Interior definition |
+| 1.10 | S | `compact_nhds_inside_open` | A point in an open set in a locally compact space lies in the interior of a compact subset of the open set. | 1.1, local compactness field, interior definition |
+| 1.11 | M | `compact_inside_open` | If $K$ is compact and $O$ is open with $K\subseteq O$, some compact $L$ satisfies $K\subseteq\operatorname{int} L\subseteq L\subseteq O$. | 1.3, 1.5a, 1.9a, 1.9b, 1.10 |
+| 1.12 | M | `finite_compact_cover` | In a locally compact Hausdorff space, an open cover $(U_i)$ of compact $K$ has finitely many compact pieces $L_i\subseteq K\cap U_i$, one per selected index, with union $K$. | 1.3, 1.5a, 1.6a, 1.8, 1.9a, 1.9b, 1.10 |
 | 1.13 | S | `compact_singleton` | A singleton is compact. | 1.2 |
-| 1.14 | S | `open_prod_basis` | A subset of a two-factor product is open exactly when it contains an open rectangle about each of its points. | Product topology definition |
+| 1.14 | S | `open_prod_basis` | A subset of a two-factor product is open exactly when it contains an open rectangle about each of its points. | 1.7a, product and induced topologies |
 
-For 1.2, an open cover with no finite subcover generates a proper filter from the compact set and the complements of the covering sets. No point of the set is a cluster point of that filter. Conversely, if a proper filter containing the set has no cluster point there, choose at each point an open neighborhood disjoint from some member of the filter. A finite subcover would force an empty finite intersection in the filter.
+For 1.2, an open cover with no finite subcover generates a proper filter from the compact set and the complements of the covering sets. The compact set is included in every generating intersection, including the empty selection. No point of the set is a cluster point of that filter. Conversely, if a proper filter containing the set has no cluster point there, choose at each point an open neighborhood disjoint from some member of the filter. A finite subcover would force an empty finite intersection in the filter. Indexing this cover by the points of the compact set explains why the universe in 1.2 suffices.
 
 Define local compactness by the basis of compact neighborhoods supplied by Lean's class. A compact neighborhood of a point contains that point in its interior. In 1.11, take a finite cover by interiors of compact neighborhoods contained in $O$ and unite the compact neighborhoods. For 1.12, choose a compact neighborhood of each point inside one original $U_i$. Take a finite cover by their interiors, intersect the compact neighborhoods with $K$, then merge those with the same index. This produces one compact piece per selected index, as needed for countable subadditivity in 6.3.
 
@@ -56,24 +66,40 @@ Define local compactness by the basis of compact neighborhoods supplied by Lean'
 
 Introduce $[0,\infty]$, countable sums of nonnegative numbers, σ-algebras, Borel sets and measures. Show how to use finite partitions and the approximation operations used later. On paper a measure is a function on its σ-algebra.
 
-**File** — `Haar/Measure/Basic.lean`. **Estimate** — 215–355 Lean lines and 5–8 pages. Most formal work is the comparison of finite subsums with `tsum`, followed by reindexing finite families and working with the Borel generator.
+**File** — `Haar/Measure/Basic.lean`. **Measured** — 399 nonblank Lean lines. **Estimated** — 5–8 pages. Most formal work is the comparison of finite subsums with `tsum`, followed by reindexing finite families and working with the Borel generator.
 
 | ID | Kind | Declaration | Statement | Uses |
 | --- | --- | --- | --- | --- |
-| 2.1 | M | `ennreal_tsum_eq_finset_sup` | The sum of a nonnegative extended-real sequence is the supremum of its finite subsums, or equivalently of its initial partial sums. Finite sequences extended by zeros give finite sums. | Real completeness, order topology and the summation definition |
-| 2.2 | S | `ennreal_add_sup` | Addition by a fixed extended nonnegative number preserves suprema of nonempty families. | Extended arithmetic, real completeness |
-| 2.3 | S | `ennreal_scale_bounds` | Multiplication by a positive finite constant is an order automorphism of $[0,\infty]$, preserving infima and suprema. | Extended arithmetic, inverse scalar |
+| 2.1a | S | `finset_eventually_atTop` | A property holds eventually in the finite-set inclusion filter exactly when it holds on all supersets of some finite set. | Filter fields and order |
+| 2.1b | S | `ennreal_hasSum_iff_rays` | Finite subsums converge to a value exactly when they eventually pass every upper and lower ray test about it. | 2.1a, summation and order-topology definitions |
+| 2.1c | S | `ennreal_hasSum_finset_sup` | The supremum of the finite subsums satisfies the convergence tests. | 2.1b, finite sums and order bounds |
+| 2.1d | S | `ennreal_eq_finset_sup_of_hasSum` | Any limit of the finite subsums is their supremum. | 2.1b, finite sums and order bounds |
+| 2.1e | S | `ennreal_finset_sup_eq_sum_of_support` | If the summands vanish outside a finite set, the supremum of the subsums equals the sum over that set. | Finite sums and order bounds |
+| 2.1 | M | `ennreal_tsum_eq_finset_sup` | For an arbitrary index type, the unconditional sum of nonnegative extended reals equals the supremum of its finite subsums. | 2.1a, 2.1c–2.1e, summation definition |
+| 2.1f | S | `ennreal_tsum_mono` | A termwise inequality implies an inequality of sums of nonnegative extended reals. | 2.1, finite sums |
+| 2.1g | S | `ennreal_tsum_eq_range_sup` | For a sequence indexed by the natural numbers, the sum equals the supremum of its initial partial sums. | 2.1, cofinality of the initial segments |
+| 2.1h | S | `ennreal_tsum_eq_sum_of_support` | A family vanishing outside a finite index set sums to the sum over that set. | 2.1, 2.1e |
+| 2.2 | S | `ennreal_add_sup` | Addition by a fixed extended nonnegative number preserves suprema of nonempty families. | Extended arithmetic and order bounds |
+| 2.3a | D (Lean support) | `ennreal_scale_orderIso` | Multiplication by a positive finite scalar is an order isomorphism with inverse given by multiplying by its reciprocal. | Extended arithmetic and multiplication by the inverse scalar |
+| 2.3 | S | `ennreal_scale_bounds` | Multiplication by a positive finite scalar preserves indexed infima and suprema. | 2.3a, order bounds |
 | 2.4 | M | `borel_le_of_opens` | A σ-algebra containing every open set contains all Borel sets. | Generated σ-algebra and Borel definitions |
 | 2.5 | S | `measurable_open` | Open sets are Borel. | Generated σ-algebra and Borel definitions |
 | 2.6 | S | `measurable_compact` | Compact sets in a Hausdorff space are Borel. | 1.8, 2.5, complements |
-| 2.7 | S | `measure_fin_partition` | The mass of a finite disjoint measurable union is the sum of the masses of its pieces. | 2.1, countable additivity, padding by empty sets |
-| 2.8 | S | `measure_fin_cover_le` | The mass of a measurable set covered by finitely many measurable sets is at most the sum of their masses. | 2.7, 2.14, finite disjointification |
+| 2.13 | S | `measurable_preimage_continuous` | A continuous map pulls Borel sets back to Borel sets. | 2.4, 2.5, continuity and σ-algebra closure under inverse images |
+| 2.7 | S | `measure_fin_partition` | The mass of a disjoint measurable union indexed by $\operatorname{Fin}(n)$ is the sum of the masses of its pieces. | 2.1h, countable additivity, padding by empty sets |
+| 2.8a | D (Lean support) | `pairSequence` | The sequence has its first set at zero and its second set at each positive index. | Natural-number indices |
+| 2.8b | S | `measurable_union_pair` | The union of two measurable sets is measurable. | 2.8a, countable union field |
+| 2.8c | S | `measurable_sdiff_pair` | The difference of two measurable sets is measurable. | 2.8b, complements |
+| 2.8d | S | `measurable_finset_union` | A finite union of measurable sets is measurable. | 2.8b, induction |
+| 2.14a | S | `measure_disjoint_union` | The mass of the union of two disjoint measurable sets is the sum of their masses. | 2.7, 2.8a |
+| 2.14 | S | `measure_mono_on_measurable` | For nested measurable sets, the smaller has at most the mass of the larger. | 2.8c, 2.14a, decompose the larger into the smaller and the difference |
+| 2.8e | S | `measure_union_le_on_measurable` | The mass of the union of two measurable sets is at most the sum of their masses. | 2.8c, 2.14, 2.14a |
+| 2.8f | S | `measure_finset_union_le` | The mass of a finite union of measurable sets is at most the sum of their masses. | 2.8d, 2.8e, induction |
+| 2.8 | S | `measure_fin_cover_le` | The mass of a measurable set covered by a family of measurable sets indexed by a finite subset of any index type is at most the sum of their masses. | 2.8d, 2.8f, 2.14 |
 | 2.9 | S | `exists_measure_of_measurable_values` | A function with value zero at the empty set and countable additivity on disjoint measurable sequences gives a measure agreeing with it on measurable sets. Lean representation adapter. | `Measure.ofMeasurable`, `Measure.ofMeasurable_apply` |
 | 2.10 | S | `measure_ext_on_measurable` | Measures agreeing on all measurable sets are equal. Lean representation adapter. | `Measure.ext` |
-| 2.11 | S | `measure_zero_apply` | The zero measure assigns mass zero to each measurable set. | Zero instance and evaluation |
-| 2.12 | S | `measure_scale_apply` | Scaling a measure by a finite nonnegative scalar multiplies its value by that scalar. | Scalar action and evaluation equations |
-| 2.13 | S | `measurable_preimage_continuous` | A continuous map pulls Borel sets back to Borel sets. | 2.4, 2.5, continuity and σ-algebra closure under inverse images |
-| 2.14 | S | `measure_mono_on_measurable` | For nested measurable sets, the smaller has at most the mass of the larger. | 2.7, decompose the larger into the smaller and the difference |
+| 2.11 | S | `measure_zero_apply` | The zero measure assigns mass zero to every set. | Zero instance and evaluation |
+| 2.12 | S | `measure_scale_apply` | Scaling a measure by a finite nonnegative scalar multiplies its value on every set by that scalar. | Scalar action and evaluation equations |
 
 For 2.1, order finite index sets by inclusion and use the defining neighborhood test for convergence of their sums. Read that test from the interval neighborhoods of the extended nonnegative reals, with only a lower bound needed at infinity. Every sum lies below or at the supremum, and any lower bound strictly below it is exceeded by some finite sum and hence by all larger finite sums. Initial segments of the naturals are cofinal among the finite index sets. For 2.13, the sets whose inverse images are Borel form a σ-algebra containing the opens.
 
@@ -81,14 +107,29 @@ For 2.1, order finite index sets by inclusion and use the defining neighborhood 
 
 Introduce an outer measure as a monotone, countably subadditive function on all sets with value zero at the empty set. Show how splitting sets provide a σ-algebra and how countable additivity follows on a σ-algebra of splitting sets.
 
-**File** — `Haar/Measure/Caratheodory.lean`. **Estimate** — 130–225 Lean lines and 3–5 pages. The disjoint-union splitting argument and the passage to general countable unions are the main proof blocks.
+**File** — `Haar/Measure/Caratheodory.lean`. **Measured** — 212 nonblank Lean lines. **Estimated** — 3–5 pages. The disjoint-union splitting argument and the passage to general countable unions are the main proof blocks.
 
 | ID | Kind | Declaration | Statement | Uses |
 | --- | --- | --- | --- | --- |
-| 3.1 | S | `outer_subadditive` | An outer measure is countably subadditive for arbitrary sequences. | 2.1, the disjoint-family subadditivity and monotonicity fields, successive differences |
 | 3.2 | D | `SplitsOuter` | A set $A$ splits an outer measure $m$ if $m(E)=m(E\cap A)+m(E\setminus A)$ for every test set $E$. | Outer-measure vocabulary |
-| 3.3 | S | `splitsOuter_disjointUnion` | A countable disjoint union of splitting sets $A_i$ splits, and the outer mass of its intersection with $E$ is $\sum_i m(E\cap A_i)$. | 2.1, 2.2, 3.1, 3.2, finite repeated splitting |
-| 3.4 | M | `exists_split_sigmaAlgebra` | The sets that split an outer measure form a σ-algebra. | 3.2, 3.3, finite closure and disjointification |
+| 3.1a | D (Lean support) | `initialUnion` | The union of the first $n$ terms of a sequence of sets. | Indexed unions |
+| 3.1b | S | `initialUnion_zero` | The union of the first zero terms is empty. | 3.1a |
+| 3.1c | S | `initialUnion_succ` | Increasing the length from $n$ to $n+1$ adjoins the set at index $n$. | 3.1a |
+| 3.1d | D (Lean support) | `disjointPiece` | The piece at index $n$ consists of points in that set outside its predecessors. | 3.1a |
+| 3.1e | S | `disjointPiece_pairwise` | The successive differences are pairwise disjoint. | 3.1d, order of natural numbers |
+| 3.1f | S | `iUnion_disjointPiece` | The successive differences have the same union as the original sequence. | 3.1d, least index containing each point |
+| 3.3a | S | `splitsOuter_partialSum` | Splitting by the first $n$ disjoint pieces gives an equality with their partial sum and the mass of the remainder outside their union. | 3.1b, 3.1c, 3.2, induction |
+| 3.1 | S | `outer_subadditive` | An outer measure is countably subadditive for arbitrary sequences. | 2.1f, 3.1d–3.1f, disjoint-family subadditivity and monotonicity fields |
+| 3.1g | S | `outer_union_le` | The outer mass of a two-set union is at most the sum of the masses. | 2.1h, 3.1, pad by empty sets |
+| 3.2a | S | `splitsOuter_of_le` | To prove splitting, it suffices to bound the sum of the two cut masses by the mass of the test set. | 3.1g, 3.2 |
+| 3.4a | S | `splitsOuter_empty` | The empty set splits. | 3.2, outer-measure zero field |
+| 3.4b | S | `splitsOuter_compl` | The complement of a splitting set splits. | 3.2, exchange the two terms |
+| 3.4c | S | `splitsOuter_inter` | The intersection of two splitting sets splits. | 3.1g, 3.2, 3.2a |
+| 3.4d | S | `splitsOuter_union` | The union of two splitting sets splits. | 3.4b, 3.4c, De Morgan's law |
+| 3.4e | S | `splitsOuter_initialUnion` | Every finite prefix union of a sequence of splitting sets splits. | 3.1b, 3.1c, 3.4a, 3.4d, induction |
+| 3.3 | S | `splitsOuter_disjointUnion` | A countable disjoint union of splitting sets $A_i$ splits, and the outer mass of its intersection with $E$ is $\sum_i m(E\cap A_i)$. | 2.1g, 2.2, 3.1, 3.2a, 3.3a, monotonicity |
+| 3.4f | S | `splitsOuter_iUnion` | A countable union of splitting sets splits. | 3.1d–3.1f, 3.3, 3.4b, 3.4c, 3.4e |
+| 3.4 | M | `exists_split_sigmaAlgebra` | There is a σ-algebra whose measurable sets are exactly the splitting sets. | 3.2, 3.4a, 3.4b, 3.4f |
 | 3.5 | M | `measure_of_outer` | If each set in a prescribed σ-algebra splits $m$, a measure agrees with $m$ on that σ-algebra. | 3.3 with the union as test set, zero field, 2.9 |
 
 For 3.3, let $S=\bigcup_i A_i$. Repeated splitting gives $m(E)\ge\sum_{i<n}m(E\cap A_i)+m(E\setminus S)$. Take the supremum over $n$ and bound $m(E\cap S)$ by the series using subadditivity. Subadditivity on the two pieces gives the reverse splitting inequality. To obtain the sum equality, apply the partial-sum bound again with $E\cap S$ as the test set. Its remainder is empty, so no cancellation at infinity is needed. For 3.4, complements swap the two terms of a split. For intersections, split by $A$ and then split $E\cap A$ by $B$. Subadditivity combines the two terms making up $E\setminus(A\cap B)$ and supplies the reverse inequality for the whole split. Disjointify a general countable union by successive differences. Layer 6 uses Borel generation to check the premise of 3.5.
@@ -97,7 +138,7 @@ For 3.3, let $S=\bigcup_i A_i$. Repeated splitting gives $m(E)\ge\sum_{i<n}m(E\c
 
 Choose one cluster value for all coordinates of the normalized covering ratios. The finite-coordinate statement uses arbitrary tails and keeps the presentation independent of nets and product compactness.
 
-**File** — `Haar/Topology/Pointwise.lean`. **Estimate** — 125–230 Lean lines and 3–5 pages. Count the proof of the chain condition, the maximal-family rules, the real limit and the simultaneous test.
+**File** — `Haar/Topology/Pointwise.lean`. **Measured** — 170 nonblank Lean lines. **Estimated** — 3–5 pages. Count the proof of the chain condition, the maximal-family rules, the real limit and the simultaneous test.
 
 State **Zorn's lemma** as a principle of classical set theory. A partially ordered set in which every chain has an upper bound has a maximal element. In the application the partially ordered set is the family of extensions of the given family with the finite-intersection property. The starting family bounds the empty chain. Lean's set-inclusion form `zorn_subset_nonempty` handles that case by taking the starting member as an argument.
 
@@ -106,11 +147,13 @@ State **Zorn's lemma** as a principle of classical set theory. A partially order
 | 4.1 | D | `HasFiniteIntersections` | Every finite subfamily, including the empty one, has a common point. | Finite sets |
 | 4.2 | S | `chain_union_fip` | The union of a nonempty inclusion chain of finite-intersection families has the finite-intersection property. | 4.1, among finitely many chosen chain members one contains all the others |
 | 4.3 | S | `exists_maximal_fip` | A given finite-intersection family extends to a maximal one. | 4.1, 4.2, `zorn_subset_nonempty` |
-| 4.4 | S | `maximal_fip_rules` | A maximal such family is closed under supersets and finite intersections and contains either each set or its complement. | 4.1, maximality, adjoining a set |
+| 4.3a | S | `mem_of_meets_finite_intersections` | A set meeting every finite intersection of a maximal family belongs to the family. | 4.1, maximality, adjoining a set |
+| 4.4 | S | `maximal_fip_rules` | A maximal such family is closed under supersets and finite intersections and contains either each set or its complement. | 4.1, 4.3a |
 | 4.5 | D | `IsPointwiseCluster` | For each prescribed tail, finite set of coordinates and positive error, one index in the tail approximates the proposed point on all those coordinates to that error. | Finite sets and real absolute value |
-| 4.6 | M | `exists_pointwise_cluster` | A family of real tuples with each coordinate in some interval $[0,b_j]$ has a pointwise cluster value in those intervals along any family of tails with the finite-intersection property. | 4.1, 4.3–4.5, real least upper bounds |
+| 4.5a | S | `exists_real_cluster` | For one bounded real coordinate, the supremum of the qualifying thresholds lies in the bounding interval, and every strict error test about it belongs to the maximal family. | 4.1, 4.4, real least upper bounds |
+| 4.6 | M | `exists_pointwise_cluster` | A family of real tuples with each coordinate in some interval $[0,b_j]$ has a pointwise cluster value in those intervals along any family of tails with the finite-intersection property. | 4.1, 4.3, 4.5, 4.5a |
 
-For 4.4, adjoining a superset of a member or a finite intersection preserves the property. If adjoining $A$ fails, a finite intersection of old members lies in its complement. For 4.6, extend the tails to a maximal family $\mathcal F$. In coordinate $j$, take the supremum $h_j$ of thresholds $a$ with $\{i:a\le f(i)_j\}\in\mathcal F$. The threshold $0$ qualifies, and thresholds greater than $b_j$ give the empty set. A qualifying threshold above $h_j-\varepsilon$ and the complement of the test at $h_j+\varepsilon$ put the strict $\varepsilon$-test in $\mathcal F$. Intersect the finitely many tests with the prescribed tail to get one witness index.
+For 4.3a, adjoining a set that meets every finite intersection preserves the property, so maximality forces membership. In 4.4, supersets of members and finite intersections satisfy this test. If adjoining $A$ fails the test, a finite intersection of old members lies in its complement. Given a maximal family $\mathcal F$, take the supremum $h_j$ of thresholds $a$ with $\{i:a\le f(i)_j\}\in\mathcal F$ in 4.5a. The threshold $0$ qualifies, and thresholds greater than $b_j$ give the empty set. A qualifying threshold above $h_j-\varepsilon$ and the complement of the test at $h_j+\varepsilon$ put the strict $\varepsilon$-test in $\mathcal F$. For 4.6, extend the tails to a maximal family, apply 4.5a to each coordinate, and intersect the finitely many tests with the prescribed tail to get one witness index.
 
 ### 5. Compact sets in a topological group
 
@@ -128,7 +171,7 @@ Introduce groups, continuity of their operations, and the class in the two Haar 
 | 5.6 | D (Lean support) | `translateCompact` | Left translation as a function on bundled compact sets. | 1.9, 5.5 |
 | 5.7 | M | `finite_translate_cover` | Finitely many left translates of a set with nonempty interior cover any compact set. | 1.3, 5.1, 5.4 |
 | 5.8 | S | `exists_sym_square_subset` | Each open identity neighborhood contains the square of a symmetric open identity neighborhood. | 1.14, 5.2, 5.3, continuity of multiplication and inversion at the identity |
-| 5.9 | M | `exists_right_thickening` | For compact $K\subseteq O$ open, some symmetric open identity neighborhood $V$ has $KV\subseteq O$. | 1.3, 1.14, 5.2, 5.3, multiplication continuity |
+| 5.9 | M | `exists_right_thickening` | For compact $K\subseteq O$ open, some symmetric open identity neighborhood $V$ has $KV\subseteq O$. | 1.3, 1.7b, 1.14, 5.2, 5.3, multiplication continuity |
 | 5.10 | S | `exists_left_thickening` | For compact $K\subseteq O$ open, some symmetric open identity neighborhood $W$ has $WK\subseteq O$. | The finite rectangle argument of 5.9 with the factors exchanged |
 | 5.11 | M | `exists_separating_neighborhood` | For disjoint compacts $K,L$, there is a symmetric open identity neighborhood $V$ such that no left translate of any $U\subseteq V$ meets both $K$ and $L$. | 1.8, 5.8, 5.9 applied to $G\setminus L$ |
 | 5.12 | D | `IsRegularHaarMeasure` | A nonzero Borel measure invariant under inverse images by left translations, finite on compact sets, outer regular on Borel sets and compact-inner-regular on open sets. | 2.4–2.6, 2.13, 5.1, 5.4 |
@@ -181,7 +224,7 @@ Normalize translate counts at a fixed compact set with nonempty interior. Transf
 | 7.4 | M | `coverNumber_refinement` | For compacts $K,L$ with $L$ of nonempty interior and $U$ of nonempty interior, $N(K,U)\le N(K,L)N(L,U)$. | 5.7, 7.2, composition of finite covers |
 | 7.5 | D | `normalizedCover` | For a compact reference $K_0$ with nonempty interior, $f_U(K)=N(K,U)/N(K_0,U)$ in the reals. | 7.1, 7.2 |
 | 7.6 | S | `normalizedCover_bounds` | $0\le f_U(K)\le N(K,K_0)$ and $f_U(K_0)=1$. | 7.2, 7.4, 7.5 |
-| 7.7 | S | `neighborhood_tails_fip` | Among open identity neighborhoods the tails $\{U:U\subseteq V\}$ have the finite-intersection property. | 4.1, intersections of finitely many open identity neighborhoods, whole group for an empty list |
+| 7.7 | S | `neighborhood_tails_fip` | Among open identity neighborhoods the tails $\{U:U\subseteq V\}$ have the finite-intersection property. | 1.7b, 4.1, whole group for an empty list |
 | 7.8 | S | `normalized_cluster_laws` | A cluster value of the normalized counts obeys the content laws, left invariance and the reference value one. | 4.5, 5.6, 5.11, 6.1, 7.2, 7.3, 7.5, 7.6, finite-coordinate ε inequalities |
 | 7.9 | D | `CompactContent.LeftInvariant` | Left translates of a compact set preserve its content. | 5.6, 6.1 |
 | 7.10 | M | `exists_normalizedContent` | Every compact reference set with nonempty interior admits a left-invariant compact content of reference mass one. | 4.6, 7.6–7.9 |
@@ -247,7 +290,14 @@ Lean estimates count nonblank production source lines, including representation 
 
 The cuts are cumulative. State the particular incoming result required at the first retained layer and briefly recall vocabulary in the theorem statements. The cut after 3 also serves readers who know integration. A year of study only serves as a proxy for the results a reader knows.
 
-The Lean estimate for layers 1–9 is **1,665–2,825 nonblank lines**. Measure the completed proofs by layer and update the text estimates before the human fixes prerequisites under §3. Lean retains the layers below any eventual cut.
+| Layer | Initial Lean estimate | Measured nonblank Lean lines |
+| ---: | ---: | ---: |
+| 1 | 200–340 | 380 |
+| 2 | 215–355 | 399 |
+| 3 | 130–225 | 212 |
+| 4 | 125–230 | 170 |
+
+The initial Lean estimate for layers 1–9 is **1,665–2,825 nonblank lines**. Measure the completed proofs by layer and update the text estimates before the human fixes prerequisites under §3. Lean retains the layers below any eventual cut.
 
 ## Mathlib policy and Lean checks
 
@@ -257,9 +307,11 @@ The Lean estimate for layers 1–9 is **1,665–2,825 nonblank lines**. Measure 
 - **Measure representation.** Allow exactly `MeasureTheory.Measure.ofMeasurable`, `MeasureTheory.Measure.ofMeasurable_apply` and `MeasureTheory.Measure.ext` in `Haar/Measure/Basic.lean`. The packing adapter takes proofs of zero and countable additivity on the measurable sets. The other two operations read back values and prove extensionality on that domain. The construction verifies the outer measure and the splitting mathematics locally. Computing canonical all-set values of the bundled measure via `trim` is outside the proof budget. Interpret scaling via the pointwise representation and account for that bridge in layer 2.
 - **Proof dependencies.** The production library excludes Mathlib's Haar proof and compact-content extension. The exact-name audit also prevents the use of imported general-topology, Carathéodory, regularity, product and integration results in place of the local steps. Some basic vocabulary modules carry substantial results transitively. Presence in the environment alone confers no permission to use their declarations.
 
-Run `lake build`, then `lake env lean checks/CheckImports.lean`, `lake env lean checks/CheckPolicy.lean`, and `lake env lean checks/CheckTruth.lean`. The import check inspects the transitive module list for known Haar-proof imports. The policy check loads private OLean data, identifies production declarations by their originating modules, and inspects constants in their types and bodies, including private declarations and references emitted by tactics or instance synthesis. It checks that the four scoped exceptions exist and are denied outside their assigned files. The check rejects local axioms, unapproved external names and missing definition or proof bodies. It permits direct `sorryAx` only in the listed staged interfaces. Delete each placeholder entry as its proof is completed and check completed results for transitive dependence on `sorryAx`. The audit checks direct references across all local declarations. Review of approved external definitions and their internal proof dependencies remains necessary.
+Run `lake build`, then run `lake env lean` on each of `checks/CheckImports.lean`, `checks/CheckPolicy.lean`, `checks/CheckTruth.lean`, and `checks/CheckLayers.lean`. The import check inspects the transitive module list for known Haar-proof imports. The policy check loads private OLean data, identifies production declarations by their originating modules, and inspects constants in their types and bodies, including private declarations and references emitted by tactics or instance synthesis. It checks that the four scoped exceptions exist and are denied outside their assigned files. The check rejects local axioms, unapproved external names and missing definition or proof bodies. It permits direct `sorryAx` only in the listed staged interfaces. Delete each placeholder entry as its proof is completed and check completed results for transitive dependence on `sorryAx`. The audit checks direct references across all local declarations. Review of approved external definitions and their internal proof dependencies remains necessary.
 
-At the interface stage, the build completed with 25 expected `sorry` warnings and no other warnings. The import check inspected 3,515 modules. The policy check audited 70 production declarations with 25 staged proofs and rejected a temporary private proof using Mathlib's `IsCompact.isClosed`. The independent truth check proved the exact two theorem types from the Mathlib Haar results and reported only `propext`, `Classical.choice`, and `Quot.sound`. The scratch proof imports stay outside the production library. The run that produced this file had no access to Git, so it used a temporary Lake package override for the existing package copies (`log/2026-12-15-decomposition/run-notes-merge.md`); the coordinator reran the four commands in the repository as they stand.
+At the interface stage, the build had 25 staged proofs. Layers 1–4 are now proved, and the policy check allows the 10 remaining staged proofs in layers 5–9. The independent truth check compares the two theorem types with proofs from Mathlib and reports their axioms. Its imports stay outside the production library.
+
+The layer check verifies its module manifest against the sources and the loaded library. It rejects imports and declaration references to later layers, including references through private and generated declarations. It counts nonblank source lines and reports which lower layers are reached through declarations in the layer being measured. References to declarations in another layer end that traversal. A separate traversal follows dependencies on staged proofs across the whole production library to report their origin layers and each layer's proof status.
 
 ## Lean layout
 
@@ -277,7 +329,7 @@ At the interface stage, the build completed with 25 expected `sorry` warnings an
 | `Haar/Basic.lean` | 9, the existing two theorem statements and final proofs |
 | `Haar.lean` | Public imports of every production file |
 
-The import graph follows mathematical dependencies. Pointwise compactness can be built independently of the measure files. The rectangle proof can be built independently of the covering numbers and extension. `Haar/Basic.lean` assembles both branches. The interface proofs remain staged, with the thin measure adapters already implemented.
+The import graph follows mathematical dependencies. Pointwise compactness can be built independently of the measure files. The rectangle proof can be built independently of the covering numbers and extension. `Haar/Basic.lean` assembles both branches. Layers 1–4 are implemented. The remaining interface proofs in layers 5–9 are staged.
 
 ## Risks, decisions and checks
 
@@ -293,7 +345,7 @@ The import graph follows mathematical dependencies. Pointwise compactness can be
 | Finite uniqueness | A section bound by $yV^2$ or right invariance would leave the wrong neighborhood factor. Checked $W^{-1}Q\subseteq V$, the section bound by $yV$, and cancellation for the same $V$ with finite positive masses. |
 | Final scale | The reference mass could be zero or infinite. Its compactness bounds both masses and its nonempty interior supplies positivity by 8.2. |
 | Policy | An unapproved result could enter via a private declaration or the names of adapters could be allowed globally. The private proof rejection and the scope checks exercise these cases. |
-| Readership and estimates | Assuming integration or quoting interface lengths as proof lengths could misstate the prerequisites. Each cut names the actual incoming results and both sets of ranges are estimates. |
+| Readership and estimates | Assuming integration or quoting interface lengths as proof lengths could misstate the prerequisites. Each cut names the actual incoming results. The table records completed Lean measurements alongside the initial ranges, and the page ranges still await the manuscript. |
 
 The strain on `CONCEPT.md` §§3–5 is the cost of the compactness bridge, extended sums and the finite partitions at the lowest reader level. Charge Lean representation work to the layer that owns it and give it manuscript space only where it helps explain the mathematics. The decision about the prerequisite cut belongs to the human after measurement. This decomposition needs no current cost, publication or prerequisite decision.
 

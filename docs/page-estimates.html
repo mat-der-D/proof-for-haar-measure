@@ -77,7 +77,7 @@ th { color: var(--text-secondary); font-weight: 600; }
 <main>
 <h1>ページ数の見積もり</h1>
 <p>Haar 測度の存在と一意性の証明を 9 つの層に分けたときの、本文のページ数と Lean の行数の見積もりです。出典は <code>DECOMPOSITION.md</code>（2026-12-15）です。</p>
-<p class="note">いずれも証明を書く前の見積もりで、測った値ではありません。各層の証明が書き終わったら、測った値に置き換えます。1 ページは日本語の PDF で 25〜30 行を想定しています。</p>
+<p class="note">ページ数はどれも見積もりです。本文を書いたら、測った値に置き換えます。1 ページは日本語の PDF で 25〜30 行を想定しています。Lean の行数は、証明を書き終えた層（2026-12-15 時点で第 1〜4 層）について、空行を除いて数えた実測値を見積もりと並べてあります。</p>
 
 <h2>前提知識ごとの本文の長さ</h2>
 <p class="note">読者が第 1 層から第 k 層までを知っているなら、本文は第 k+1 層から始まります。棒は見積もりの幅（最小〜最大）です。</p>
@@ -98,10 +98,10 @@ th { color: var(--text-secondary); font-weight: 600; }
 
 <script>
 const layers = [
-  {n: 1, name: "コンパクト性と局所コンパクト性", p: [5, 8], l: [200, 340]},
-  {n: 2, name: "可測集合と測度の計算", p: [5, 8], l: [215, 355]},
-  {n: 3, name: "外測度の判定条件（Carathéodory）", p: [3, 5], l: [130, 225]},
-  {n: 4, name: "有界な実数族の同時集積値", p: [3, 5], l: [125, 230]},
+  {n: 1, name: "コンパクト性と局所コンパクト性", p: [5, 8], l: [200, 340], m: 380},
+  {n: 2, name: "可測集合と測度の計算", p: [5, 8], l: [215, 355], m: 399},
+  {n: 3, name: "外測度の判定条件（Carathéodory）", p: [3, 5], l: [130, 225], m: 212},
+  {n: 4, name: "有界な実数族の同時集積値", p: [3, 5], l: [125, 230], m: 170},
   {n: 5, name: "位相群のコンパクト集合", p: [4, 6], l: [175, 300]},
   {n: 6, name: "content から正則 Borel 測度へ", p: [5, 8], l: [250, 400]},
   {n: 7, name: "被覆数から不変な content へ", p: [6, 9], l: [270, 460]},
@@ -177,16 +177,16 @@ rangeChart(document.getElementById("cuts"), cuts,
   c => `<strong>${c.who}</strong><br>本文に残る層：第 ${c.range} 層<br>${c.p[0]}〜${c.p[1]} ページ`);
 rangeChart(document.getElementById("layers"), layers,
   l => `第 ${l.n} 層　${l.name}`, 10,
-  l => `<strong>第 ${l.n} 層　${l.name}</strong><br>本文 ${l.p[0]}〜${l.p[1]} ページ<br>Lean ${l.l[0]}〜${l.l[1]} 行`);
+  l => `<strong>第 ${l.n} 層　${l.name}</strong><br>本文 ${l.p[0]}〜${l.p[1]} ページ<br>Lean 見積もり ${l.l[0]}〜${l.l[1]} 行${l.m ? `<br>Lean 実測 ${l.m} 行` : ""}`);
 
 document.getElementById("cuts-table").innerHTML =
   `<tr><th>読者が知っていること</th><th>本文に残る層</th><th class="num">ページ</th></tr>` +
   cuts.map(c => `<tr><td>${c.who}</td><td>第 ${c.range} 層</td><td class="num">${c.p[0]}〜${c.p[1]}</td></tr>`).join("");
 const sum = i => layers.reduce((s, x) => s + x[i][0], 0) + "〜" + layers.reduce((s, x) => s + x[i][1], 0);
 document.getElementById("layers-table").innerHTML =
-  `<tr><th>層</th><th class="num">本文（ページ）</th><th class="num">Lean（行）</th></tr>` +
-  layers.map(l => `<tr><td>第 ${l.n} 層　${l.name}</td><td class="num">${l.p[0]}〜${l.p[1]}</td><td class="num">${l.l[0]}〜${l.l[1]}</td></tr>`).join("") +
-  `<tr><th>合計</th><th class="num">${sum("p")}</th><th class="num">${sum("l")}</th></tr>`;
+  `<tr><th>層</th><th class="num">本文（ページ）</th><th class="num">Lean 見積もり（行）</th><th class="num">Lean 実測（行）</th></tr>` +
+  layers.map(l => `<tr><td>第 ${l.n} 層　${l.name}</td><td class="num">${l.p[0]}〜${l.p[1]}</td><td class="num">${l.l[0]}〜${l.l[1]}</td><td class="num">${l.m ?? "—"}</td></tr>`).join("") +
+  `<tr><th>合計</th><th class="num">${sum("p")}</th><th class="num">${sum("l")}</th><th class="num">—</th></tr>`;
 </script>
 </body>
 </html>

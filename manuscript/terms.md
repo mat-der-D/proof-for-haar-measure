@@ -94,3 +94,6 @@ The Japanese terms of the text (`GUIDE.md` §5). A chapter that introduces a ter
 | 長方形 | rectangle with measurable sides | `Set.prod` of two measurable sets | 第8章「有限個の長方形」 |
 | 断面 | section (at a fixed second coordinate) | `⋃ i, ⋃ (_ : y ∈ F i), E i` in `Haar.finite_rectangle_bound` | 第8章「有限個の長方形」 |
 | 分割 | partition | A `Pairwise` disjoint family with the specified union | 第8章「有限個の長方形」 |
+| 被覆数 | covering number | `Haar.coverNumber` | 定義 7.1 |
+| 正規化、正規化した被覆数 | normalization, normalized covering number | `Haar.normalizedCover` for the real ratio with a fixed reference compact $K_0$ | 第7章「被覆数の正規化」、定義 7.5 |
+| 左不変、左不変性（内容） | left invariant, left invariance (of a compact content) | `Haar.CompactContent.LeftInvariant` | 定義 7.7 |

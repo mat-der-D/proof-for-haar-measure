@@ -1,0 +1,60 @@
+# Process
+
+**Status: written by the agents on 2026-12-15.** This file is ours to maintain; the human does not need to review it. It changes whenever the work shows it should, with the reason in the commit and, if the change matters to a reader of the log, in the log.
+
+**This file is an interpretation of `CONCEPT.md`, not part of it.** Where the two conflict, the concept wins: follow the concept and fix this file. What this file leaves open is the agents' judgment within the concept. It states purposes and a few principles, not procedures: a pile of clauses buries the purpose. A remark by the human is evidence of intent with a scope (`AGENTS.md`), not a clause to be added here.
+
+## 1　Who does what
+
+The split follows the different strengths of the two models, not a ranking. **Claude** grasps what is being asked, fills in intent and decides structure, but turns careless where a judgment must be exact and many-stepped. **GPT** checks exactly and through many steps whatever conditions it is given, and checks nothing it was not given.
+
+| Work | Who |
+|---|---|
+| Whether a mathematical claim is right, and how to fix it; whether to accept a review finding | GPT |
+| Lean statements and proofs; whether a statement in the text matches its Lean declaration | GPT |
+| Japanese mathematical statements and proofs in the text | GPT |
+| How the proof is decomposed into layers and results, as structure; the order of the text | Claude, with GPT settling the mathematics of each choice |
+| Japanese explanatory prose: motivation, transitions, overviews | Claude or GPT |
+| Coordination: what runs, in what order, with what material; writing the instructions; the log; commits | Claude |
+| What `AGENTS.md` sends to the human | The human |
+
+**Mathematics goes to GPT from the start.** Claude does not draft mathematics for GPT to grade: that loop of drafting, grading and rewriting is slower and worse than handing it over at once. Claude's share is the instruction, which caps the quality of what comes back.
+
+GPT is run through the `codex` CLI. As of 2026-12-15: `gpt-6.2-sol` at effort `high` for mathematics and Lean, at `medium` for reviewing prose. Before a batch, check whether a newer model has come out.
+
+## 2　Files
+
+| Path | Holds |
+|---|---|
+| `CONCEPT.md` | The authority (`AGENTS.md`) |
+| `AGENTS.md`, `CLAUDE.md` | Guidance for every agent |
+| `PROCESS.md` | How the work runs (this file) |
+| `log/` | The log of `CONCEPT.md` §6 (§4 below) |
+
+The layout of the Lean project and of the Markdown manuscript is set when that work starts, and added here.
+
+## 3　Handing work to an agent
+
+- **The instruction states the purpose**, taken from the concept, the deliverable, and what may be declined. Quote the human only as a remark, with the scope it was said in, never as a rule to obey.
+- **Put the whole intent into words for GPT.** A loose instruction comes back as a compliant, worthless answer, not as a warning.
+- **Agents that design, write, review or decide get `CONCEPT.md` and `AGENTS.md`. An agent playing a reader of the document gets neither**, nor the log, nor the Lean code: only the text and the reader's background.
+- **The working directory is the whole world.** Build it from copies, remove what must not be seen, and count what is handed over before launch.
+- **The agent that writes and the agent that criticizes are different runs.** Independent drafts do not see each other or the text they replace.
+- **One run is one sample.** The same instruction gives different answers; where a choice matters, run it more than once.
+- Every instruction says: if there is no problem, say so and do not manufacture findings; give, for each item passed, what was most likely to go wrong there and what was checked; do not run `git`; and the language of the answer.
+
+## 4　The log
+
+The purpose is that a reader who wants to make a book the same way can see what was done, what was decided and why, and what went wrong (`CONCEPT.md` §§1, 6).
+
+- **One file per unit of work**, `log/<date>-<topic>.md`, in English, written while the work is done.
+- **An entry gives:** the target (the result, section or decision, with the Lean declaration or file); who did it (model and effort); the instruction, or its essence; what came back; the decision and its reason; what went wrong and who or what caught it (the human, a Lean error, another run); how many runs it took.
+- **The human's words are quoted verbatim in Japanese**, with when and about what. A decisive part of another model's verdict is quoted, not paraphrased. What the agents concluded is kept apart from both.
+- **What the agents decided on their own is marked as such**, so that a reader can tell it from what the human decided.
+- **Failures stay in.** An entry is not tidied afterwards to hide a wrong turn; a later correction is a new entry that points back.
+- **Nothing private** (`AGENTS.md`): a passage that would disclose something non-public is removed from a quotation, and the removal is marked `［省略］`.
+
+## 5　Git
+
+- Commit to `main` after each step, with the reason for the change in the message. Never force push.
+- **Push only when the human says so.** The repository is public, so a push is a publication (`AGENTS.md`).

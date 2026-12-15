@@ -12,6 +12,10 @@ Read this before any work here. It applies to every agent.
 - **The human's remarks during the work rank below it**, with the same weight as an AI agent's remark. When one conflicts with the concept, say so and argue the point. **A report, made as a reader, that a passage cannot be understood is not a remark**: it is a fact about the document.
 - **No agent edits `CONCEPT.md` without the human's permission.** When it changes, the human says how existing work is then treated.
 
+## How the work runs
+
+How the work is run, who does what and how the log is written are in `PROCESS.md`. It is an interpretation of the concept, maintained by the agents, and ranks below it.
+
 ## What goes to the human
 
 Bring the following to the human, as one short question with the material:

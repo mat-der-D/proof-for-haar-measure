@@ -98,6 +98,19 @@ private theorem ennreal_eq_finset_sup_of_hasSum {ι : Type*} {f : ι → ℝ≥0
       (f := f) (Finset.subset_union_left : s ⊆ s ∪ t)))
       (ht (s ∪ t) Finset.subset_union_right)
 
+/-- The finite subsums converge, in the sense of the two ray conditions, to the supremum
+of the finite subsums, and to no other value. -/
+theorem ennreal_finset_sums_converge {ι : Type*} (f : ι → ℝ≥0∞) :
+    ((∀ b < ⨆ s : Finset ι, ∑ i ∈ s, f i, ∃ s : Finset ι, ∀ t, s ⊆ t → b < ∑ i ∈ t, f i) ∧
+      (∀ b > ⨆ s : Finset ι, ∑ i ∈ s, f i,
+        ∃ s : Finset ι, ∀ t, s ⊆ t → (∑ i ∈ t, f i) < b)) ∧
+    ∀ d : ℝ≥0∞,
+      ((∀ b < d, ∃ s : Finset ι, ∀ t, s ⊆ t → b < ∑ i ∈ t, f i) ∧
+        (∀ b > d, ∃ s : Finset ι, ∀ t, s ⊆ t → (∑ i ∈ t, f i) < b)) →
+      d = ⨆ s : Finset ι, ∑ i ∈ s, f i :=
+  ⟨(ennreal_hasSum_iff_rays f _).mp (ennreal_hasSum_finset_sup f),
+    fun d hd => ennreal_eq_finset_sup_of_hasSum ((ennreal_hasSum_iff_rays f d).mpr hd)⟩
+
 private theorem ennreal_finset_sup_eq_sum_of_support {ι : Type*} (f : ι → ℝ≥0∞) (s : Finset ι)
     (h : ∀ i ∉ s, f i = 0) : (⨆ t : Finset ι, ∑ i ∈ t, f i) = ∑ i ∈ s, f i := by
   classical

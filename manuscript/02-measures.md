@@ -33,8 +33,12 @@ $[0,\infty]$ でも、集合のすべての元以上の数を上界、すべて�
 
 $a=0$ では上からの条件だけがあり、$a=\infty$ では下からの条件だけがある。次の定理で、極限が存在し、一意に定まることを示す。この極限を $\sum_{i\in I}a_i$ と書く。
 
-::: {.theorem n="2.1" lean="Haar.ennreal_tsum_eq_finset_sup"}
-任意の非負拡張実数の族 $(a_i)_{i\in I}$ について、
+::: {.theorem n="2.1" lean="Haar.ennreal_finset_sums_converge"}
+任意の非負拡張実数の族 $(a_i)_{i\in I}$ について、有限部分和 $s_J$ は
+$$
+a=\sup_{J\subseteq I,\ J\text{ は有限}}\ s_J
+$$
+に収束し、$s_J$ が収束する $[0,\infty]$ の元は $a$ だけである。したがって
 $$
 \sum_{i\in I} a_i
 =\sup_{J\subseteq I,\ J\text{ は有限}}\ \sum_{i\in J}a_i
@@ -43,13 +47,13 @@ $$
 :::
 
 ::: proof
-右辺を $a$ とおく。各項が非負なので、$J\subseteq L$ ならば $s_J\le s_L$ である。$b<a$ ならば、上限の定義により $b<s_{J_0}$ となる有限集合 $J_0$ がある。$J_0$ を含む有限集合 $J$ では $b<s_{J_0}\le s_J$ となる。$b>a$ ならば、すべての有限集合 $J$ について $s_J\le a<b$ である。よって $a$ は二つの条件を満たす。
+各項が非負なので、$J\subseteq L$ ならば $s_J\le s_L$ である。$b<a$ ならば、上限の定義により $b<s_{J_0}$ となる有限集合 $J_0$ がある。$J_0$ を含む有限集合 $J$ では $b<s_{J_0}\le s_J$ となる。$b>a$ ならば、すべての有限集合 $J$ について $s_J\le a<b$ である。よって $a$ は二つの条件を満たす。
 
 値 $d$ が二つの条件を満たすとする。$d>a$ ならば、$b=a$ として下からの条件を使う。その条件で取った $J_0$ 自身について $a<s_{J_0}$ となる。これは $a$ がすべての有限部分和の上界であることに反する。$d<a$ ならば、ある有限集合 $L$ について $d<s_L$ となる。$b=s_L$ として上からの条件を使い、そこで得た有限集合 $J_0$ と $L$ の和集合を $J$ とする。すると $s_J<s_L$ となるが、$L\subseteq J$ なので $s_L\le s_J$ である。よって $d=a$ である。
 :::
 
 ::: {.remark .lean}
-Lean では、和を `tsum` と書き、その定義には `HasSum` で表す収束条件を使う。`Haar.ennreal_tsum_eq_finset_sup` がこの和を有限部分和の上限と結び付け、`HasSum` と本文の二つの収束条件との同値は `Haar/Measure/Basic.lean` で証明している。
+Lean では、和を `tsum` と書き、その定義には `HasSum` で表す収束条件を使う。`Haar.ennreal_finset_sums_converge` は本文の二つの収束条件のまま収束と一意性を述べ、`Haar.ennreal_tsum_eq_finset_sup` が `tsum` を有限部分和の上限と結び付ける。
 :::
 
 $I$ が有限ならば、有限部分和はどれも $s_I$ 以下であり、$s_I$ 自身も有限部分和である。よって定理 2.1 の和はふつうの有限和 $s_I$ に等しい。

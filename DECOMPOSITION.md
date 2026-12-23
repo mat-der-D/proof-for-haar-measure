@@ -76,7 +76,7 @@ Introduce $[0,\infty]$, countable sums of nonnegative numbers, σ-algebras, Bore
 | 2.1c | S | `ennreal_hasSum_finset_sup` | The supremum of the finite subsums satisfies the convergence tests. | 2.1b, finite sums and order bounds |
 | 2.1d | S | `ennreal_eq_finset_sup_of_hasSum` | Any limit of the finite subsums is their supremum. | 2.1b, finite sums and order bounds |
 | 2.1e | S | `ennreal_finset_sup_eq_sum_of_support` | If the summands vanish outside a finite set, the supremum of the subsums equals the sum over that set. | Finite sums and order bounds |
-| 2.1 | M | `ennreal_tsum_eq_finset_sup` | For an arbitrary index type, the unconditional sum of nonnegative extended reals equals the supremum of its finite subsums. | 2.1a, 2.1c–2.1e, summation definition |
+| 2.1 | M | `ennreal_finset_sums_converge` | For an arbitrary index type, the finite subsums of nonnegative extended reals converge, in the sense of the two ray conditions, to the supremum of the finite subsums, and to no other value. `ennreal_tsum_eq_finset_sup` (S) identifies Lean's `tsum` with that supremum. | 2.1a, 2.1c–2.1e, summation definition |
 | 2.1f | S | `ennreal_tsum_mono` | A termwise inequality implies an inequality of sums of nonnegative extended reals. | 2.1, finite sums |
 | 2.1g | S | `ennreal_tsum_eq_range_sup` | For a sequence indexed by the natural numbers, the sum equals the supremum of its initial partial sums. | 2.1, cofinality of the initial segments |
 | 2.1h | S | `ennreal_tsum_eq_sum_of_support` | A family vanishing outside a finite index set sums to the sum over that set. | 2.1, 2.1e |

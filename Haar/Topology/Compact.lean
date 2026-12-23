@@ -414,4 +414,25 @@ theorem open_prod_basis {s : Set (X × Y)} :
       (inf_le_right : tx ⊓ ty ≤ ty) _ ⟨V, hV, rfl⟩
     exact ⟨U ×ˢ V, @TopologicalSpace.isOpen_inter _ (tx ⊓ ty) _ _ hfirst hsecond, ⟨hpU, hpV⟩, hUV⟩
 
+/-- Among the topologies on `X × Y` that make both projections continuous there is a least
+one, the product topology, and its open sets are those that contain an open rectangle around
+each of their points. -/
+theorem product_topology_least :
+    (Continuous (Prod.fst : X × Y → X) ∧ Continuous (Prod.snd : X × Y → Y)) ∧
+    (∀ t : TopologicalSpace (X × Y),
+      @Continuous _ _ t _ (Prod.fst : X × Y → X) → @Continuous _ _ t _ (Prod.snd : X × Y → Y) →
+      ∀ s : Set (X × Y), @IsOpen _ instTopologicalSpaceProd s → @IsOpen _ t s) ∧
+    (∀ s : Set (X × Y), IsOpen s ↔ ∀ p ∈ s, ∃ U : Set X, ∃ V : Set Y,
+      IsOpen U ∧ IsOpen V ∧ p.1 ∈ U ∧ p.2 ∈ V ∧ U ×ˢ V ⊆ s) := by
+  refine ⟨⟨⟨fun U hU => open_prod_basis.mpr fun p hp => ?_⟩,
+      ⟨fun V hV => open_prod_basis.mpr fun p hp => ?_⟩⟩, ?_, fun s => open_prod_basis⟩
+  · exact ⟨U, univ, hU, TopologicalSpace.isOpen_univ, hp, trivial, fun _ hq => hq.1⟩
+  · exact ⟨univ, V, TopologicalSpace.isOpen_univ, hV, trivial, hp, fun _ hq => hq.2⟩
+  · intro t hfst hsnd s hs
+    apply @isOpen_of_open_subsets _ t
+    intro p hp
+    obtain ⟨U, V, hU, hV, hpU, hpV, hUV⟩ := open_prod_basis.mp hs p hp
+    exact ⟨U ×ˢ V, @TopologicalSpace.isOpen_inter _ t _ _
+      (hfst.isOpen_preimage U hU) (hsnd.isOpen_preimage V hV), ⟨hpU, hpV⟩, hUV⟩
+
 end Haar

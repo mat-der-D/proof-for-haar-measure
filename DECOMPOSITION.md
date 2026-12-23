@@ -57,7 +57,7 @@ Pass from metric spaces to open sets, neighborhoods and continuity in arbitrary 
 | 1.11 | M | `compact_inside_open` | If $K$ is compact and $O$ is open with $K\subseteq O$, some compact $L$ satisfies $K\subseteq\operatorname{int} L\subseteq L\subseteq O$. | 1.3, 1.5a, 1.9a, 1.9b, 1.10 |
 | 1.12 | M | `finite_compact_cover` | In a locally compact Hausdorff space, an open cover $(U_i)$ of compact $K$ has finitely many compact pieces $L_i\subseteq K\cap U_i$, one per selected index, with union $K$. | 1.3, 1.5a, 1.6a, 1.8, 1.9a, 1.9b, 1.10 |
 | 1.13 | S | `compact_singleton` | A singleton is compact. | 1.2 |
-| 1.14 | S | `open_prod_basis` | A subset of a two-factor product is open exactly when it contains an open rectangle about each of its points. | 1.7a, product and induced topologies |
+| 1.14 | M | `product_topology_least` | Among the topologies on a two-factor product making both projections continuous there is a least one, and its open sets are exactly the sets containing an open rectangle about each of their points. `open_prod_basis` (S) is the rectangle criterion alone. | 1.7a, product and induced topologies |
 
 For 1.2, an open cover with no finite subcover generates a proper filter from the compact set and the complements of the covering sets. The compact set is included in every generating intersection, including the empty selection. No point of the set is a cluster point of that filter. Conversely, if a proper filter containing the set has no cluster point there, choose at each point an open neighborhood disjoint from some member of the filter. A finite subcover would force an empty finite intersection in the filter. Indexing this cover by the points of the compact set explains why the universe in 1.2 suffices.
 
